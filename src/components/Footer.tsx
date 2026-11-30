@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { socialLinks } from "@/content/socialLinks";
 
 const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Insights", href: "/insights" },
-  { label: "Industries", href: "/industries" },
   { label: "Trainings", href: "/trainings" },
   { label: "Career", href: "/career" },
   { label: "Contact Us", href: "/contact-us" },
@@ -21,6 +21,13 @@ function FooterIcon({ name }: { name: "mail" | "phone" | "pin" | "facebook" | "l
   if (name === "youtube") return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="5" /><path d="m10 9 5 3-5 3V9Z" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h4V3h-4c-4 0-6 2-6 6v3H4v5h4v5h5v-5h4l1-5h-5V9c0-1 0-1 1-1Z" /></svg>;
 }
+
+const footerSocials = [
+  { label: "Facebook", icon: "facebook", href: socialLinks.facebook },
+  { label: "LinkedIn", icon: "linkedin", href: socialLinks.linkedin },
+  { label: "Twitter", icon: "twitter", href: socialLinks.twitter },
+  { label: "YouTube", icon: "youtube", href: socialLinks.youtube },
+] as const;
 
 export function Footer() {
   return (
@@ -51,20 +58,24 @@ export function Footer() {
         <div className="footer-contact-column">
           <h2>Contact</h2>
           <a href="mailto:info@aretepartners.com"><FooterIcon name="mail" />info@aretepartners.com</a>
-          <a href="tel:+919876543210"><FooterIcon name="phone" />+91 9876543210</a>
           <a href="tel:+12126951962"><FooterIcon name="phone" />+1 (212)-695-1962</a>
           <span><FooterIcon name="pin" />463 7th Ave, NY 10018, USA</span>
         </div>
         <div className="footer-social-column">
           <h2>Follow Us</h2>
-          <span><i><FooterIcon name="facebook" /></i>Facebook</span>
-          <span><i><FooterIcon name="linkedin" /></i>LinkedIn</span>
-          <span><i><FooterIcon name="twitter" /></i>Twitter</span>
-          <span><i><FooterIcon name="youtube" /></i>YouTube</span>
+          {footerSocials.map((social) =>
+            social.href ? (
+              <a href={social.href} key={social.label} rel="noopener noreferrer" target="_blank">
+                <i><FooterIcon name={social.icon} /></i>{social.label}
+              </a>
+            ) : (
+              <span key={social.label}><i><FooterIcon name={social.icon} /></i>{social.label}</span>
+            ),
+          )}
         </div>
       </div>
       <div className="container footer-bottom">
-        <p>© 2025 Arete Partners. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} Arete Partners. All Rights Reserved.</p>
         <div><span>Privacy Policy</span><span>Terms of Use</span></div>
       </div>
     </footer>

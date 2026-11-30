@@ -1,0 +1,444 @@
+/*
+  Industries landing page.
+  Type carries !important because globals.css sets size, weight, colour and
+  line-height on main h1/h2/p/li with !important.
+*/
+
+.page {
+  --in-navy: #020c4f;
+  --in-plum: #b31d7c;
+  --in-gold: #c7a052;
+  --in-muted: #545b84;
+  --in-line: #e7e1ef;
+  --in-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: #ffffff;
+}
+
+.inner {
+  width: min(1280px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 88px 0 56px;
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgb(179 29 124 / 0.08), transparent 70%),
+    radial-gradient(40% 70% at 0% 100%, rgb(199 160 82 / 0.12), transparent 70%),
+    #f8f6fb;
+}
+
+.overline {
+  margin: 0 0 16px !important;
+  color: var(--in-plum) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 0 !important;
+  color: var(--in-navy) !important;
+  font-size: clamp(34px, 4.4vw, 60px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.06 !important;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--in-plum);
+}
+
+.lead {
+  max-width: 680px;
+  margin: 22px 0 0 !important;
+  color: var(--in-muted) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+/* ---------- Sector cards ---------- */
+
+.sectors {
+  padding: 56px 0 88px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin-block: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.grid > li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.grid > li::before,
+.grid > li::marker {
+  content: none !important;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--in-line);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(2 12 79 / 0.04);
+  color: inherit;
+  text-decoration: none !important;
+  transition:
+    box-shadow 300ms var(--in-ease),
+    border-color 300ms ease,
+    transform 300ms var(--in-ease);
+}
+
+.card:hover {
+  border-color: rgb(179 29 124 / 0.28);
+  box-shadow: 0 26px 48px -28px rgb(2 12 79 / 0.45);
+  transform: translateY(-3px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--in-plum);
+  outline-offset: 3px;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eceaf3;
+}
+
+.photo img {
+  object-fit: cover;
+  transition: transform 700ms var(--in-ease);
+}
+
+.card:hover .photo img {
+  transform: scale(1.05);
+}
+
+.tile {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 22px;
+  place-items: center;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 22px -10px rgb(2 12 79 / 0.5);
+  color: var(--in-plum);
+  transition: background 250ms ease, color 250ms ease;
+}
+
+.card:hover .tile {
+  background: var(--in-plum);
+  color: #ffffff;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 22px 22px;
+}
+
+.name:not(#_) {
+  color: var(--in-navy) !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.25 !important;
+}
+
+.summary:not(#_) {
+  color: var(--in-muted) !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.6 !important;
+}
+
+.more:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--in-navy) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+
+.card:hover .more:not(#_) {
+  color: var(--in-plum) !important;
+}
+
+.arrow {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 250ms var(--in-ease);
+}
+
+.card:hover .arrow,
+.practiceList a:hover .arrow,
+.button:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Practices ---------- */
+
+.practices {
+  padding: 72px 0;
+  border-top: 1px solid var(--in-line);
+  background: #f8f6fb;
+}
+
+.practicesInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.practices h2 {
+  margin: 0 !important;
+  color: var(--in-navy) !important;
+  font-size: clamp(26px, 2.6vw, 36px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+}
+
+.practices p {
+  margin: 14px 0 0 !important;
+  color: var(--in-muted) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+
+.practiceList {
+  display: grid;
+  gap: 10px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.practiceList li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.practiceList li::before,
+.practiceList li::marker {
+  content: none !important;
+}
+
+.practiceList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 0 22px;
+  border: 1px solid var(--in-line);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--in-navy) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.practiceList a:hover {
+  border-color: rgb(179 29 124 / 0.35);
+  color: var(--in-plum) !important;
+}
+
+.practiceList a:focus-visible {
+  outline: 2px solid var(--in-plum);
+  outline-offset: 2px;
+}
+
+/* ---------- Closing ---------- */
+
+.closing {
+  padding: 72px 0 96px;
+}
+
+.closingPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 44px 48px;
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgb(179 29 124 / 0.35), transparent 60%),
+    radial-gradient(50% 120% at 0% 100%, rgb(199 160 82 / 0.2), transparent 60%),
+    linear-gradient(135deg, #0b1a6b, #020c4f 60%, #010838);
+}
+
+.closing h2 {
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(26px, 2.6vw, 34px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+}
+
+.closing p {
+  max-width: 560px;
+  margin: 12px 0 0 !important;
+  color: rgb(255 255 255 / 0.75) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--in-navy) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.button:hover {
+  background: #e2c68b;
+}
+
+.button:focus-visible {
+  outline: 2px solid #e2c68b;
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .practicesInner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .closingPanel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    width: calc(100% - 40px);
+  }
+
+  .hero {
+    padding: 48px 0 36px;
+  }
+
+  .lead {
+    font-size: 16px !important;
+  }
+
+  .sectors {
+    padding: 32px 0 56px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .practices {
+    padding: 52px 0;
+  }
+
+  .practiceList a {
+    font-size: 15px !important;
+  }
+
+  .closing {
+    padding: 48px 0 64px;
+  }
+
+  .closingPanel {
+    padding: 32px 24px;
+  }
+
+  .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .photo img,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .card:hover .photo img {
+    transform: none;
+  }
+}

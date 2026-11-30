@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AreteIcon, type AreteIconName } from "./AreteIcon";
 import { CoreOfferings } from "./CoreOfferings";
 import { HomeHeroCarousel } from "./HomeHeroCarousel";
+import { HomePromiseStrip } from "./HomePromiseStrip";
 
 const apartItems = [
   { num: "01", title: "Strategy + Execution", body: "We bridge the gap between boardroom vision and frontline results by combining a deep industry approach with our proprietary methodology.", icon: "target" as const },
@@ -33,111 +35,32 @@ const clientLogos = [
   { name: "Regal Rexnord", src: "/assets/client-logos/regal-rexnord.png" },
 ];
 
-function AreteWayIcon({ name }: { name: "system" | "network" | "digital" | "target" | "star" | "audience" | "leader" | "globe" | "handshake" }) {
-  if (name === "star") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="m12 3 2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.52 6.7 19.31l1.01-5.9-4.29-4.18 5.93-.86L12 3Z" />
-      </svg>
-    );
-  }
+const areteWayIcons = {
+  system: "system",
+  network: "network",
+  digital: "chip",
+  target: "target",
+  star: "star",
+  audience: "people",
+  leader: "leader",
+  globe: "globe",
+  handshake: "handshake",
+} as const satisfies Record<string, AreteIconName>;
 
-  if (name === "target") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="22" cy="26" r="15" /><circle cx="22" cy="26" r="8" />
-        <path d="m22 26 14-14M31 12h5v5M17 7h10M8 16l7-7M7 23v10M13 40l6-6M28 40h8" />
-      </svg>
-    );
-  }
-
-  if (name === "audience") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="13" r="5" /><circle cx="11" cy="20" r="4" /><circle cx="37" cy="20" r="4" />
-        <path d="M15 40v-5c0-6 4-10 9-10s9 4 9 10v5M4 40v-4c0-5 3-8 8-8m32 12v-4c0-5-3-8-8-8" />
-        <path d="m24 3 1.7 3.4 3.8.6-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8L18.5 7l3.8-.6L24 3Z" />
-      </svg>
-    );
-  }
-
-  if (name === "leader") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="22" cy="16" r="8" /><path d="M7 42v-5c0-8 6-13 15-13 5 0 9 2 12 5" />
-        <rect x="29" y="29" width="14" height="11" rx="2" /><path d="M33 29v-3h6v3m-10 5h14" />
-      </svg>
-    );
-  }
-
-  if (name === "globe") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="18" /><path d="M6 24h36M24 6c6 5 9 11 9 18s-3 13-9 18c-6-5-9-11-9-18s3-13 9-18Z" />
-      </svg>
-    );
-  }
-
-  if (name === "handshake") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="m5 17 9-6 8 5 4-2 9 5 8-3m-35 3 8 16 6-3m18-12-7 15-7-3M17 30l5 5m0-8 7 6m-4-10 9 7" />
-      </svg>
-    );
-  }
-
-  if (name === "network") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="8" r="4" /><circle cx="10" cy="19" r="4" /><circle cx="38" cy="19" r="4" />
-        <circle cx="14" cy="37" r="4" /><circle cx="34" cy="37" r="4" /><circle cx="24" cy="25" r="5" />
-        <path d="m21 11-8 5m14-5 8 5M13 22l7 2m15-2-7 2M17 35l4-6m10 6-4-6M18 38h12" />
-      </svg>
-    );
-  }
-
-  if (name === "digital") {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 5v8m0 22v8M5 24h8m22 0h8M10.5 10.5l5.7 5.7m15.6 15.6 5.7 5.7m0-27-5.7 5.7M16.2 31.8l-5.7 5.7" />
-        <rect x="17" y="17" width="14" height="14" rx="2" /><path d="M21 21h6v6h-6z" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="8" />
-      <path d="M24 4v7m0 26v7M4 24h7m26 0h7M10 10l5 5m18 18 5 5m0-28-5 5M15 33l-5 5" />
-      <circle cx="24" cy="24" r="16" />
-    </svg>
-  );
+function AreteWayIcon({ name }: { name: keyof typeof areteWayIcons }) {
+  return <AreteIcon name={areteWayIcons[name]} />;
 }
 
 export function HomePage() {
   return (
     <div className="home-clean">
-      <section className="home-clean-strip">
-        <div className="container home-clean-strip__inner">
-          <div className="home-clean-strip__copy">
-            <h2>
-              <span><strong>Design</strong> transformation.</span>{" "}
-              <span><strong>Scale</strong> execution.</span>{" "}
-              <span><strong>Deliver</strong> lasting results.</span>
-            </h2>
-            <p>Turning ambition into aligned action—and transformation into measurable, lasting impact.</p>
-          </div>
-          <Link className="home-clean-btn home-clean-btn--ghost-light" href="#offerings">
-            Explore How We Work
-          </Link>
-        </div>
-      </section>
+      <HomePromiseStrip />
 
       <section className="home-way-v2" id="who-we-are">
         <div className="home-way-v2__inner">
           <div className="home-way-v2__intro">
             <div className="home-way-v2__eyebrow"><span aria-hidden="true" />The Arete Partners Way</div>
-            <h2><span>At Arete Partners, we close</span><span>the <em>execution</em> gap.</span></h2>
+            <h2><span>At Arete Partners, we close</span>{" "}<span>the <em>execution</em> gap.</span></h2>
             <p>
               Organisations rarely fail because they lack ambition or strategy. They struggle because execution becomes
               fragmented—priorities compete, initiatives operate in isolation, and transformation fails to translate into
@@ -178,8 +101,7 @@ export function HomePage() {
 
           <div className="home-way-v2__banner">
             <span className="home-way-v2__star"><AreteWayIcon name="star" /></span>
-            <strong>What differentiates Arete Partners is not simply the breadth of our expertise—<br />it is the discipline of our execution.</strong>
-            <span className="home-way-v2__closing-quote" aria-hidden="true">”</span>
+            <strong>“What differentiates Arete Partners is not simply the breadth of our expertise—it is the discipline of our execution.”</strong>
           </div>
 
           <article className="home-way-v2__card">

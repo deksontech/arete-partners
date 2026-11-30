@@ -146,7 +146,7 @@ const differenceSteps = [
   {
     title: "Learn",
     icon: "book",
-    image: "/assets/training-difference-01-v2.png",
+    image: "/assets/training-difference-01-clean.png",
     accent: "blue",
     text: "Build the right knowledge, mindset and skills through expert-led, engaging and practical learning.",
     items: ["Expert practitioner-led sessions", "Concepts, frameworks and tools", "Real-world case studies", "Interactive discussions"],
@@ -154,7 +154,7 @@ const differenceSteps = [
   {
     title: "Apply",
     icon: "target",
-    image: "/assets/training-difference-02-v2.png",
+    image: "/assets/training-difference-02-clean.png",
     accent: "purple",
     text: "Apply learning to real business situations through guided practice, projects and structured application.",
     items: ["Hands-on exercises & workshops", "Business problem-solving", "Project-based application", "Feedback and expert coaching"],
@@ -162,7 +162,7 @@ const differenceSteps = [
   {
     title: "Transform",
     icon: "chart",
-    image: "/assets/training-difference-03-v2.png",
+    image: "/assets/training-difference-03-clean.png",
     accent: "navy",
     text: "Translate application into measurable results, new ways of working and lasting impact for your organisation.",
     items: ["Measurable business outcomes", "Improved performance & efficiency", "Capability building & adoption", "Sustained transformation"],
@@ -367,6 +367,19 @@ function Cta({
   );
 }
 
+function AcademyLockup({ className }: { className?: string }) {
+  return (
+    <div className={`${styles.academyLockup} ${className ?? ""}`} role="img" aria-label="Arete Transformation Academy — Learn, Apply, Transform">
+      <Image src="/assets/arete-partners-icon.png" alt="" width={290} height={240} />
+      <i aria-hidden="true" />
+      <span>
+        <strong>Transformation Academy</strong>
+        <small>Learn <b>|</b> Apply <b>|</b> Transform</small>
+      </span>
+    </div>
+  );
+}
+
 export default function TrainingsPage() {
   return (
     <main className={styles.page} id="main">
@@ -441,7 +454,7 @@ export default function TrainingsPage() {
                 <path d="M50 210 A160 160 0 0 1 210 50" />
               </svg>
               <div className={styles.loopCenter}>
-                <Image src="/assets/training-loop-logo-reference.png" alt="Arete Partners" width={195} height={175} />
+                <Image src="/assets/arete-partners-icon.png" alt="Arete Partners" width={290} height={240} />
                 <strong>Transforming Capability<br />Into Impact</strong>
               </div>
               {capabilityLoop.map((stage) => (
@@ -478,7 +491,7 @@ export default function TrainingsPage() {
       <section className={styles.flagshipSection} id="programmes">
         <div className={styles.container}>
           <div className={styles.flagshipTopline}>
-            <Image src="/assets/training-programme-brand-lockup.png" alt="Arete Transformation Academy — Learn, Apply, Transform" width={555} height={145} />
+            <AcademyLockup />
             <div className={styles.flagshipPromise}>
               <span>Better people.<br />Stronger organisations.<br />Brighter tomorrows.</span>
             </div>
@@ -539,7 +552,7 @@ export default function TrainingsPage() {
       <section className={styles.schoolsSection} id="schools">
         <div className={styles.container}>
           <div className={styles.schoolsTop}>
-            <Image className={styles.schoolsLogo} src="/assets/arete-partners-logo-header-navy.png" alt="Arete Partners" width={170} height={170} />
+            <Image className={styles.schoolsLogo} src="/assets/arete-partners-icon.png" alt="Arete Partners" width={290} height={240} />
             <header className={styles.schoolsHeader}>
               <p>Programme Schools</p>
               <h2>Five Schools. <em>End-to-End Capability.</em></h2>
@@ -591,7 +604,7 @@ export default function TrainingsPage() {
 
       <section className={styles.differenceSection} id="methodology">
         <div className={styles.container}>
-          <Image className={styles.differenceBrand} src="/assets/training-difference-brand-lockup.png" alt="Arete Transformation Academy — Learn, Apply, Transform" width={500} height={132} />
+          <AcademyLockup className={styles.differenceBrand} />
           <Image className={styles.differenceTopArt} src="/assets/training-difference-top-art.png" alt="" width={414} height={316} aria-hidden="true" />
           <header className={styles.differenceHeader}>
             <p><span aria-hidden="true" />The Arete Difference<span aria-hidden="true" /></p>
@@ -649,7 +662,7 @@ export default function TrainingsPage() {
 
       <section className={styles.learningFormatsSection} id="online">
         <div className={styles.container}>
-          <Image className={styles.learningFormatsBrand} src="/assets/training-flex-brand.png" alt="Arete Transformation Academy — Learn, Apply, Transform" width={455} height={130} />
+          <AcademyLockup className={styles.learningFormatsBrand} />
           <div className={styles.learningFormatsMotto}><i aria-hidden="true" /><span>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</span><i aria-hidden="true" /></div>
           <header className={styles.learningFormatsHeader}>
             <p><span aria-hidden="true" />Flexible Learning<span aria-hidden="true" /></p>
@@ -659,7 +672,7 @@ export default function TrainingsPage() {
 
           <div className={styles.learningFormatsGrid}>
             <article className={`${styles.learningFormatPanel} ${styles.onlinePanel}`}>
-              <Image className={styles.learningFormatPhoto} src="/assets/training-flex-online-v3.png" alt="Online learning platform displayed on a laptop" width={351} height={363} />
+              <Image className={styles.learningFormatPhoto} src="/assets/industry-hero-education.jpg" alt="Learners working together with a facilitator" width={1920} height={1080} />
               <div className={styles.learningFormatBody}>
                 <p className={styles.learningFormatEyebrow}><i><HeroIcon name="book" /></i>Online Programmes</p>
                 <h3>Learn from anywhere.<br />Apply everywhere.</h3>
@@ -678,7 +691,7 @@ export default function TrainingsPage() {
             </article>
 
             <article className={`${styles.learningFormatPanel} ${styles.academyPanel}`} id="corporate">
-              <Image className={styles.learningFormatPhoto} src="/assets/training-flex-corporate.png" alt="Corporate team applying learning in a facilitated workshop" width={289} height={391} />
+              <Image className={styles.learningFormatPhoto} src="/assets/about-hero-execution-boardroom.png" alt="Leadership team in a facilitated working session" width={1536} height={1024} />
               <div className={styles.learningFormatBody}>
                 <p className={styles.learningFormatEyebrow}><i><HeroIcon name="people" /></i>Corporate Transformation Academies</p>
                 <h3>Build capability inside<br />the organisation.</h3>
@@ -708,7 +721,7 @@ export default function TrainingsPage() {
 
       <section className={styles.aiLeanSection} id="ai-lean">
         <div className={styles.container}>
-          <Image className={styles.sectionAcademyBrand} src="/assets/t8-brand.png" alt="Arete Transformation Academy — Learn, Apply, Transform" width={497} height={133} />
+          <AcademyLockup className={styles.sectionAcademyBrand} />
           <div className={styles.sectionAcademyMotto}>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</div>
           <header className={styles.aiLeanHeader}>
             <p><span aria-hidden="true" />A More Intelligent Way to Operate<span aria-hidden="true" /></p>
@@ -749,7 +762,7 @@ export default function TrainingsPage() {
 
       <section className={styles.pathwaysSection} id="pathways">
         <div className={styles.container}>
-          <Image className={styles.sectionAcademyBrand} src="/assets/t9-brand.png" alt="Arete Transformation Academy — Learn, Apply, Transform" width={488} height={136} />
+          <AcademyLockup className={styles.sectionAcademyBrand} />
           <Image className={styles.pathwaysMountain} src="/assets/t9-mountain-v4.png" alt="" width={212} height={270} aria-hidden="true" />
           <div className={styles.sectionAcademyMotto}>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</div>
           <header className={styles.pathwaysHeader}>
@@ -782,8 +795,8 @@ export default function TrainingsPage() {
 
       <section className={styles.academyClosingSection} id="academy-closing">
         <div className={styles.container}>
-          <Image className={styles.sectionAcademyBrand} src="/assets/t10-brand.png" alt="Arete Transformation Academy — Learn, Apply, Transform" width={582} height={158} />
-          <Image className={styles.academyClosingVisual} src="/assets/t10-climbers-v3.png" alt="Team climbing toward a shared summit" width={972} height={941} />
+          <AcademyLockup className={styles.sectionAcademyBrand} />
+          <Image className={styles.academyClosingVisual} src="/assets/t10-climbers-v4.png" alt="Team climbing toward a shared summit" width={972} height={941} />
           <div className={styles.sectionAcademyMotto}>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</div>
           <div className={styles.academyClosingContent}>
             <div className={styles.academyClosingCopy}>

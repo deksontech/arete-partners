@@ -1,0 +1,542 @@
+/*
+  "What sets us apart": the execution gap, bridged.
+  The bridge is built as the visitor scrolls (see HomeApart.tsx): deck, then arch,
+  then each support and its card as the arch reaches it.
+  Typography carries !important because globals.css sets size, weight, colour
+  and line-height on main h2/h3/p/li with !important.
+*/
+
+.section {
+  --ap-navy: #020c4f;
+  --ap-navy-2: #0b1a6b;
+  --ap-plum: #b31d7c;
+  --ap-gold: #e2c68b;
+  --ap-gold-deep: #c7a052;
+  --ap-muted: #545b84;
+  --ap-line: #ece3d2;
+  --ap-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  padding: 104px 0 96px;
+  overflow: hidden;
+  /* Warm ivory, so it separates clearly from the cool lavender offerings section above. */
+  background:
+    radial-gradient(55% 40% at 50% 46%, rgb(226 198 139 / 0.22), transparent 70%),
+    radial-gradient(40% 30% at 50% 40%, rgb(179 29 124 / 0.05), transparent 70%),
+    linear-gradient(180deg, #fbf6ec 0%, #fdfaf4 55%, #ffffff 100%);
+  border-top: 1px solid rgb(199 160 82 / 0.28);
+}
+
+.inner {
+  width: min(1280px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  margin: 0 0 14px !important;
+  color: var(--ap-plum) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+}
+
+.head h2 {
+  margin: 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: clamp(32px, 3.6vw, 50px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.06 !important;
+}
+
+.contrast {
+  margin: 0 !important;
+  padding-bottom: 6px;
+  color: var(--ap-muted) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+
+.contrast strong {
+  color: var(--ap-navy);
+  font-weight: 700;
+}
+
+/* ---------- Bridge ---------- */
+
+.bridge {
+  position: relative;
+  aspect-ratio: 1200 / 300;
+}
+
+.bridgeArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bank {
+  fill: #f1e7d3;
+}
+
+/* Drawn strokes use user units (the bridge keeps a near-uniform scale),
+   so pathLength-based dash animation stays exact. */
+.deck,
+.arch,
+.archShadow,
+.support {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.archShadow {
+  stroke: rgb(179 29 124 / 0.12);
+  stroke-width: 14;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.arch {
+  stroke: url(#apart-arch);
+  stroke-width: 3.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.deck {
+  stroke: var(--ap-navy);
+  stroke-width: 3.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.support {
+  stroke: rgb(179 29 124 / 0.45);
+  stroke-width: 1.8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke 300ms ease;
+}
+
+.supportFocus {
+  stroke: var(--ap-plum);
+}
+
+/* Bank labels */
+.bankLabel {
+  position: absolute;
+  top: calc(250 / 300 * 100% + 12px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ap-navy);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.bankLabel[data-side="left"] {
+  left: 0;
+}
+
+.bankLabel[data-side="right"] {
+  right: 0;
+  flex-direction: row-reverse;
+}
+
+.bankLabel span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--ap-navy);
+}
+
+.bankLabel svg {
+  width: 19px;
+  height: 19px;
+  stroke: var(--ap-gold);
+}
+
+.gapLabel {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  margin: 0 !important;
+  color: rgb(2 12 79 / 0.45) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.24em !important;
+  line-height: 1 !important;
+  text-transform: uppercase;
+  transform: translate(-50%, 50%);
+  padding: 0 14px;
+}
+
+/* Differentiator nodes on the arch */
+.node {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1.5px rgb(179 29 124 / 0.35),
+    0 14px 28px -14px rgb(2 12 79 / 0.45);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition:
+    opacity 500ms ease,
+    transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.node svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--ap-plum);
+  transition: stroke 300ms ease;
+}
+
+.node.on {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.node.on.nodeFocus {
+  background: var(--ap-navy);
+  box-shadow:
+    0 0 0 6px rgb(226 198 139 / 0.3),
+    0 18px 32px -14px rgb(2 12 79 / 0.7);
+  transform: translate(-50%, -50%) scale(1.12);
+  transition-delay: 0ms !important;
+}
+
+.nodeFocus svg {
+  stroke: var(--ap-gold);
+}
+
+/* ---------- Cards under the supports ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  margin: 0 !important;
+  padding: 30px 26px 32px !important;
+  border-radius: 0 0 18px 18px;
+  outline: none;
+  text-align: center !important;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms ease,
+    transform 700ms var(--ap-ease),
+    background 300ms ease;
+}
+
+.card.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cardFocus {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0) 100%);
+}
+
+.card:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ap-plum);
+}
+
+.cardIcon {
+  display: none;
+}
+
+.card h3 {
+  margin: 0 0 10px !important;
+  text-align: inherit !important;
+  color: var(--ap-navy) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+  transition: color 300ms ease;
+}
+
+.cardFocus h3 {
+  color: var(--ap-plum) !important;
+}
+
+.card p {
+  margin: 0 !important;
+  text-align: inherit !important;
+  color: var(--ap-muted) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+/* ---------- Foot: lead + call to action ---------- */
+
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
+  margin-top: 48px;
+  padding: 28px 32px;
+  border: 1px solid var(--ap-line);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 20px 40px -28px rgb(2 12 79 / 0.25);
+}
+
+.lead {
+  max-width: 70ch;
+  margin: 0 !important;
+  color: var(--ap-muted) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+
+.lead strong {
+  color: var(--ap-navy);
+  font-weight: 700;
+}
+
+.lead em {
+  color: var(--ap-plum);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.cta {
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+
+.cta p {
+  margin: 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  text-align: right;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--ap-navy);
+  box-shadow: 0 16px 30px -18px rgb(2 12 79 / 0.9);
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.ctaButton svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--ap-gold);
+  transition: transform 250ms var(--ap-ease);
+}
+
+.ctaButton:hover {
+  background: var(--ap-plum);
+  transform: translateY(-1px);
+}
+
+.ctaButton:hover svg {
+  transform: translateX(4px);
+}
+
+.ctaButton:focus-visible {
+  outline: 2px solid var(--ap-plum);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .card {
+    transition: none !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .foot {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cta {
+    justify-items: start;
+  }
+
+  .cta p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 80px 0 72px;
+  }
+
+  .node {
+    width: 44px;
+    height: 44px;
+  }
+
+  .node svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .bankLabel {
+    font-size: 11px;
+  }
+
+  .bankLabel span {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .bankLabel svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    text-align: left !important;
+  }
+
+  .cardIcon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #f6eff8;
+    box-shadow: inset 0 0 0 1px rgb(179 29 124 / 0.18);
+  }
+
+  .cardIcon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--ap-plum);
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    width: calc(100% - 40px);
+  }
+
+  /* The bridge is drawn at roughly a quarter scale here; thicken its lines. */
+  .arch,
+  .deck {
+    stroke-width: 8;
+  }
+
+  .support {
+    stroke-width: 4.5;
+  }
+
+  .archShadow {
+    stroke-width: 30;
+  }
+
+  .bridge {
+    aspect-ratio: 1200 / 420;
+    margin-bottom: 8px;
+  }
+
+  .node {
+    width: 34px;
+    height: 34px;
+  }
+
+  .node svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .bankLabel {
+    font-size: 10.5px;
+  }
+
+  .bankLabel span {
+    display: none;
+  }
+
+  .gapLabel {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px 0 !important;
+  }
+
+  .foot {
+    padding: 24px 22px;
+  }
+
+  .ctaButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -45,16 +45,8 @@ function PurposeCardIcon({ name }: { name: "target" | "eye" | "handshake" }) {
   return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="primary" d="m4 23 9-9 8 4 6-3 17 12-7 7-6-3-5 5-6-4-5 3L4 23Z"/><path className="secondary" d="m15 25 10 7m2-17 8-4 9 8"/></svg>;
 }
 
-function PurposeEmblem() {
-  return <svg viewBox="0 0 96 96" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="mountain" d="M12 76 38 31l15 20 12-15 20 40H12Z"/><path className="ridge" d="m23 76 17-28 12 16 12-14 11 26"/><path className="flagpole" d="M57 43V13"/><path className="flag" d="M57 15h24l-7 8 7 8H57Z"/></svg>;
-}
-
 function SummitFlag() {
   return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none"><path className="pole" d="M10 44V6"/><circle cx="10" cy="6" r="2.5"/><path className="banner" d="M11 8h27l-8 9 8 9H11Z"/></svg>;
-}
-
-function FoundationMark() {
-  return <svg viewBox="0 0 72 56" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M5 49 26 17l11 16 8-11 22 27H5Z"/><path d="m15 49 13-20 10 14 8-10 12 16"/><path d="m31 49 9-12 8 12"/></svg>;
 }
 
 function PrincipleSummitIllustration() {
@@ -144,7 +136,7 @@ export function AboutPage() {
               <p>That belief became the foundation of<br /><strong>The Arete Execution System&trade;.</strong></p>
             </div>
             <div className="about-purpose-spec__mountain" aria-label="Execution path from people to performance">
-              <svg className="about-purpose-spec__path" viewBox="0 0 660 520" preserveAspectRatio="none" aria-hidden="true"><path d="M59 466 C120 462 160 441 204 420 S310 372 354 344 S430 272 470 229 S545 145 586 111 S596 56 589 32" /></svg>
+              <svg className="about-purpose-spec__path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vectorEffect="non-scaling-stroke" d="M8.4 89.8 L31.4 80.9 L54.7 66.2 L72.6 43.4 L90.5 20.7 L90.9 9" /></svg>
               {([[
                 "people", "People"
               ], ["gear", "Strategy & Operations"], ["monitor", "Process & Technology"], ["shield", "Risk & Governance"], ["chart", "Performance Delivery"]] as const).map(([icon,label]) => <div className="about-purpose-spec__node" key={label}><span><AboutIcon name={icon}/></span><b>{label}</b></div>)}
@@ -158,8 +150,8 @@ export function AboutPage() {
           </div>
         </div>
         <div className="about-purpose-spec__banner">
-          <span className="about-purpose-spec__emblem"><PurposeEmblem /></span>
-          <div className="about-purpose-spec__statement"><small>The Arete Principle&trade;</small><i /><strong>Business performance improves when<br />execution becomes a system&mdash;<br />not a collection of projects.</strong></div>
+          <span className="about-purpose-spec__emblem"><Image alt="" height={240} src="/assets/arete-partners-icon.png" width={290} /></span>
+          <div className="about-purpose-spec__statement"><small>The Arete Principle&trade;</small><i /><strong>Business performance improves when<br />{" "}execution becomes a system&mdash;<br />not a collection of projects.</strong></div>
           {[["target","Integrated Execution"],["gauge","Measurable Outcomes"],["cycle","Continuous Improvement"],["growth","Sustainable Impact"]].map(([icon,label]) => <div className="about-purpose-spec__principle" key={label}><PurposePrincipleIcon name={icon as "target" | "gauge" | "cycle" | "growth"}/><b>{label}</b></div>)}
         </div>
       </section>
@@ -192,7 +184,7 @@ export function AboutPage() {
             <b>“</b>
             <strong>Our belief is simple:</strong>
             <p>When strategy, people, and technology move together,<br /><em>extraordinary results</em> become inevitable.</p>
-            <span className="about-v2-foundation-mark"><FoundationMark /></span>
+            <span className="about-v2-foundation-mark"><Image alt="" height={240} src="/assets/arete-partners-icon.png" width={290} /></span>
             <span>That’s the <em>Arete</em> way.</span>
           </div>
         </div>
@@ -207,7 +199,7 @@ export function AboutPage() {
             {capabilities.map(([icon,title,text,href],index) => <article key={title}><header><span><AboutIcon name={icon}/></span><em>{String(index + 1).padStart(2,"0")}</em></header><h3>{title}</h3><i/><p>{text}</p><Link href={href}>Explore <b>→</b></Link></article>)}
           </div>
           <div className="about-v2-powered">Powered by <strong>The Arete Execution System&trade;</strong></div>
-          <div className="about-v2-cap-band"><span><FoundationMark /></span><p>Every capability is delivered through one integrated execution methodology—aligning strategy, governance, technology, people, and performance into measurable business outcomes.</p>{[["target","Strategy Alignment"],["gear","Operational Excellence"],["chip","Technology Enablement"],["people","People Empowerment"],["chart","Performance Impact"]].map(([icon,label]) => <div key={label}><AboutIcon name={icon as IconName}/><b>{label}</b></div>)}</div>
+          <div className="about-v2-cap-band"><span><Image alt="" height={240} src="/assets/arete-partners-icon.png" width={290} /></span><p>Every capability is delivered through one integrated execution methodology—aligning strategy, governance, technology, people, and performance into measurable business outcomes.</p>{[["target","Strategy Alignment"],["gear","Operational Excellence"],["chip","Technology Enablement"],["people","People Empowerment"],["chart","Performance Impact"]].map(([icon,label]) => <div key={label}><AboutIcon name={icon as IconName}/><b>{label}</b></div>)}</div>
         </div>
       </section>
 

@@ -146,6 +146,46 @@ function OperationalTriggersSection({ data }: { data: ServiceDirectionData }) {
   </section>;
 }
 
+type SpineCard = { eyebrow: string; title: string; bullets: string[]; icon: string };
+
+function SpineSection({ kicker, title, headingLevel = 1, lead, backbone, chips, leftKicker = "Signals we see", leftLabel, rightKicker = "What we enable", rightLabel, signals, enables, impacts, renderIcon, tint = false, startLabel = "From current reality", endLabel = "To sustained outcomes" }: {
+  kicker: React.ReactNode; title: React.ReactNode; headingLevel?: 1 | 2; lead: React.ReactNode; backbone: string; chips: string[];
+  leftKicker?: string; leftLabel: string; rightKicker?: string; rightLabel: string; signals: SpineCard[]; enables: SpineCard[];
+  impacts: { title: React.ReactNode; icon: string; key: string }[]; renderIcon: (name: string) => React.ReactNode; tint?: boolean; startLabel?: string; endLabel?: string;
+}) {
+  const Heading = headingLevel === 1 ? "h1" : "h2";
+  const card = (item: SpineCard, kind: "signal" | "enable") => <article className={`gx-card gx-card--${kind}`}>
+    <span className="gx-card__icon" aria-hidden="true">{renderIcon(item.icon)}</span>
+    <div><p className="gx-card__tag">{item.eyebrow}</p><h3>{item.title}</h3><BulletList bullets={item.bullets} /></div>
+  </article>;
+  return <section className={`growth-spine gx-spine${tint ? " gx-spine--tint" : ""}`}><div className="growth-container">
+    <div className="gx-intro">
+      <div><p className="gx-intro__kicker">{kicker}</p><Heading>{title}</Heading></div>
+      <div className="gx-intro__side">
+        <p>{lead}</p>
+        <div className="gx-backbone"><strong>{backbone}</strong><ul>{chips.map((chip) => <li key={chip}>{chip}</li>)}</ul></div>
+      </div>
+    </div>
+    <div className="gx-map">
+      <div className="gx-map__heads">
+        <div className="gx-head"><span>{leftKicker}</span><strong>{leftLabel}</strong></div>
+        <div aria-hidden="true" />
+        <div className="gx-head"><span>{rightKicker}</span><strong>{rightLabel}</strong></div>
+      </div>
+      <div className="gx-cap" aria-hidden="true"><b>{startLabel}</b></div>
+      {signals.map((item, index) => <div className="gx-row" key={item.title}>
+        {card(item, "signal")}
+        <div className="gx-link" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></div>
+        {enables[index] ? card(enables[index], "enable") : <div />}
+      </div>)}
+      <div className="gx-cap gx-cap--end" aria-hidden="true"><b>{endLabel}</b></div>
+    </div>
+    <div className="growth-impact-strip"><strong>Typical impact unlocked</strong>{impacts.map((item) => <div key={item.key}><span aria-hidden="true">{renderIcon(item.icon)}</span><p>{item.title}</p></div>)}</div>
+  </div></section>;
+}
+
+const toChips = (pill: string) => pill.split(/[•·]/).map((part) => part.trim()).filter(Boolean).map((part) => part.charAt(0) + part.slice(1).toLowerCase());
+
 function OperationalTransformationSystemSection() {
   const current = [
     { eyebrow: "Processes", title: "Manual, fragmented and inefficient processes", bullets: ["Siloed systems and data across functions.", "High manual effort, errors and long cycle times."], icon: "gear" },
@@ -164,46 +204,24 @@ function OperationalTransformationSystemSection() {
     { value: "Scalable AI adoption", label: "and measurable ROI", icon: "target" },
   ];
 
-  const column = (items: typeof current) => <div className="oe-system__cards">
-    {items.map((item) => <article key={item.title}>
-      <span className="oe-system__card-icon"><OperationalIcon name={item.icon} /></span>
-      <div><p>{item.eyebrow}</p><h3>{item.title}</h3><ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div>
-    </article>)}
-  </div>;
 
-  return <section className="oe-system" aria-labelledby="oe-system-title">
-    <div className="oe-system__inner">
-      <header className="oe-system__header">
-        <p className="oe-system__kicker">Tech-<span>Enabled</span> Transformation &amp; AI</p>
-        <h2 id="oe-system-title">From data and automation to <span>intelligent, high-performing enterprises</span></h2>
-        <p>We help organisations harness digital technologies, automation and AI to transform the way work gets done—<br className="oe-system__desktop-break" />simpler, faster and smarter, with measurable business impact.</p>
-      </header>
-
-      <div className="oe-system__backbone">
-        <span><OperationalIcon name="processor" /></span><strong>A practical, AI-enabled transformation system</strong>
-        <i aria-hidden="true" /><b>Digital · AI · Automation · People · Performance</b>
-      </div>
-
-      <div className="oe-system__map">
-        <div className="oe-system__column">
-          <header><strong>From Today</strong><span>Common challenges we see</span></header>
-          {column(current)}
-        </div>
-        <div className="oe-system__axis" aria-hidden="true">
-          <b>From current reality</b><i /><span>→</span><i /><b>To measurable impact</b>
-        </div>
-        <div className="oe-system__column">
-          <header><strong>To Tomorrow</strong><span>What we enable</span></header>
-          {column(future)}
-        </div>
-      </div>
-
-      <div className="oe-system__impact">
-        <strong>Typical impact unlocked</strong>
-        {impact.map((item) => <div key={item.value}><span><OperationalIcon name={item.icon} /></span><p><b>{item.value}</b><small>{item.label}</small></p></div>)}
-      </div>
-    </div>
-  </section>;
+  return <SpineSection
+    kicker={<>Tech-Enabled Transformation &amp; AI</>}
+    title={<>From data and automation to <span>intelligent, high-performing enterprises</span></>}
+    headingLevel={2}
+    lead="We help organisations harness digital technologies, automation and AI to transform the way work gets done—simpler, faster and smarter, with measurable business impact."
+    backbone="A practical, AI-enabled transformation system"
+    chips={["Digital", "AI", "Automation", "People", "Performance"]}
+    leftKicker="From Today"
+    leftLabel="Common challenges we see"
+    rightKicker="To Tomorrow"
+    rightLabel="What we enable"
+    signals={current}
+    enables={future}
+    impacts={impact.map((item) => ({ key: item.value, icon: item.icon, title: <><b>{item.value}</b> {item.label}</> }))}
+    renderIcon={(name) => <OperationalIcon name={name} />}
+    endLabel="To measurable impact"
+  />;
 }
 
 function cards(items: Array<[string,string,string[]]>, side: string): Card[] {
@@ -242,7 +260,7 @@ const sharedDriveBodies = [
 export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
   "operational-excellence": {
     hero: {
-      src: "/assets/operational-excellence-hero.png",
+      src: "/assets/operational-excellence-hero-clean.png",
       alt: "Tech Enabled Transformation, AI and Operational Excellence — Smarter Operations. A Stronger Tomorrow.",
       width: 1983,
       height: 793,
@@ -274,7 +292,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
   },
   "process-advisory": {
     hero: {
-      src: "/assets/process-advisory-hero.png",
+      src: "/assets/process-advisory-hero-clean.png",
       alt: "Business Process and Industry 4.0 — Intelligent Processes. A Smarter Tomorrow.",
       width: 1990,
       height: 800,
@@ -298,7 +316,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
   },
   "service-delivery": {
     hero: {
-      src: "/assets/service-delivery-hero.png",
+      src: "/assets/service-delivery-hero-clean.png",
       alt: "Service Delivery and Customer Experience — Seamless Delivery. Lasting Relationships.",
       width: 1983,
       height: 793,
@@ -320,7 +338,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
   },
   "corporate-function": {
     hero: {
-      src: "/assets/corporate-function-hero.png",
+      src: "/assets/corporate-function-hero-clean.png",
       alt: "Shared Services and Global Capability Centres — Global capability. Greater possibilities.",
       width: 1983,
       height: 793,
@@ -357,14 +375,20 @@ export function ServiceDirectionPage({ data }: { data: ServiceDirectionData }) {
       </section>
     ) : null}
     {data.driveArtwork ? <OperationalTransformationSystemSection /> : null}
-    <section className="growth-spine"><div className="growth-container">
-      <p className="growth-kicker">{data.kicker}</p><h1>{data.title}</h1><p className="growth-lead">{data.lead}</p>
-      <div className="growth-backbone"><div className="growth-backbone__label"><span><ServiceIcon name="process"/></span><strong>{data.backbone}</strong></div><div className="growth-backbone__pill">{data.backbonePill}</div></div>
-      <div className="growth-spine__map"><div className="growth-spine__column"><div className="growth-spine__head"><span>Signals we see</span><strong>{data.leftLabel}</strong></div>{data.signals.map(x=><article className="growth-spine-card" key={x.title}><span><ServiceIcon name={x.icon}/></span><div><p>{x.eyebrow}</p><h2>{x.title}</h2><BulletList bullets={x.bullets}/></div></article>)}</div>
-      <div className="growth-spine__axis" aria-hidden="true"><b>From current reality</b><span>⇄</span><b>To sustained outcomes</b></div>
-      <div className="growth-spine__column"><div className="growth-spine__head"><span>What we enable</span><strong>{data.rightLabel}</strong></div>{data.enables.map(x=><article className="growth-spine-card" key={x.title}><span><ServiceIcon name={x.icon}/></span><div><p>{x.eyebrow}</p><h2>{x.title}</h2><BulletList bullets={x.bullets}/></div></article>)}</div></div>
-      <ImpactStrip data={data}/>
-    </div></section>
+    <SpineSection
+      kicker={data.kicker}
+      title={data.title}
+      lead={data.lead}
+      backbone={data.backbone}
+      chips={toChips(data.backbonePill)}
+      leftLabel={data.leftLabel}
+      rightLabel={data.rightLabel}
+      signals={data.signals}
+      enables={data.enables}
+      impacts={data.impacts.map((item) => ({ key: item.title, icon: item.icon, title: item.title }))}
+      renderIcon={(name) => <ServiceIcon name={name} />}
+      tint={Boolean(data.driveArtwork)}
+    />
     {data.driveArtwork ? (
       <OperationalIntelligenceSection artwork={data.driveArtwork} />
     ) : (

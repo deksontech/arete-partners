@@ -1,0 +1,811 @@
+/*
+  Single insight / article page.
+  Layout follows the rajeshkoul.com article page; type is Arete's Montserrat
+  and colours are Arete navy, plum and gold.
+  Everything is scoped to .ap-article and marked !important where the
+  site-wide rules in globals.css would otherwise win.
+*/
+
+.ap-article {
+  --ap-navy: #020c4f;
+  --ap-navy-deep: #010838;
+  --ap-plum: #b31d7c;
+  --ap-gold: #e2c68b;
+  --ap-text: #4a5179;
+  --ap-soft: #5f6488;
+  --ap-card: #faf8fc;
+  --ap-card-line: #e4dfec;
+  --ap-rule: #ddd7e7;
+  --ap-tint: #f4eef8;
+  --ap-on-dark: #c9cff0;
+
+  color: var(--ap-navy);
+  background: #ffffff;
+}
+
+/* The old Arete article styling drew gradient borders and glows with
+   ::before / ::after; the rajeshkoul.com layout has none. */
+html body main .ap-article :is(.article-pullquote, .article-callout, .article-summary, .article-summary-grid article, .arc-lens, .arc-grid article, .shift-grid article, .density-definition, .article-conclusion, .article-related, .article-section, .article-section header, .article-section header span, .article-hero h1, .article-hero h1 span, .article-toc nav a, .article-author, .article-author-mark, .article-infographic, .article-shell, .article-content)::before,
+html body main .ap-article :is(.article-pullquote, .article-callout, .article-summary, .article-summary-grid article, .arc-lens, .arc-grid article, .shift-grid article, .density-definition, .article-conclusion, .article-related, .article-section, .article-section header, .article-section header span, .article-hero h1, .article-hero h1 span, .article-toc nav a, .article-author, .article-author-mark, .article-infographic, .article-shell, .article-content)::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ---------- Hero ---------- */
+
+html body main .ap-article .article-hero {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  min-height: 650px !important;
+  height: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--ap-navy-deep) !important;
+  color: #ffffff !important;
+}
+
+html body main .ap-article .article-hero img {
+  object-fit: cover !important;
+  object-position: 70% center !important;
+}
+
+html body main .ap-article .article-hero-shade {
+  position: absolute !important;
+  inset: 0 !important;
+  background:
+    linear-gradient(90deg, rgb(2 12 79 / 0.95) 0, rgb(2 12 79 / 0.8) 44%, rgb(2 12 79 / 0.2) 76%),
+    linear-gradient(rgb(2 12 79 / 0) 42%, rgb(2 12 79 / 0.7)) !important;
+}
+
+html body main .ap-article .article-hero-inner {
+  position: relative !important;
+  z-index: 1 !important;
+  width: min(1240px, calc(100% - 64px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 120px 0 64px !important;
+  text-align: left !important;
+}
+
+html body main .ap-article .article-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 0 54px !important;
+  color: #eef0f8 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  text-decoration: none !important;
+}
+
+html body main .ap-article .article-back svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+html body main .ap-article .article-label {
+  margin: 0 0 21px !important;
+  color: var(--ap-gold) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.25em !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-hero h1 {
+  max-width: 980px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(42px, 5.4vw, 76px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.04 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html body main .ap-article .article-hero h1 span {
+  display: inline !important;
+  color: var(--ap-gold) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html body main .ap-article .article-deck {
+  margin: 23px 0 25px !important;
+  color: #eef0f8 !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+
+html body main .ap-article .article-byline {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-byline span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 13px !important;
+}
+
+html body main .ap-article .article-byline b {
+  color: #ffffff !important;
+}
+
+html body main .ap-article .article-byline i {
+  display: block !important;
+  width: 1px !important;
+  height: 16px !important;
+  background: rgb(255 255 255 / 0.35) !important;
+}
+
+html body main .ap-article .article-byline svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* ---------- Shell: sticky contents + article ---------- */
+
+html body main .ap-article .article-shell {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 320px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 86px !important;
+  width: min(1361px, calc(100% - 64px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 82px 0 110px !important;
+}
+
+html body main .ap-article .article-toc {
+  position: sticky !important;
+  top: 112px !important;
+  padding: 25px 22px 20px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-top: 3px solid var(--ap-plum) !important;
+  border-radius: 0 0 16px 16px !important;
+  background: rgb(250 248 252 / 0.92) !important;
+  box-shadow: 0 18px 42px rgb(2 12 79 / 0.07) !important;
+}
+
+html body main .ap-article .article-toc::before,
+html body main .ap-article .article-toc::after {
+  content: none !important;
+}
+
+html body main .ap-article .article-toc > p {
+  margin: 0 0 20px !important;
+  color: var(--ap-soft) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.23em !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-toc nav a {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  gap: 9px !important;
+  padding: 12px 2px !important;
+  border-bottom: 1px solid var(--ap-rule) !important;
+  color: var(--ap-soft) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  text-decoration: none !important;
+  transition: color 160ms ease !important;
+}
+
+html body main .ap-article .article-toc nav a:hover {
+  color: var(--ap-navy) !important;
+}
+
+html body main .ap-article .article-toc nav a i {
+  color: var(--ap-plum) !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .article-toc nav a span {
+  color: inherit !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+html body main .ap-article .article-content {
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+/* Shared small label */
+html body main .ap-article .article-eyebrow {
+  margin: 0 0 14px !important;
+  color: var(--ap-plum) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.24em !important;
+  line-height: 1.2 !important;
+}
+
+/* ---------- Executive summary ---------- */
+
+html body main .ap-article .article-summary {
+  padding: 0 0 64px !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+html body main .ap-article .article-summary h2 {
+  max-width: 1080px !important;
+  margin: 0 0 24px !important;
+  color: var(--ap-navy) !important;
+  font-size: clamp(32px, 3.2vw, 44px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.12 !important;
+}
+
+html body main .ap-article .article-summary h2 span {
+  color: var(--ap-plum) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html body main .ap-article .article-summary > p:not(.article-eyebrow) {
+  max-width: 980px !important;
+  margin: 0 0 34px !important;
+  color: var(--ap-text) !important;
+  font-size: 19px !important;
+  line-height: 1.75 !important;
+}
+
+html body main .ap-article .article-summary-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+html body main .ap-article .article-summary-grid article {
+  min-height: 205px !important;
+  padding: 29px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 18px !important;
+  background: var(--ap-card) !important;
+  box-shadow: 0 18px 40px rgb(2 12 79 / 0.07) !important;
+}
+
+html body main .ap-article .article-summary-grid svg {
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 0 20px !important;
+  color: var(--ap-plum) !important;
+  stroke: var(--ap-plum) !important;
+}
+
+html body main .ap-article .article-summary-grid strong {
+  display: block !important;
+  margin: 0 0 8px !important;
+  color: var(--ap-navy) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+html body main .ap-article .article-summary-grid span {
+  display: block !important;
+  color: var(--ap-soft) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+/* ---------- ARC lens panel ---------- */
+
+html body main .ap-article .arc-lens {
+  margin: 0 0 80px !important;
+  padding: 35px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--ap-navy) !important;
+  box-shadow: 0 24px 50px rgb(2 12 79 / 0.14) !important;
+  color: #ffffff !important;
+}
+
+html body main .ap-article .arc-lens > div:first-child {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  margin: 0 0 28px !important;
+}
+
+html body main .ap-article .arc-lens .article-eyebrow {
+  color: var(--ap-gold) !important;
+}
+
+html body main .ap-article .arc-lens h2 {
+  max-width: 500px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: 28px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+}
+
+html body main .ap-article .arc-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+html body main .ap-article .arc-grid article {
+  padding: 20px !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 10px !important;
+  background: rgb(255 255 255 / 0.067) !important;
+}
+
+html body main .ap-article .arc-grid b {
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 0 24px !important;
+  border-radius: 50% !important;
+  background: var(--ap-plum) !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .arc-grid h3 {
+  margin: 0 0 8px !important;
+  color: #ffffff !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .arc-grid p {
+  margin: 0 !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+}
+
+/* ---------- Numbered sections ---------- */
+
+html body main .ap-article .article-section {
+  margin: 0 0 84px !important;
+  scroll-margin-top: 120px !important;
+}
+
+html body main .ap-article .article-section header {
+  display: grid !important;
+  grid-template-columns: 58px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 18px !important;
+  margin: 0 0 31px !important;
+}
+
+html body main .ap-article .article-section header span {
+  display: grid !important;
+  place-items: center !important;
+  width: 51px !important;
+  height: 51px !important;
+  border-radius: 9px !important;
+  background: var(--ap-plum) !important;
+  box-shadow: 0 12px 24px rgb(179 29 124 / 0.16) !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .article-section header h2 {
+  margin: 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: clamp(26px, 2.4vw, 34px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.17 !important;
+}
+
+html body main .ap-article .article-section > p {
+  margin: 0 0 24px !important;
+  color: var(--ap-text) !important;
+  font-size: 17px !important;
+  line-height: 1.86 !important;
+}
+
+html body main .ap-article .article-section em {
+  color: var(--ap-navy) !important;
+  font-style: italic !important;
+}
+
+/* Pull quote */
+html body main .ap-article .article-pullquote {
+  position: relative !important;
+  margin: 40px 0 !important;
+  padding: 32px 36px 32px 74px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--ap-tint) !important;
+  box-shadow: none !important;
+}
+
+html body main .ap-article .article-pullquote span {
+  position: absolute !important;
+  top: 18px !important;
+  left: 24px !important;
+  color: var(--ap-plum) !important;
+  font-size: 64px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+html body main .ap-article .article-pullquote p {
+  margin: 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 22px !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+}
+
+/* Callout */
+html body main .ap-article .article-callout {
+  margin: 36px 0 !important;
+  padding: 27px 30px !important;
+  border: 0 !important;
+  border-left: 4px solid var(--ap-plum) !important;
+  border-radius: 0 !important;
+  background: var(--ap-tint) !important;
+}
+
+html body main .ap-article .article-callout strong {
+  color: var(--ap-plum) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-callout p {
+  margin: 8px 0 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+/* Infographic */
+html body main .ap-article .article-infographic {
+  margin: 4px 0 84px !important;
+}
+
+html body main .ap-article .article-infographic img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  box-shadow: 0 24px 55px rgb(2 12 79 / 0.12) !important;
+}
+
+html body main .ap-article .article-infographic figcaption {
+  margin: 14px 0 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* From / to shift cards */
+html body main .ap-article .shift-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 36px 0 !important;
+}
+
+html body main .ap-article .shift-grid article {
+  min-height: 190px !important;
+  padding: 24px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 10px !important;
+  background: var(--ap-card) !important;
+  box-shadow: 0 14px 32px rgb(2 12 79 / 0.055) !important;
+}
+
+html body main .ap-article .shift-grid span,
+html body main .ap-article .shift-grid i {
+  display: block !important;
+  color: var(--ap-plum) !important;
+  font-size: 10px !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .shift-grid i {
+  margin: 20px 0 7px !important;
+}
+
+html body main .ap-article .shift-grid strong {
+  display: block !important;
+  margin: 7px 0 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+html body main .ap-article .shift-grid i + strong {
+  margin-top: 0 !important;
+}
+
+/* Dark definition + conclusion panels */
+html body main .ap-article .density-definition,
+html body main .ap-article .article-conclusion {
+  border: 0 !important;
+  background: var(--ap-navy) !important;
+  box-shadow: 0 24px 50px rgb(2 12 79 / 0.14) !important;
+  color: #ffffff !important;
+}
+
+html body main .ap-article .density-definition {
+  margin: 36px 0 !important;
+  padding: 36px !important;
+  border-radius: 14px !important;
+}
+
+html body main .ap-article .density-definition .article-eyebrow,
+html body main .ap-article .article-conclusion .article-eyebrow {
+  color: var(--ap-gold) !important;
+}
+
+html body main .ap-article .density-definition h3 {
+  margin: 0 0 10px !important;
+  color: #ffffff !important;
+  font-size: 36px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.4 !important;
+}
+
+html body main .ap-article .density-definition > p:last-child,
+html body main .ap-article .article-conclusion > p:last-child {
+  max-width: 650px !important;
+  margin: 0 !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+
+html body main .ap-article .article-conclusion {
+  margin: 20px 0 75px !important;
+  padding: 48px !important;
+  border-radius: 16px !important;
+  text-align: center !important;
+}
+
+html body main .ap-article .article-conclusion h2 {
+  max-width: 650px !important;
+  margin: 0 auto 16px !important;
+  color: #ffffff !important;
+  font-size: clamp(26px, 2.5vw, 34px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.22 !important;
+  text-align: center !important;
+}
+
+html body main .ap-article .article-conclusion > p:last-child {
+  max-width: 620px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+html body main .ap-article .article-conclusion .article-eyebrow {
+  text-align: center !important;
+}
+
+/* Related reading, author, disclaimer */
+html body main .ap-article .article-related {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+  margin: 0 0 56px !important;
+  padding: 32px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ap-rule) !important;
+  border-bottom: 1px solid var(--ap-rule) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html body main .ap-article .article-related h2 {
+  max-width: 550px !important;
+  margin: 0 0 9px !important;
+  color: var(--ap-navy) !important;
+  font-size: 25px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+html body main .ap-article .article-related > div > p:last-child {
+  margin: 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 13px !important;
+}
+
+html body main .ap-article .article-related > a {
+  display: inline-flex !important;
+  flex: none !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: var(--ap-plum) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html body main .ap-article .article-related > a svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+html body main .ap-article .article-author {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+html body main .ap-article .article-author-mark {
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background: var(--ap-plum) !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .article-author p {
+  margin: 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+html body main .ap-article .article-author h2 {
+  margin: 2px 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-author span {
+  color: var(--ap-soft) !important;
+  font-size: 12px !important;
+}
+
+html body main .ap-article .article-disclaimer {
+  margin: 35px 0 0 !important;
+  padding: 24px 0 0 !important;
+  border-top: 1px solid var(--ap-rule) !important;
+  color: var(--ap-soft) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  html body main .ap-article .article-shell {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    padding-top: 56px !important;
+  }
+
+  html body main .ap-article .article-toc {
+    position: static !important;
+  }
+}
+
+@media (max-width: 720px) {
+  html body main .ap-article .article-hero {
+    min-height: 560px !important;
+  }
+
+  html body main .ap-article .article-hero-inner {
+    width: calc(100% - 40px) !important;
+    padding: 90px 0 44px !important;
+  }
+
+  html body main .ap-article .article-back {
+    margin-bottom: 36px !important;
+  }
+
+  html body main .ap-article .article-label {
+    font-size: 10px !important;
+    letter-spacing: 0.16em !important;
+  }
+
+  html body main .ap-article .article-deck {
+    font-size: 18px !important;
+  }
+
+  html body main .ap-article .article-shell {
+    width: calc(100% - 40px) !important;
+    padding-bottom: 72px !important;
+  }
+
+  html body main .ap-article .article-summary-grid,
+  html body main .ap-article .arc-grid,
+  html body main .ap-article .shift-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  html body main .ap-article .arc-lens > div:first-child,
+  html body main .ap-article .article-related {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  html body main .ap-article .arc-lens,
+  html body main .ap-article .density-definition {
+    padding: 26px !important;
+  }
+
+  html body main .ap-article .article-conclusion {
+    padding: 34px 24px !important;
+  }
+
+  html body main .ap-article .article-section header {
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  html body main .ap-article .article-section header span {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  html body main .ap-article .article-section > p {
+    font-size: 16px !important;
+  }
+
+  html body main .ap-article .article-pullquote {
+    padding: 28px 22px 26px 56px !important;
+  }
+
+  html body main .ap-article .article-pullquote span {
+    left: 16px !important;
+    font-size: 48px !important;
+  }
+
+  html body main .ap-article .article-pullquote p {
+    font-size: 18px !important;
+  }
+}

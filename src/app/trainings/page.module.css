@@ -9606,134 +9606,477 @@
   .academyClosingVisual{height:330px}.academyClosingCopy h2{font-size:44px!important}.academyClosingCopy>span{font-size:16px}.academyClosingCopy>div:not(.academyClosingOutcomes){flex-direction:column}.academyClosingOutcomes{grid-template-columns:1fr}.academyClosingOutcomes p{border-top:1px solid #e21882;border-left:0}
 }
 
-/* Keep the academy hero in its original landscape composition on phones. */
-@media (max-width: 620px) {
-  .hero {
-    display: block;
-    width: 100%;
-    min-height: 0;
-    aspect-ratio: 1672 / 850;
+/* ==========================================================================
+   Phone layout fixes (added after a full mobile review).
+   The hero uses the stacked layout defined in the 900px block above.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .flagshipSection .programmeFooter span {
+    font-size: 12px;
   }
 
-  .hero .container {
-    width: 100%;
-    height: 100%;
+  .flagshipSection .programmeFooter small {
+    font-size: 10px !important;
+    margin-bottom: 3px;
   }
+}
 
-  .heroArtwork {
-    display: block;
-    width: 49%;
-    height: 100%;
-  }
-
-  .heroGrid {
-    height: 100%;
-    grid-template-columns: 58% 42%;
-    gap: 0;
-  }
-
-  .heroCopy {
-    width: auto;
-    max-width: none;
-    height: 100%;
-    margin: 0;
-    padding: 4.5% 4% 3.2% 5.2%;
-  }
-
-  .heroEyebrow {
-    gap: 5px;
-    margin-bottom: 5px;
-    font-size: clamp(4px, 1.25vw, 6px);
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
-
-  .heroEyebrow::before {
-    width: 17px;
-    height: 4px;
-    background-size: 17px 1px, 17px 1px;
-  }
-
+@media (max-width: 650px) {
   .hero h1 {
-    font-size: clamp(14px, 4.1vw, 19px) !important;
-    line-height: 1.03 !important;
-  }
-
-  .hero h1 span {
-    margin-top: 1px;
+    font-size: 38px !important;
   }
 
   .heroLead {
-    margin-top: 5px !important;
-    font-size: clamp(4px, 1.15vw, 5.5px) !important;
-    line-height: 1.4 !important;
+    font-size: 15px !important;
   }
 
-  .heroHighlights {
+  /* Online programmes / corporate academy: photo on top, text underneath, no overlap. */
+  .learningFormatPanel {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .learningFormatPhoto,
+  .academyPanel .learningFormatPhoto {
+    position: relative;
+    top: auto;
+    right: auto;
     width: 100%;
-    margin-top: 7px;
+    height: 200px;
+    opacity: 1;
   }
 
-  .heroHighlight,
-  .heroHighlight + .heroHighlight {
-    gap: 4px;
-    padding: 0 4px;
-  }
-
-  .heroHighlight span {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-  }
-
-  .heroHighlight svg {
-    width: 10px;
-    height: 10px;
-  }
-
-  .heroHighlight strong {
-    font-size: clamp(3.5px, 1vw, 5px) !important;
-    line-height: 1.15 !important;
-  }
-
-  .hero .heroActions {
-    flex-direction: row;
-    gap: 4px;
-    margin-top: 7px;
-  }
-
-  .heroActions .cta {
-    width: auto;
-    min-width: 0;
-    min-height: 15px;
-    flex: 1 1 0;
-    border-radius: 4px;
-    padding: 0 5px;
-    font-size: clamp(3px, 0.92vw, 4.5px) !important;
-  }
-
-  .heroSignature {
-    margin-top: auto;
-    padding-top: 5px;
-  }
-
-  .heroSignature > span {
-    width: 20px;
-    height: 1px;
-    margin-bottom: 4px;
-  }
-
-  .heroSignature p,
-  .heroCopy .heroSignature p:not(.heroEyebrow):not(.heroLead) {
-    font-size: clamp(2.5px, 0.72vw, 3.5px) !important;
-    letter-spacing: 0.22em !important;
-  }
-
-  .heroSignature b {
-    margin-inline: 2px;
-  }
-
-  .heroSystem {
+  .learningFormatPanel::after,
+  .academyPanel::after {
     display: none;
   }
+
+  .learningFormatBody {
+    height: auto;
+  }
+
+  .onlineFormatGrid,
+  .academyJourney {
+    margin-top: 20px;
+  }
+
+  .learningFormatBody > a {
+    margin-top: 28px;
+  }
+
+  /* Heading break is hidden on phones; keep the second line on its own line. */
+  .aiLeanHeader h2 strong {
+    display: block;
+  }
+
+  /* Decorative side motto and card photos crowd the pathways on a phone. */
+  .pathwaysSection .sectionAcademyMotto,
+  .pathwaysList article > img {
+    display: none;
+  }
+
+  .academyClosingCopy h2 {
+    font-size: 34px !important;
+  }
+}
+
+/* Minimum readable text sizes on phones. */
+@media (max-width: 650px) {
+  .heroSignature p,
+  .heroCopy .heroSignature p:not(.heroEyebrow):not(.heroLead) {
+    font-size: 11px !important;
+  }
+
+  .whyPillar strong {
+    font-size: 12px !important;
+  }
+
+  .programmeContent li {
+    font-size: 13px !important;
+  }
+
+  .impactStep strong {
+    font-size: 13px !important;
+  }
+
+  .impactStep p {
+    font-size: 12px !important;
+  }
+
+  .flagshipFootnote span,
+  .flagshipFootnote strong,
+  .differenceFootnote span,
+  .schoolsFootnote span,
+  .academySectionFoot > div {
+    font-size: 11px !important;
+  }
+
+  .academyJourney small {
+    font-size: 12px !important;
+  }
+}
+
+/* ===== Trainings: one type system and the site palette (navy #020c4f, plum #b31d7c, gold #c7a052, body #3d4166). ===== */
+:global(#main).page :is(h1, h2, h3, h4, p, span, strong, em, b, small, li, a, div, button) { font-family: Montserrat, Arial, sans-serif !important; }
+
+/* Section labels */
+:global(#main).page :is(.whyEyebrow, .flagshipHeader > p, .schoolsHeader > p, .differenceHeader > p, .learningFormatsHeader > p, .aiLeanHeader > p, .pathwaysHeader > p, .learningFormatEyebrow) {
+  color: #b31d7c !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .12em !important; text-transform: uppercase !important; line-height: 1.3 !important;
+}
+
+/* Section headings */
+:global(#main).page :is(.whyCopy h2, .flagshipHeader h2, .schoolsHeader h2, .differenceHeader h2, .learningFormatsHeader h2, .aiLeanHeader h2, .pathwaysHeader h2) {
+  color: #020c4f !important; font-size: clamp(34px, 3.3vw, 50px) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -.01em !important;
+}
+:global(#main).page :is(.whyCopy h2, .flagshipHeader h2, .schoolsHeader h2, .differenceHeader h2, .learningFormatsHeader h2, .aiLeanHeader h2, .pathwaysHeader h2) :is(span, em, strong) {
+  font-size: inherit !important; font-weight: inherit !important; font-style: normal !important; color: #020c4f !important;
+}
+:global(#main).page :is(.whyCopy h2 span, .flagshipHeader h2 em, .schoolsHeader h2 em, .learningFormatsHeader h2 strong, .aiLeanHeader h2 strong, .pathwaysHeader h2 strong) { color: #b31d7c !important; }
+:global(#main).page .differenceHeader h2 span:nth-of-type(odd) { color: #020c4f !important; }
+:global(#main).page .differenceHeader h2 span:last-of-type { color: #b31d7c !important; }
+:global(#main).page .academyClosingCopy h2 { color: #020c4f !important; font-size: clamp(36px, 3.8vw, 56px) !important; font-weight: 700 !important; line-height: 1.1 !important; }
+:global(#main).page .academyClosingCopy h2 strong { font-weight: inherit !important; color: #b31d7c !important; }
+
+/* Hero (dark): gold accent, readable signature */
+:global(#main).page .heroCopy h1 { font-size: clamp(40px, 4vw, 60px) !important; font-weight: 700 !important; line-height: 1.08 !important; }
+:global(#main).page .heroCopy h1 span { color: #c7a052 !important; }
+:global(#main).page .heroEyebrow { color: #c7a052 !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .12em !important; }
+:global(#main).page .heroCopy .heroLead { font-size: 18px !important; line-height: 1.65 !important; }
+:global(#main).page .heroSignature p { font-size: 13px !important; }
+
+/* Section intros */
+:global(#main).page :is(.whyCopy p, .flagshipHeader > span, .schoolsHeader > span, .differenceHeader > div, .learningFormatsHeader > div, .aiLeanHeader > div, .pathwaysHeader > div, .academyClosingCopy > span) {
+  color: #3d4166 !important; font-size: 17px !important; font-weight: 400 !important; line-height: 1.65 !important;
+}
+
+/* Body copy colour: one navy for titles, one grey-navy for text */
+:global(#main).page :is(.schoolCardBody p, .schoolCardBody li, .schoolPromiseIntro p, .differenceCardBody p, .differenceCardBody li, .differencePromiseIntro p, .differenceOutcomes p, .learningFormatBody p, .learningFormatsValueStrip small, .aiLeanPrinciples p, .aiLeanBridge span, .aiLeanSteps p, .aiLeanNote span, .pathwaysList header p, .pathwaysPromise span, .academyClosingOutcomes span, .cleanCard p, .loopStage p, .programmeSubtitle, .impactStep p, .impactIntro p, .onlineFormatGrid small, .academyJourney small) { color: #3d4166 !important; }
+:global(#main).page :is(.learningFormatsMotto span, .learningFormatBody h3, .learningFormatBody .learningFormatEyebrow ~ h3, .learningFormatsValueStrip strong, .aiLeanPrinciples strong, .aiLeanSteps h3, .aiLeanNote strong, .pathwaysList h3, .pathwaysList article div span, .pathwaysPromise strong, .pathwaysPromise b, .academyClosingOutcomes strong, .sectionAcademyMotto) { color: #020c4f !important; }
+:global(#main).page :is(.schoolsMantra, .schoolsFootnote span, .differenceFootnote span, .academySectionFoot) { color: #3d4166 !important; }
+:global(#main).page .aiLeanNote p b { color: #020c4f !important; }
+
+/* Accents: plum on light backgrounds */
+:global(#main).page :is(.loopStage strong, .aiLeanSteps article > span, .academyJourney div > span, .programmeFooter small) { color: #b31d7c !important; }
+:global(#main).page .schoolCardBody a { color: #b31d7c !important; }
+
+/* Sizes: nothing under 12px, body 14.5–16px */
+:global(#main).page .whyPillar strong { font-size: 14px !important; }
+:global(#main).page .loopStage div p { font-size: 14px !important; line-height: 1.5 !important; }
+:global(#main).page .cleanCard h3 { font-size: 17px !important; }
+:global(#main).page .cleanCard p { font-size: 15px !important; line-height: 1.55 !important; }
+:global(#main).page .whyQuote strong { font-size: 20px !important; }
+
+:global(#main).page .programmeContent h3 { font-size: 16px !important; line-height: 1.25 !important; }
+:global(#main).page .programmeContent .programmeSubtitle { font-size: 13px !important; line-height: 1.45 !important; }
+:global(#main).page .programmeContent ul li { font-size: 13px !important; line-height: 1.4 !important; }
+:global(#main).page .programmeFooter div span { font-size: 11.5px !important; line-height: 1.3 !important; }
+:global(#main).page .programmeFooter div span small { font-size: 11px !important; }
+:global(#main).page .impactIntro div strong { font-size: 17px !important; }
+:global(#main).page .impactIntro div p { font-size: 14px !important; }
+:global(#main).page .impactStep strong { font-size: 14px !important; }
+:global(#main).page .impactStep p { font-size: 12.5px !important; line-height: 1.4 !important; }
+:global(#main).page .flagshipFootnote span, :global(#main).page .flagshipFootnote div strong { font-size: 12px !important; }
+:global(#main).page .flagshipPromise span { font-size: 14px !important; }
+
+:global(#main).page .schoolCardBody h3 { font-size: 20px !important; }
+:global(#main).page .schoolCardBody p { font-size: 15px !important; line-height: 1.55 !important; }
+:global(#main).page .schoolCardBody ul li { font-size: 14px !important; line-height: 1.5 !important; }
+:global(#main).page .schoolPromiseIntro div strong { font-size: 19px !important; }
+:global(#main).page .schoolPromiseIntro div p { font-size: 14.5px !important; }
+:global(#main).page .schoolPromiseItems div strong { font-size: 14px !important; }
+:global(#main).page .schoolsFootnote div span, :global(#main).page .differenceFootnote span, :global(#main).page .academySectionFoot, :global(#main).page .learningFormatsClosing span { font-size: 12px !important; }
+
+:global(#main).page .differenceCardBody h3 { font-size: 28px !important; font-weight: 700 !important; }
+:global(#main).page .differenceCardBody p { font-size: 15px !important; }
+:global(#main).page .differenceCardBody ul li { font-size: 15px !important; }
+:global(#main).page .differencePromiseIntro div strong { font-size: 18px !important; }
+:global(#main).page .differencePromiseIntro div p { font-size: 14.5px !important; }
+:global(#main).page .differenceOutcomes div strong { font-size: 15px !important; }
+:global(#main).page .differenceOutcomes div p { font-size: 14px !important; line-height: 1.5 !important; }
+
+:global(#main).page .learningFormatBody h3 { font-size: clamp(26px, 2.3vw, 34px) !important; font-weight: 700 !important; line-height: 1.2 !important; }
+:global(#main).page .learningFormatBody p { font-size: 15.5px !important; line-height: 1.6 !important; }
+:global(#main).page .learningFormatBody .learningFormatEyebrow { font-size: 13px !important; }
+:global(#main).page .onlineFormatGrid div span strong { font-size: 15px !important; }
+:global(#main).page .onlineFormatGrid div span small { font-size: 13px !important; }
+:global(#main).page .academyJourney div span { font-size: 12px !important; }
+:global(#main).page .academyJourney div p strong { font-size: 14.5px !important; }
+:global(#main).page .academyJourney div p small { font-size: 12.5px !important; }
+:global(#main).page .learningFormatsValueStrip div span strong { font-size: 15px !important; }
+:global(#main).page .learningFormatsValueStrip div span small { font-size: 14px !important; }
+:global(#main).page .learningFormatsMotto span, :global(#main).page .sectionAcademyMotto { font-size: 13px !important; }
+
+:global(#main).page .aiLeanPrinciples div strong { font-size: 20px !important; }
+:global(#main).page .aiLeanPrinciples div p { font-size: 15px !important; }
+:global(#main).page .aiLeanBridge span, :global(#main).page .aiLeanBridge span b { font-size: 13px !important; }
+:global(#main).page .aiLeanSteps article span { font-size: 13px !important; }
+:global(#main).page .aiLeanSteps article div h3 { font-size: 19px !important; }
+:global(#main).page .aiLeanSteps article div p { font-size: 14.5px !important; line-height: 1.5 !important; }
+:global(#main).page .aiLeanNote div strong { font-size: 16px !important; }
+:global(#main).page .aiLeanNote div span { font-size: 14px !important; }
+:global(#main).page .aiLeanNote p b { font-size: 13px !important; }
+
+:global(#main).page .pathwaysList article header h3 { font-size: 18px !important; }
+:global(#main).page .pathwaysList article header p { font-size: 14px !important; line-height: 1.5 !important; }
+:global(#main).page .pathwaysList article div span { font-size: 13.5px !important; }
+:global(#main).page .pathwaysAside strong { font-size: 19px !important; }
+:global(#main).page .pathwaysAside span { font-size: 15px !important; }
+:global(#main).page .pathwaysPromise div strong { font-size: 17px !important; }
+:global(#main).page .pathwaysPromise div span { font-size: 15px !important; }
+:global(#main).page .pathwaysPromise p b { font-size: 13.5px !important; }
+
+:global(#main).page .academyClosingOutcomes p strong { font-size: 18px !important; }
+:global(#main).page .academyClosingOutcomes p span { font-size: 15.5px !important; }
+:global(#main).page :is(.differenceHeader, .learningFormatsHeader, .aiLeanHeader) h2 :is(span, strong, em),
+:global(#main).page :is(.differenceHeader, .learningFormatsHeader, .aiLeanHeader) h2,
+:global(#main).page .learningFormatBody h3,
+:global(#main).page .learningFormatsClosing em { font-family: Montserrat, Arial, sans-serif !important; }
+:global(#main).page :is(.differenceHeader, .learningFormatsHeader, .aiLeanHeader) h2 :is(span, strong, em) { font-size: inherit !important; font-weight: 700 !important; font-style: normal !important; }
+
+/* Let cards and sections grow with the larger text instead of clipping it. */
+:global(#main).page :is(.flagshipSection, .learningFormatsSection, .aiLeanSection) { height: auto !important; }
+:global(#main).page :is(.programmeCard, .programmeFooter, .schoolCard, .schoolCardBody, .learningFormatPanel, .learningFormatBody, .learningFormatsClosing, .aiLeanLayout) { height: auto !important; max-height: none !important; }
+:global(#main).page .aiLeanSection .container, :global(#main).page .aiLeanSection > div { height: auto !important; }
+:global(#main).page .programmeFooter { display: grid !important; grid-template-columns: 1fr !important; gap: 8px !important; padding-top: 12px !important; padding-bottom: 12px !important; }
+:global(#main).page .programmeFooter > div { width: auto !important; border: 0 !important; padding: 0 !important; }
+:global(#main).page .programmeFooter span { word-break: normal !important; overflow-wrap: normal !important; hyphens: none !important; }
+:global(#main).page .schoolCardBody h3 { font-size: 18px !important; line-height: 1.25 !important; overflow-wrap: break-word; }
+
+/* Online programmes panel: flow the content (photo on top) so larger text never overlaps. */
+:global(#main).page .onlinePanel { display: flex !important; flex-direction: column !important; height: auto !important; }
+:global(#main).page .onlinePanel .learningFormatPhoto { position: relative !important; inset: auto !important; order: -1; width: 100% !important; height: 240px !important; object-fit: cover !important; border-radius: 0 !important; mask-image: none !important; -webkit-mask-image: none !important; opacity: 1 !important; }
+:global(#main).page .onlinePanel .learningFormatBody { position: relative !important; height: auto !important; padding: 26px 30px 30px !important; }
+:global(#main).page .onlinePanel .learningFormatBody h3 { width: auto !important; max-width: none !important; }
+:global(#main).page .onlinePanel .learningFormatBody p:not(.learningFormatEyebrow) { width: auto !important; max-width: none !important; margin: 10px 0 0 !important; }
+:global(#main).page .onlinePanel .onlineFormatGrid { position: static !important; inset: auto !important; width: auto !important; margin: 22px 0 0 !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
+:global(#main).page .onlinePanel .onlineFormatGrid > div { height: auto !important; }
+:global(#main).page .onlinePanel .cta { position: static !important; inset: auto !important; margin: 24px 0 0 !important; width: max-content !important; }
+:global(#main).page .academyPanel .learningFormatBody > :is(h3, p:not(.learningFormatEyebrow)), :global(#main).page .academyPanel .academyJourney { max-width: 365px !important; width: auto !important; }
+:global(#main).page .academyPanel .learningFormatBody h3 { font-size: clamp(24px, 2vw, 30px) !important; }
+:global(#main).page .pathwaysList article div span { font-size: 12.5px !important; }
+:global(#main).page .pathwaysList article > div { padding-right: 230px !important; flex-wrap: wrap !important; row-gap: 6px !important; }
+@media (max-width: 1100px) { :global(#main).page .pathwaysList article > div { padding-right: 0 !important; } }
+@media (max-width: 700px) { :global(#main).page .onlinePanel .onlineFormatGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } :global(#main).page .onlinePanel .learningFormatPhoto { height: 200px !important; } }
+
+/* Why section: photo removed, capability loop moved right and laid out on an exact circle. */
+:global(#main).page .whyArtwork { display: none !important; }
+@media (min-width: 1000px) {
+  :global(#main).page .whyTop { display: grid !important; grid-template-columns: minmax(0, 560px) minmax(0, 1fr) !important; gap: 40px !important; align-items: center !important; }
+  :global(#main).page .capabilityDiagram { position: relative !important; width: 100% !important; max-width: none !important; height: 600px !important; margin: 0 !important; transform: none !important; }
+  :global(#main).page .capabilityDiagram .loopArrows { position: absolute !important; left: calc(50% - 210px) !important; top: 90px !important; width: 420px !important; height: 420px !important; inset: auto; right: auto !important; bottom: auto !important; transform: none !important; margin: 0 !important; }
+  :global(#main).page .loopCenter { position: absolute !important; left: calc(50% - 92px) !important; top: 208px !important; right: auto !important; bottom: auto !important; width: 184px !important; height: 184px !important; margin: 0 !important; transform: none !important; display: grid !important; place-items: center !important; border-radius: 50% !important; }
+  :global(#main).page .loopCenter img { width: 138px !important; height: auto !important; }
+  :global(#main).page .loopStage { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; display: block !important; margin: 0 !important; transform: none !important; pointer-events: none; }
+  :global(#main).page .loopStage > span { position: absolute !important; width: 72px !important; height: 72px !important; margin: 0 !important; transform: none !important; z-index: 2; }
+  :global(#main).page .loopStage > div { position: absolute !important; width: 210px !important; margin: 0 !important; transform: none; pointer-events: auto; }
+  :global(#main).page .loopStage > div strong { margin-bottom: 4px !important; }
+  /* Centre of the ring: (50%, 300px); radius 160px. */
+  :global(#main).page .learnStage > span { left: calc(50% - 36px) !important; top: 104px !important; }
+  :global(#main).page .learnStage > div { left: calc(50% - 105px) !important; top: auto !important; bottom: calc(100% - 88px) !important; text-align: center !important; }
+  :global(#main).page .transformStage > span { left: calc(50% - 36px) !important; top: 424px !important; }
+  :global(#main).page .transformStage > div { left: calc(50% - 105px) !important; top: 512px !important; text-align: center !important; }
+  :global(#main).page .applyStage > span { left: calc(50% + 124px) !important; top: 264px !important; }
+  :global(#main).page .applyStage > div { left: calc(50% + 214px) !important; top: 300px !important; transform: translateY(-50%) !important; text-align: left !important; width: 190px !important; }
+  :global(#main).page .sustainStage > span { left: calc(50% - 196px) !important; top: 264px !important; }
+  :global(#main).page .sustainStage > div { right: calc(50% + 214px) !important; left: auto !important; top: 300px !important; transform: translateY(-50%) !important; text-align: right !important; width: 190px !important; }
+}
+@media (min-width: 1000px) and (max-width: 1320px) {
+  :global(#main).page .whyTop { grid-template-columns: 1fr !important; }
+}
+
+/* Flagship programmes: drop the top-right artwork and slogan, and use the same width as the other sections. */
+:global(#main).page .flagshipPromise, :global(#main).page .flagshipArtwork { display: none !important; }
+:global(#main).page .flagshipSection > .container { width: min(1535px, calc(100% - 96px)) !important; max-width: none !important; margin: 0 auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+:global(#main).page .flagshipTopline { height: auto !important; min-height: 0 !important; margin-bottom: 18px !important; }
+:global(#main).page .programmeGrid { gap: 14px !important; }
+@media (max-width: 900px) { :global(#main).page .flagshipSection > .container { width: calc(100% - 40px) !important; } }
+
+/* Programme cards: School and Duration pinned to the card bottom, values on one left edge. */
+:global(#main).page .programmeCard { display: flex !important; flex-direction: column !important; }
+:global(#main).page .programmeContent { flex: 1 1 auto !important; }
+:global(#main).page .programmeFooter { margin-top: auto !important; }
+:global(#main).page .programmeFooter > div { display: grid !important; grid-template-columns: 16px minmax(0, 1fr) !important; column-gap: 8px !important; align-items: start !important; }
+:global(#main).page .programmeFooter > div > svg { grid-column: 1 !important; width: 16px !important; height: 16px !important; margin: 1px 0 0 !important; position: static !important; }
+:global(#main).page .programmeFooter > div > span { grid-column: 2 !important; display: block !important; margin: 0 !important; padding: 0 !important; text-align: left !important; }
+:global(#main).page .programmeFooter > div > span small { display: block !important; margin: 0 0 2px !important; letter-spacing: .06em !important; text-transform: uppercase; }
+
+/* Learning-to-Impact steps: centre each description under its title. */
+:global(#main).page .impactStep { text-align: center !important; justify-items: center !important; align-items: center !important; }
+:global(#main).page .impactStep p { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+
+/* Footnote line aligned to the cards' edges; decorative arcs removed. */
+:global(#main).page .flagshipFootnote { padding: 18px 0 0 !important; margin: 0 !important; align-items: center !important; }
+:global(#main).page .flagshipSection::before, :global(#main).page .flagshipSection::after { display: none !important; content: none !important; }
+:global(#main).page .programmeFooter { align-content: start !important; }
+:global(#main).page .programmeFooter > div:first-child > span { min-height: 49px !important; }
+:global(#main).page .programmeFooter { min-height: 118px !important; }
+
+/* The Arete Difference: top-right artwork removed; cards rebuilt as one clean piece each. */
+:global(#main).page .differenceTopArt { display: none !important; }
+:global(#main).page .differenceGrid { align-items: stretch !important; gap: 48px !important; }
+:global(#main).page .differenceCard { position: relative !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; border: 1px solid rgb(2 12 79 / .08) !important; border-radius: 18px !important; background: #fff !important; box-shadow: 0 14px 34px rgb(2 12 79 / .08) !important; }
+:global(#main).page .differenceCard::before, :global(#main).page .differenceCard::after { display: none !important; content: none !important; }
+:global(#main).page .differenceImage { position: relative !important; height: 170px !important; flex: 0 0 170px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; overflow: hidden !important; }
+:global(#main).page .differenceImage::before, :global(#main).page .differenceImage::after { display: none !important; content: none !important; }
+:global(#main).page .differenceImage img { object-fit: cover !important; object-position: center !important; }
+:global(#main).page .differenceBadge { position: absolute !important; left: 28px !important; top: 140px !important; right: auto !important; bottom: auto !important; z-index: 2 !important; display: grid !important; place-items: center !important; width: 60px !important; height: 60px !important; margin: 0 !important; border: 4px solid #fff !important; border-radius: 50% !important; color: #fff !important; background: #b31d7c !important; box-shadow: 0 8px 20px rgb(179 29 124 / .3) !important; transform: none !important; }
+:global(#main).page .differenceBadge::before, :global(#main).page .differenceBadge::after { display: none !important; content: none !important; }
+:global(#main).page .differenceBadge svg { width: 26px !important; height: 26px !important; color: #fff !important; stroke: currentColor !important; }
+:global(#main).page .differenceCardBody { flex: 1 1 auto !important; margin: 0 !important; padding: 44px 28px 28px !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+:global(#main).page .differenceCardBody::before, :global(#main).page .differenceCardBody::after { display: none !important; content: none !important; }
+:global(#main).page .differenceCardBody > span { display: block !important; position: static !important; margin: 0 0 4px !important; color: #b31d7c !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .1em !important; }
+:global(#main).page .differenceCardBody h3 { margin: 0 0 10px !important; color: #020c4f !important; }
+:global(#main).page .differenceArrow { top: 47px !important; z-index: 3 !important; }
+:global(#main).page .differenceGrid { margin-top: 40px !important; top: auto !important; transform: none !important; }
+:global(#main).page .differenceHeader { height: auto !important; }
+
+/* Section contrast: The Arete Difference on lavender, its neighbours on plain white. */
+:global(#main).page .differenceSection { background: #f6f3fa !important; background-image: none !important; }
+:global(#main).page .differenceSection::before, :global(#main).page .differenceSection::after { display: none !important; content: none !important; }
+:global(#main).page .schoolsSection, :global(#main).page .learningFormatsSection { background: #fff !important; background-image: none !important; }
+:global(#main).page .differencePromise { background: #fff !important; }
+
+
+/* Learn Your Way: no corner artwork or navy band; both format cards share one clean layout. */
+:global(#main).page .learningFormatsMotto, :global(#main).page .learningFormatsClosing { display: none !important; }
+:global(#main).page .learningFormatsSection::before, :global(#main).page .learningFormatsSection::after { display: none !important; content: none !important; }
+:global(#main).page .learningFormatsSection { height: auto !important; padding-bottom: 96px !important; }
+:global(#main).page .learningFormatPanel { display: flex !important; flex-direction: column !important; height: auto !important; overflow: hidden !important; border: 1px solid rgb(2 12 79 / .08) !important; border-radius: 18px !important; background: #fff !important; box-shadow: 0 14px 34px rgb(2 12 79 / .07) !important; }
+:global(#main).page .learningFormatPanel::before, :global(#main).page .learningFormatPanel::after { display: none !important; content: none !important; }
+:global(#main).page .learningFormatPanel .learningFormatPhoto { position: relative !important; inset: auto !important; order: -1; width: 100% !important; max-width: none !important; height: 240px !important; object-fit: cover !important; object-position: center !important; border-radius: 0 !important; mask-image: none !important; -webkit-mask-image: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+:global(#main).page .learningFormatPanel .learningFormatBody { position: relative !important; flex: 1 1 auto !important; height: auto !important; padding: 28px 32px 32px !important; }
+:global(#main).page .academyPanel .learningFormatBody > :is(h3, p:not(.learningFormatEyebrow)), :global(#main).page .academyPanel .academyJourney { max-width: none !important; }
+:global(#main).page .academyPanel .learningFormatBody h3, :global(#main).page .onlinePanel .learningFormatBody h3 { font-size: clamp(26px, 2.2vw, 32px) !important; }
+:global(#main).page .academyJourney { position: relative !important; inset: auto !important; margin-top: 22px !important; width: auto !important; }
+:global(#main).page .learningFormatsValueStrip { position: relative !important; inset: auto !important; margin-top: 32px !important; transform: none !important; }
+@media (max-width: 700px) { :global(#main).page .learningFormatPanel .learningFormatPhoto { height: 190px !important; } }
+
+/* AI + Lean section: no corner slogan or mountain photo, full-width aligned layout, lavender to separate it. */
+:global(#main).page .aiLeanSection .sectionAcademyMotto, :global(#main).page .aiLeanMountain { display: none !important; }
+:global(#main).page .aiLeanSection { background: #f6f3fa !important; background-image: none !important; }
+:global(#main).page .aiLeanSection::before, :global(#main).page .aiLeanSection::after { display: none !important; content: none !important; }
+
+:global(#main).page .aiLeanSection > .container { width: min(1535px, calc(100% - 96px)) !important; max-width: none !important; margin: 0 auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+@media (min-width: 1101px) {
+  :global(#main).page .aiLeanLayout { display: grid !important; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 2fr) !important; gap: 0 !important; width: 100% !important; margin-left: 0 !important; height: auto !important; align-items: stretch !important; }
+  :global(#main).page .aiLeanPrinciples { margin: 0 !important; width: auto !important; left: auto !important; transform: none !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+  :global(#main).page .aiLeanSteps { margin: 0 !important; width: auto !important; gap: 14px !important; }
+  :global(#main).page .aiLeanBridge { margin: 0 !important; width: auto !important; }
+}
+:global(#main).page .aiLeanPrinciples > div, :global(#main).page .aiLeanSteps > article { background: #fff !important; border: 1px solid rgb(2 12 79 / .06) !important; border-radius: 16px !important; box-shadow: 0 10px 26px rgb(2 12 79 / .06) !important; }
+:global(#main).page .aiLeanNote { width: 100% !important; margin-left: 0 !important; background: #fff !important; border-radius: 16px !important; }
+@media (min-width: 1101px) { :global(#main).page .aiLeanLayout { padding-left: 0 !important; padding-right: 0 !important; } }
+
+/* AI + Lean: no step numbers; icons centred. */
+:global(#main).page .aiLeanSteps article > span { display: none !important; }
+:global(#main).page .aiLeanSteps article { align-items: center !important; }
+:global(#main).page .aiLeanSteps article > i { grid-row: 1 / span 2 !important; align-self: center !important; justify-self: center !important; margin: 0 !important; }
+:global(#main).page .aiLeanSteps article > div { align-self: center !important; }
+:global(#main).page .aiLeanPrinciples > div { text-align: center !important; justify-items: center !important; align-content: center !important; }
+:global(#main).page .aiLeanPrinciples > div > span { margin-left: auto !important; margin-right: auto !important; justify-self: center !important; }
+
+/* Learning Pathways: no row numbers; icons centred; navy background to set it apart. */
+:global(#main).page .pathwaysList article > span { display: none !important; }
+@media (min-width: 1101px) { :global(#main).page .pathwaysList article { grid-template-columns: 74px 275px minmax(0, 1fr) !important; align-items: center !important; } }
+:global(#main).page .pathwaysList article > i { align-self: center !important; justify-self: center !important; margin: 0 !important; }
+:global(#main).page .pathwaysSection { background: #020c4f !important; background-image: none !important; }
+:global(#main).page .pathwaysSection::before, :global(#main).page .pathwaysSection::after { display: none !important; content: none !important; }
+:global(#main).page .pathwaysSection .sectionAcademyMotto, :global(#main).page .pathwaysMountain { display: none !important; }
+:global(#main).page .pathwaysSection .sectionAcademyBrand { padding: 10px 18px !important; border-radius: 14px !important; background: #fdfdfe !important; box-sizing: content-box; }
+:global(#main).page .pathwaysHeader > p { color: #c7a052 !important; }
+:global(#main).page .pathwaysHeader h2 { color: #fff !important; }
+:global(#main).page .pathwaysHeader h2 strong { color: #c7a052 !important; }
+:global(#main).page .pathwaysHeader > div { color: rgb(255 255 255 / .82) !important; }
+:global(#main).page .pathwaysSection .academySectionFoot, :global(#main).page .pathwaysSection .academySectionFoot * { color: rgb(255 255 255 / .7) !important; }
+:global(#main).page .aiLeanPrinciples > div > :is(strong, p) { justify-self: stretch !important; width: 100% !important; text-align: center !important; margin-left: 0 !important; margin-right: 0 !important; }
+:global(#main).page .pathwaysHeader { margin-top: 70px !important; }
+:global(#main).page .pathwaysSection { height: auto !important; padding-bottom: 40px !important; }
+@media (min-width: 1101px) { :global(#main).page .pathwaysAside { top: 332px !important; height: 506px !important; } }
+@media (max-width: 1100px) {
+  :global(#main).page .pathwaysList article { grid-template-columns: 56px minmax(0, 1fr) !important; column-gap: 14px !important; align-items: center !important; }
+  :global(#main).page .pathwaysList article > i { grid-column: 1 !important; grid-row: 1 !important; }
+  :global(#main).page .pathwaysList article > header { grid-column: 2 !important; grid-row: 1 !important; width: auto !important; }
+  :global(#main).page .pathwaysList article > div { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+}
+
+/* Learning Pathways on navy: aligned two-column layout (roles panel + pathway rows), no pasted logo box. */
+:global(#main).page .pathwaysSection .sectionAcademyBrand { display: none !important; }
+:global(#main).page .pathwaysSection { padding: 88px 0 72px !important; }
+:global(#main).page .pathwaysSection > .container { width: min(1535px, calc(100% - 96px)) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; height: auto !important; }
+:global(#main).page .pathwaysHeader { margin: 0 auto 40px !important; top: auto !important; }
+@media (min-width: 1101px) {
+  :global(#main).page .pathwaysSection > .container { display: grid !important; grid-template-columns: 230px minmax(0, 1fr) !important; column-gap: 18px !important; row-gap: 0 !important; }
+  :global(#main).page .pathwaysHeader, :global(#main).page .pathwaysPromise, :global(#main).page .pathwaysSection .academySectionFoot { grid-column: 1 / -1 !important; }
+  :global(#main).page .pathwaysAside { position: relative !important; inset: auto !important; top: auto !important; left: auto !important; grid-column: 1 !important; grid-row: 2 !important; width: auto !important; height: auto !important; margin: 0 !important; border-radius: 18px !important; overflow: hidden !important; }
+  :global(#main).page .pathwaysList { grid-column: 2 !important; grid-row: 2 !important; width: auto !important; margin: 0 !important; left: auto !important; }
+  :global(#main).page .pathwaysPromise { margin-top: 24px !important; width: auto !important; }
+}
+:global(#main).page .pathwaysAside::before, :global(#main).page .pathwaysAside::after { border-radius: 18px !important; }
+:global(#main).page .pathwaysList article { border-radius: 14px !important; overflow: hidden !important; }
+:global(#main).page .pathwaysPromise { border-radius: 18px !important; }
+@media (max-width: 900px) { :global(#main).page .pathwaysSection > .container, :global(#main).page .aiLeanSection > .container, :global(#main).page .flagshipSection > .container { width: calc(100% - 40px) !important; } :global(#main).page .pathwaysSection { padding: 56px 0 48px !important; } }
+
+/* Shared Arete Transformation Academy lockup: our logo icon + academy name. */
+:global(#main).page .academyLockup { display: inline-flex !important; align-items: center !important; gap: 20px !important; width: auto !important; max-width: none !important; height: auto !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; mix-blend-mode: normal !important; }
+:global(#main).page .academyLockup img { width: 92px !important; height: auto !important; flex: 0 0 auto; }
+:global(#main).page .academyLockup > i { width: 2px; height: 70px; background: #c7a052; border-radius: 2px; }
+:global(#main).page .academyLockup > span { display: grid !important; gap: 8px; }
+:global(#main).page .academyLockup strong { color: #020c4f !important; font-size: 24px !important; font-weight: 600 !important; letter-spacing: .04em !important; line-height: 1.1 !important; text-transform: uppercase; }
+:global(#main).page .academyLockup small { color: #020c4f !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: .24em !important; text-transform: uppercase; }
+:global(#main).page .academyLockup small b { color: #b31d7c !important; font-weight: 600 !important; margin: 0 4px; }
+:global(#main).page .loopCenter img { width: 120px !important; }
+:global(#main).page .schoolsLogo { width: 120px !important; height: auto !important; object-fit: contain !important; }
+@media (max-width: 700px) {
+  :global(#main).page .academyLockup { gap: 12px !important; }
+  :global(#main).page .academyLockup img { width: 58px !important; }
+  :global(#main).page .academyLockup > i { height: 46px; }
+  :global(#main).page .academyLockup strong { font-size: 16px !important; }
+  :global(#main).page .academyLockup small { font-size: 9.5px !important; letter-spacing: .16em !important; }
+}
+
+/* ===== One left edge for every section: same container, left-aligned headings, lockups on the edge. ===== */
+:global(#main).page :is(.hero, .whyProof, .flagshipSection, .schoolsSection, .differenceSection, .learningFormatsSection, .aiLeanSection, .pathwaysSection) > .container {
+  width: min(1535px, calc(100% - 96px)) !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; position: relative !important;
+}
+:global(#main).page :is(.schoolsSection, .differenceSection, .learningFormatsSection, .aiLeanSection, .pathwaysSection) .academyLockup,
+:global(#main).page .schoolsLogo { position: absolute !important; left: 0 !important; right: auto !important; top: 28px !important; transform: none !important; margin: 0 !important; }
+:global(#main).page :is(.schoolsHeader, .differenceHeader, .learningFormatsHeader, .aiLeanHeader, .pathwaysHeader) {
+  width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; left: auto !important; transform: none !important; text-align: left !important; justify-items: start !important; align-items: flex-start !important;
+}
+:global(#main).page :is(.schoolsHeader, .differenceHeader, .learningFormatsHeader, .aiLeanHeader, .pathwaysHeader) > * { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; justify-content: flex-start !important; }
+:global(#main).page :is(.schoolsHeader, .differenceHeader, .learningFormatsHeader, .aiLeanHeader, .pathwaysHeader) > :is(div, span):not(:first-child) { max-width: 860px !important; }
+:global(#main).page .differenceHeader h2 { display: flex !important; justify-content: flex-start !important; }
+:global(#main).page .differenceHeader > p { justify-content: flex-start !important; }
+/* Room for the lockup above each heading. */
+:global(#main).page :is(.schoolsHeader, .differenceHeader, .learningFormatsHeader, .aiLeanHeader) { padding-top: 140px !important; margin-top: 0 !important; top: auto !important; }
+:global(#main).page .pathwaysHeader { margin-top: 0 !important; }
+:global(#main).page :is(.schoolsSection, .differenceSection, .learningFormatsSection, .aiLeanSection) > .container { padding-top: 0 !important; }
+:global(#main).page .schoolsSection .schoolsMantra { display: none !important; }
+/* Closing section: copy and lockup on the same left edge as the rest of the page. */
+:global(#main).page .academyClosingSection > .container { padding-left: max(48px, calc((100% - 1535px) / 2)) !important; }
+:global(#main).page .academyClosingSection .academyLockup { left: max(48px, calc((100% - 1535px) / 2)) !important; }
+:global(#main).page .academyClosingCopy { margin-left: 0 !important; left: auto !important; }
+@media (max-width: 900px) {
+  :global(#main).page :is(.hero, .whyProof, .flagshipSection, .schoolsSection, .differenceSection, .learningFormatsSection, .aiLeanSection, .pathwaysSection) > .container { width: calc(100% - 40px) !important; }
+  :global(#main).page :is(.schoolsHeader, .differenceHeader, .learningFormatsHeader, .aiLeanHeader) { padding-top: 96px !important; }
+  :global(#main).page .academyClosingSection > .container { padding-left: 20px !important; }
+  :global(#main).page .academyClosingSection .academyLockup { left: 20px !important; }
+}
+:global(#main).page .academyClosingContent { padding-left: 0 !important; }
+:global(#main).page :is(.schoolsHeader, .differenceHeader, .learningFormatsHeader, .aiLeanHeader, .pathwaysHeader) > :is(p, span, div) { width: auto !important; }
+:global(#main).page .schoolsTop { display: block !important; position: relative !important; }
+:global(#main).page .differenceGrid { margin-left: 0 !important; margin-right: 0 !important; }
+:global(#main).page .academyClosingOutcomes > * { justify-items: start !important; text-align: left !important; }
+:global(#main).page .academyClosingOutcomes > *:first-child { padding-left: 0 !important; }
+@media (max-width: 900px) {
+  :global(#main).page .academyClosingSection .academyLockup { position: relative !important; left: 0 !important; top: auto !important; margin: 0 0 28px !important; }
+  :global(#main).page .academyClosingSection > .container { padding-left: 0 !important; padding-right: 0 !important; width: calc(100% - 40px) !important; margin: 0 auto !important; }
+  :global(#main).page .academyClosingContent { padding-top: 40px !important; }
+}
+@media (max-width: 600px) {
+  :global(#main).page .academyLockup img { width: 64px !important; height: auto !important; }
+  :global(#main).page .academyLockup strong { font-size: 17px !important; }
+  :global(#main).page .academyLockup small { font-size: 10px !important; }
 }

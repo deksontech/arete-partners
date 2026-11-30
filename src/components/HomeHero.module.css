@@ -1,0 +1,355 @@
+/*
+  Homepage hero.
+  Typographic properties carry !important because globals.css sets font size,
+  weight, line height and colour on every `main p / li / h1` with !important.
+*/
+
+.hero {
+  --hero-navy: #020c4f;
+  --hero-navy-deep: #010838;
+  --hero-gold: #c7a052;
+  --hero-gold-soft: #e2c68b;
+  --hero-ink: #ffffff;
+  --hero-ink-soft: rgb(255 255 255 / 0.78);
+  --hero-line: rgb(255 255 255 / 0.14);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: min(760px, calc(100svh - 112px));
+  overflow: hidden;
+  background: var(--hero-navy-deep);
+  color: var(--hero-ink);
+}
+
+/* Artwork: right-hand panel that melts into the navy on its left edge. */
+.art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 64%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+}
+
+.artImage {
+  object-fit: cover;
+  object-position: right 40%;
+  animation: artRise 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.shell {
+  display: flex;
+  align-items: center;
+  width: min(1450px, calc(100% - 96px));
+  margin-inline: auto;
+  padding-block: clamp(48px, 8vh, 96px) clamp(40px, 6vh, 64px);
+}
+
+.copy {
+  width: min(100%, 780px);
+}
+
+.kicker {
+  margin: 0 0 22px !important;
+  color: var(--hero-gold-soft) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.4 !important;
+}
+
+.heading {
+  margin: 0 !important;
+  color: var(--hero-ink) !important;
+  font-size: clamp(44px, 4.7vw, 70px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 0.98 !important;
+  text-wrap: balance;
+}
+
+.heading span {
+  display: inline;
+}
+
+/* The one decorative move: a gold path drawn under the headline on load,
+   echoing the glowing route up the mountain in the artwork. */
+.heading::after {
+  content: "";
+  display: block;
+  width: 132px;
+  height: 3px;
+  margin-top: 30px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--hero-gold), rgb(199 160 82 / 0));
+  transform-origin: left center;
+  animation: pathDraw 900ms 300ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.lede {
+  max-width: 54ch;
+  margin: 28px 0 0 !important;
+  color: var(--hero-ink-soft) !important;
+  font-size: clamp(16px, 1.25vw, 18px) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 6px;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.primaryAction {
+  border: 1px solid var(--hero-gold);
+  background: var(--hero-gold);
+  color: var(--hero-navy) !important;
+}
+
+.primaryAction:hover {
+  border-color: var(--hero-gold-soft);
+  background: var(--hero-gold-soft);
+}
+
+.secondaryAction {
+  border: 1px solid rgb(255 255 255 / 0.42);
+  background: transparent;
+  color: var(--hero-ink) !important;
+}
+
+.secondaryAction:hover {
+  border-color: var(--hero-ink);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible,
+.capability:focus-visible {
+  outline: 2px solid var(--hero-gold-soft);
+  outline-offset: 3px;
+}
+
+/* Capability strip: the five practices, each a direct route in. */
+.capabilities {
+  position: relative;
+  border-top: 1px solid var(--hero-line);
+  background: linear-gradient(180deg, rgb(1 8 56 / 0.55), rgb(1 8 56 / 0.92));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.capabilityList {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(1450px, calc(100% - 96px));
+  margin: 0 auto !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.capabilityList li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.capabilityList li + li .capability {
+  border-left: 1px solid var(--hero-line);
+}
+
+.capability {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  height: 100%;
+  padding: 24px 22px 26px;
+  color: var(--hero-ink) !important;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.capabilityList li:first-child .capability {
+  padding-left: 0;
+}
+
+.capability strong {
+  color: var(--hero-ink) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.capability span {
+  color: var(--hero-ink-soft) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+.capability:hover {
+  background: rgb(255 255 255 / 0.04);
+}
+
+.capability:hover strong {
+  color: var(--hero-gold-soft) !important;
+}
+
+@keyframes artRise {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pathDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Laptops: give the copy more room and let the artwork sit further back. */
+@media (max-width: 1199px) {
+  .art {
+    width: 72%;
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.5) 40%, #000 70%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.5) 40%, #000 70%);
+  }
+
+  .copy {
+    width: min(100%, 640px);
+  }
+
+  .capabilityList {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .capabilityList li:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .capabilityList li:nth-child(4) .capability {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .capabilityList li:nth-child(n + 4) .capability {
+    border-top: 1px solid var(--hero-line);
+  }
+
+  .capabilityList li:nth-child(4),
+  .capabilityList li:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+/* Tablets and phones: artwork becomes a banner above the copy. */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+  }
+
+  .art {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    height: clamp(200px, 52vw, 340px);
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+
+  .artImage {
+    object-position: 82% 30%;
+  }
+
+  .shell {
+    width: calc(100% - 40px);
+    margin-top: -36px;
+    padding-block: 0 40px;
+  }
+
+  .heading {
+    font-size: clamp(36px, 10vw, 52px) !important;
+    line-height: 1.02 !important;
+  }
+
+  .heading span {
+    display: inline;
+  }
+
+  .heading::after {
+    margin-top: 22px;
+  }
+
+  .lede {
+    margin-top: 22px !important;
+    font-size: 16px !important;
+  }
+
+  .actions {
+    margin-top: 30px;
+  }
+
+  .capabilityList {
+    grid-template-columns: 1fr;
+    width: calc(100% - 40px);
+  }
+
+  .capabilityList li:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .capabilityList li + li .capability,
+  .capabilityList li:nth-child(4) .capability,
+  .capabilityList li:nth-child(n + 4) .capability {
+    border-top: 1px solid var(--hero-line);
+    border-left: 0;
+  }
+
+  .capability,
+  .capabilityList li:first-child .capability {
+    padding: 18px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artImage,
+  .heading::after {
+    animation: none;
+  }
+}

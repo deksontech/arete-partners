@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [
-    ...livePages.map((page) => ({
+    ...livePages.filter((page) => page.route !== "/industries").map((page) => ({
     url: `${siteUrl}${page.route}`,
     lastModified: new Date("2026-07-27"),
     changeFrequency: page.route === "/" ? ("weekly" as const) : ("monthly" as const),

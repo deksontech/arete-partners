@@ -1,0 +1,133 @@
+/*
+  Promise strip under the homepage hero.
+  Navy field, gold verbs, white text; a thin gold edge separates it from the hero video.
+  Type carries !important because globals.css sets size, weight and colour on main h2/p.
+*/
+
+.strip:not(#_) {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid #c7a052;
+  background:
+    radial-gradient(40% 140% at 88% 50%, rgb(179 29 124 / 0.32), transparent 70%),
+    #020c4f;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  width: min(1450px, calc(100% - 96px));
+  margin-inline: auto;
+  padding-block: 26px 28px;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.line:not(#_) {
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(22px, 2vw, 30px) !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.25 !important;
+}
+
+.line:not(#_) strong,
+.line:not(#_) span {
+  font-style: italic !important;
+}
+
+.line:not(#_) strong {
+  color: #c7a052 !important;
+  font-weight: 800 !important;
+}
+
+.sub:not(#_) {
+  margin: 8px 0 0 !important;
+  color: rgb(255 255 255 / 0.78) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+}
+
+.link:not(#_) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: #b31d7c;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.link svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 200ms ease;
+}
+
+.link:not(#_):hover {
+  background: #c7a052;
+  color: #020c4f !important;
+}
+
+.link:hover svg {
+  transform: translateX(4px);
+}
+
+.link:not(#_):focus-visible {
+  outline: 2px solid #c7a052;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    width: calc(100% - 40px);
+    padding-block: 24px 26px;
+  }
+
+  .line:not(#_) {
+    font-size: 22px !important;
+  }
+
+  /* One promise per line on phones. */
+  .line > span {
+    display: block;
+  }
+
+  .sub:not(#_) {
+    font-size: 14px !important;
+  }
+
+  .link:not(#_) {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link svg {
+    transition: none;
+  }
+}

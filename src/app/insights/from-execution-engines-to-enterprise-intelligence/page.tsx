@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { SVGProps } from "react";
+import "./article.css";
 
 export const metadata = {
   title: "From Execution Engines to Enterprise Intelligence",
@@ -17,7 +18,7 @@ const sections = [
 ] as const;
 
 export default function ExecutionToIntelligenceArticle() {
-  return <div className="article-page arete-article">
+  return <div className="article-page arete-article ap-article">
     <section className="article-hero">
       <Image src="/assets/execution-enterprise-hero.png" alt="A path connecting industrial execution with a digitally intelligent enterprise" fill priority sizes="100vw"/>
       <div className="article-hero-shade"/>

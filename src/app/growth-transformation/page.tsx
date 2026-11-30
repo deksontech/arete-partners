@@ -347,7 +347,7 @@ export default function GrowthTransformationPage() {
     <main className="growth-page">
       <section className="service-direction-visual-hero" aria-label="Growth and Transformation">
         <Image
-          src="/assets/growth-transformation-hero.png"
+          src="/assets/growth-transformation-hero-clean.png"
           alt="Growth and Transformation — From ambition to a stronger tomorrow."
           width={1983}
           height={793}
@@ -357,70 +357,79 @@ export default function GrowthTransformationPage() {
       </section>
       <section className="growth-spine">
         <div className="growth-container">
-          <p className="growth-kicker">Growth & Transformation</p>
-          <h1>
-            From scattered initiatives to a <span>single growth & transformation spine</span>
-          </h1>
-          <p className="growth-lead">
-            We help organisations move from disconnected projects and firefighting to an integrated growth and
-            transformation system—where strategy, operating model, sales performance, and execution discipline reinforce
-            each other.
-          </p>
-
-          <div className="growth-backbone">
-            <div className="growth-backbone__label">
-              <span aria-hidden="true">
-                <GrowthIcon name="bridge" />
-              </span>
-              <strong>A pragmatic, execution-first backbone</strong>
+          <div className="gx-intro">
+            <div>
+              <p className="gx-intro__kicker">Growth & Transformation</p>
+              <h1>
+                From scattered initiatives to a <span>single growth &amp; transformation spine</span>
+              </h1>
             </div>
-            <div className="growth-backbone__pill">Strategy • Operating Model • Sales • Execution</div>
+            <div className="gx-intro__side">
+              <p>
+                We help organisations move from disconnected projects and firefighting to an integrated growth and
+                transformation system—where strategy, operating model, sales performance, and execution discipline
+                reinforce each other.
+              </p>
+              <div className="gx-backbone">
+                <strong>A pragmatic, execution-first backbone</strong>
+                <ul>
+                  <li>Strategy</li>
+                  <li>Operating model</li>
+                  <li>Sales</li>
+                  <li>Execution</li>
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <div className="growth-spine__map">
-            <div className="growth-spine__column">
-              <div className="growth-spine__head">
+          <div className="gx-map">
+            <div className="gx-map__heads">
+              <div className="gx-head">
                 <span>Signals we see</span>
-                <strong>Common growth & execution constraints</strong>
+                <strong>Common growth &amp; execution constraints</strong>
               </div>
-              {signals.map((item) => (
-                <article className="growth-spine-card" key={item.title}>
-                  <span aria-hidden="true">
-                    <GrowthIcon name={item.icon} />
-                  </span>
-                  <div>
-                    <p>{item.eyebrow}</p>
-                    <h2>{item.title}</h2>
-                    <BulletList bullets={item.bullets} />
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <div className="growth-spine__axis" aria-hidden="true">
-              <b>From current reality</b>
-              <span>⇄</span>
-              <b>To sustained outcomes</b>
-            </div>
-
-            <div className="growth-spine__column">
-              <div className="growth-spine__head">
+              <div aria-hidden="true" />
+              <div className="gx-head">
                 <span>What we enable</span>
-                <strong>Integrated growth & transformation backbone</strong>
+                <strong>Integrated growth &amp; transformation backbone</strong>
               </div>
-              {enables.map((item) => (
-                <article className="growth-spine-card" key={item.title}>
-                  <span aria-hidden="true">
-                    <GrowthIcon name={item.icon} />
-                  </span>
-                  <div>
-                    <p>{item.eyebrow}</p>
-                    <h2>{item.title}</h2>
-                    <BulletList bullets={item.bullets} />
-                  </div>
-                </article>
-              ))}
             </div>
+            <div className="gx-cap" aria-hidden="true"><b>From current reality</b></div>
+            {signals.map((item, index) => {
+              const enable = enables[index];
+              return (
+                <div className="gx-row" key={item.title}>
+                  <article className="gx-card gx-card--signal">
+                    <span className="gx-card__icon" aria-hidden="true">
+                      <GrowthIcon name={item.icon} />
+                    </span>
+                    <div>
+                      <p className="gx-card__tag">{item.eyebrow}</p>
+                      <h2>{item.title}</h2>
+                      <BulletList bullets={item.bullets} />
+                    </div>
+                  </article>
+                  <div className="gx-link" aria-hidden="true">
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </span>
+                  </div>
+                  {enable ? (
+                    <article className="gx-card gx-card--enable">
+                      <span className="gx-card__icon" aria-hidden="true">
+                        <GrowthIcon name={enable.icon} />
+                      </span>
+                      <div>
+                        <p className="gx-card__tag">{enable.eyebrow}</p>
+                        <h2>{enable.title}</h2>
+                        <BulletList bullets={enable.bullets} />
+                      </div>
+                    </article>
+                  ) : <div />}
+                </div>
+              );
+            })}
+            <div className="gx-cap gx-cap--end" aria-hidden="true"><b>To sustained outcomes</b></div>
           </div>
 
           <div className="growth-impact-strip">

@@ -1,0 +1,823 @@
+/*
+  Core Offerings: the Arete Execution System as an orbit.
+  The five practices circle the system at the centre; choosing one swings it
+  round to face its detail. Typography carries !important because globals.css
+  sets size, weight, colour and line-height on main h2/h3/p/li/button with !important.
+*/
+
+@property --rot {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.section {
+  --co-navy: #020c4f;
+  --co-navy-2: #0b1a6b;
+  --co-plum: #b31d7c;
+  --co-gold: #e2c68b;
+  --co-gold-deep: #c7a052;
+  --co-muted: #545b84;
+  --co-line: #e6e0ee;
+  --co-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Orbit geometry */
+  --orbit: 560px;
+  --radius: calc(var(--orbit) * 0.38);
+  --node: 68px;
+  --node-active: 92px;
+
+  position: relative;
+  padding: 112px 0 96px;
+  overflow: hidden;
+  background: #f8f6fb;
+}
+
+/* Faint concentric ripples spreading from the orbit */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: max(-200px, calc(50% - 900px));
+  width: 1400px;
+  height: 1400px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgb(179 29 124 / 0.08) 0%, transparent 38%),
+    repeating-radial-gradient(circle, transparent 0 78px, rgb(2 12 79 / 0.045) 78px 79px);
+  transform: translateY(-46%);
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 65%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 65%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  width: min(1280px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  margin: 0 0 16px !important;
+  color: var(--co-plum) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+}
+
+.head h2 {
+  margin: 0 !important;
+  color: var(--co-navy) !important;
+  font-size: clamp(40px, 4.6vw, 66px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1 !important;
+}
+
+.headAside {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding-bottom: 8px;
+}
+
+.headAside p {
+  margin: 0 !important;
+  color: var(--co-muted) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--co-navy) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-decoration: underline;
+  text-decoration-color: var(--co-gold-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.allLink svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  transition: transform 250ms var(--co-ease);
+}
+
+.allLink:hover {
+  color: var(--co-plum) !important;
+}
+
+.allLink:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Stage ---------- */
+
+.stage {
+  display: grid;
+  grid-template-columns: var(--orbit) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.orbitWrap {
+  position: relative;
+  width: var(--orbit);
+  aspect-ratio: 1;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  transition: --rot 1100ms var(--co-ease);
+}
+
+.orbitArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ringOuter,
+.ringMain,
+.ringInner {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ringOuter {
+  stroke: rgb(2 12 79 / 0.08);
+  stroke-width: 1px;
+}
+
+.ringMain {
+  stroke: rgb(2 12 79 / 0.16);
+  stroke-width: 1.2px;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  animation: spin 120s linear infinite;
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.ringInner {
+  stroke: rgb(179 29 124 / 0.18);
+  stroke-width: 1px;
+}
+
+.spokes line {
+  stroke: rgb(2 12 79 / 0.14);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+/* Energy flowing from the system to the practice in focus */
+.flow {
+  stroke: url(#co-flow);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-dasharray: 2 2.2;
+  vector-effect: non-scaling-stroke;
+  animation: flow 1.4s linear infinite;
+}
+
+.coreHalo {
+  fill: rgb(226 198 139 / 0.16);
+  stroke: rgb(226 198 139 / 0.55);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  animation: breathe 4s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+}
+
+.core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 26%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.core img {
+  width: 44%;
+  height: auto;
+}
+
+.core span {
+  color: #ffffff !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.25 !important;
+}
+
+/* Practice nodes travel round the orbit as --rot changes */
+.node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: var(--node);
+  height: var(--node);
+  margin: calc(var(--node) / -2) 0 0 calc(var(--node) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: rotate(calc(var(--a) + var(--rot))) translateX(var(--radius)) rotate(calc(-1 * (var(--a) + var(--rot))));
+  font-family: inherit;
+}
+
+.node:focus-visible {
+  outline: none;
+}
+
+.node:focus-visible .nodeDisc {
+  outline: 2px solid var(--co-plum);
+  outline-offset: 4px;
+}
+
+.nodeDisc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #ffffff 0%, #f5eef8 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(179 29 124 / 0.18),
+    0 16px 30px -18px rgb(2 12 79 / 0.45);
+  transition: transform 600ms var(--co-ease), background 500ms ease, box-shadow 500ms ease;
+}
+
+.nodeDisc > svg:not(.nodeProgress) {
+  width: 28px;
+  height: 28px;
+  stroke: var(--co-navy);
+  transition: stroke 400ms ease;
+}
+
+.node:hover .nodeDisc {
+  transform: scale(1.08);
+  box-shadow:
+    inset 0 0 0 1px rgb(179 29 124 / 0.4),
+    0 18px 34px -18px rgb(179 29 124 / 0.5);
+}
+
+.nodeActive .nodeDisc,
+.nodeActive:hover .nodeDisc {
+  transform: scale(calc(92 / 68));
+  background: radial-gradient(circle at 35% 30%, var(--co-navy-2), var(--co-navy) 70%);
+  box-shadow:
+    0 0 0 6px rgb(226 198 139 / 0.18),
+    0 22px 40px -16px rgb(2 12 79 / 0.75);
+}
+
+.nodeActive .nodeDisc > svg:not(.nodeProgress) {
+  stroke: var(--co-gold);
+}
+
+/* Countdown ring while the orbit tours on its own */
+.nodeProgress {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  transform: rotate(-90deg);
+}
+
+.nodeProgress circle {
+  fill: none;
+  stroke: var(--co-gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 295.3;
+  stroke-dashoffset: 295.3;
+  animation: countdown var(--dur, 6000ms) linear forwards;
+}
+
+.nodeLabel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 150px;
+  transform: translateX(-50%);
+  color: var(--co-navy) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-align: center;
+  transition: opacity 400ms ease, transform 600ms var(--co-ease);
+}
+
+.nodeLabel i {
+  color: var(--co-plum);
+  font-size: 10.5px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+
+.nodeActive .nodeLabel {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+/* ---------- Detail ---------- */
+
+.detail {
+  position: relative;
+  min-width: 0;
+}
+
+.detail:focus-visible {
+  outline: 2px solid var(--co-plum);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+.detailBody {
+  animation: rise 620ms var(--co-ease) both;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px !important;
+  color: #9a9fbd !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1 !important;
+}
+
+.counter b {
+  color: var(--co-plum);
+  font-size: 13px;
+}
+
+.counter span {
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+}
+
+.detail h3 {
+  margin: 0 0 18px !important;
+  color: var(--co-navy) !important;
+  font-size: clamp(34px, 3.4vw, 50px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.04 !important;
+}
+
+.detailText {
+  max-width: 54ch;
+  margin: 0 0 30px !important;
+  color: var(--co-muted) !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 30px !important;
+  padding: 0 !important;
+  border-top: 1px solid var(--co-line);
+  list-style: none;
+}
+
+.services li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 16px 18px 16px 0 !important;
+  border-bottom: 1px solid var(--co-line);
+  color: var(--co-navy) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  animation: rise 560ms var(--co-ease) both;
+}
+
+.services li:nth-child(odd) {
+  padding-right: 24px !important;
+}
+
+.services li span {
+  flex: none;
+  color: var(--co-plum);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Outcomes as a navy band */
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(130deg, var(--co-navy-2), var(--co-navy) 60%, #010838);
+  box-shadow: 0 30px 60px -40px rgb(2 12 79 / 0.9);
+}
+
+.outcomes > div {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 20px 22px;
+  animation: rise 560ms var(--co-ease) both;
+}
+
+.outcomes > div + div {
+  border-left: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.outcomeIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f3e2b8, var(--co-gold) 50%, var(--co-gold-deep));
+}
+
+.outcomeIcon svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--co-navy);
+}
+
+.outcomes strong {
+  color: #ffffff !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--co-navy);
+  box-shadow: 0 18px 36px -20px rgb(2 12 79 / 0.9);
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.primary svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--co-gold);
+  transition: transform 250ms var(--co-ease);
+}
+
+.primary:hover {
+  background: var(--co-plum);
+  transform: translateY(-1px);
+}
+
+.primary:hover svg {
+  transform: translateX(4px);
+}
+
+.secondary {
+  color: var(--co-navy) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-decoration: underline;
+  text-decoration-color: var(--co-gold-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.secondary:hover {
+  color: var(--co-plum) !important;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.allLink:focus-visible,
+.stepper button:focus-visible {
+  outline: 2px solid var(--co-plum);
+  outline-offset: 3px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--co-line);
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+
+.stepper button svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--co-navy);
+}
+
+.stepper button:hover {
+  border-color: var(--co-navy);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d6d1e2;
+  transition: width 500ms var(--co-ease), background 300ms ease;
+}
+
+.dots .dotActive {
+  width: 28px;
+  background: var(--co-plum);
+}
+
+/* ---------- Benefits ---------- */
+
+.benefits {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--co-line);
+}
+
+.benefitsTitle {
+  margin: 0 !important;
+  color: var(--co-navy) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase;
+}
+
+.benefits ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--co-navy) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.benefits li span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgb(179 29 124 / 0.18);
+}
+
+.benefits li svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--co-plum);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -8.4;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.5;
+  }
+}
+
+@keyframes countdown {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .nodeDisc,
+  .nodeLabel,
+  .dots span {
+    transition: none;
+  }
+
+  .ringMain,
+  .flow,
+  .coreHalo,
+  .detailBody,
+  .services li,
+  .outcomes > div {
+    animation: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1200px) {
+  .section {
+    --orbit: 460px;
+    --node: 60px;
+  }
+
+  .nodeActive .nodeDisc,
+  .nodeActive:hover .nodeDisc {
+    transform: scale(1.3);
+  }
+
+  .benefits {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .benefits ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .section {
+    --orbit: min(440px, calc(100vw - 80px));
+    padding: 80px 0 72px;
+  }
+
+  .head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 56px;
+  }
+
+  .detail {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    --orbit: calc(100vw - 72px);
+    --node: 48px;
+    padding: 64px 0 56px;
+  }
+
+  .inner {
+    width: calc(100% - 40px);
+  }
+
+  .nodeDisc > svg:not(.nodeProgress) {
+    width: 21px;
+    height: 21px;
+  }
+
+  .nodeLabel {
+    display: none;
+  }
+
+  .core span {
+    font-size: 7.5px !important;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .services li:nth-child(odd) {
+    padding-right: 0 !important;
+  }
+
+  .outcomes {
+    grid-template-columns: 1fr;
+  }
+
+  .outcomes > div {
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    padding: 16px 20px;
+  }
+
+  .outcomes > div + div {
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    border-left: 0;
+  }
+
+  .benefits ul {
+    grid-template-columns: 1fr;
+  }
+}

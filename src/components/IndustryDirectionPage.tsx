@@ -495,7 +495,8 @@ export function IndustryDirectionPage({ route }: { route: string }) {
       </nav>
 
       {usesEditorialHero ? (
-        <section className={`automotive-hero${isPharma ? " pharma-editorial-hero" : ""}${isManufacturing ? " manufacturing-editorial-hero" : ""}${isInsurance ? " insurance-hero" : ""}${isHealthcare ? " healthcare-hero" : ""}${isAerospace ? " aerospace-editorial-hero" : ""}${isGcc ? " gcc-editorial-hero" : ""}${isEducation ? " education-editorial-hero" : ""}`} aria-labelledby="automotive-hero-title">
+        <>
+        <section className={`automotive-hero${isPharma ? " pharma-editorial-hero" : ""}${isManufacturing ? " manufacturing-editorial-hero" : ""}${isInsurance ? " insurance-hero" : ""}${isHealthcare ? " healthcare-hero" : ""}${isAerospace ? " aerospace-editorial-hero" : ""}${isGcc ? " gcc-editorial-hero" : ""}${isEducation ? " education-editorial-hero" : ""} industry-hero-uniform`} data-sector={isPharma ? "pharma" : isManufacturing ? "manufacturing" : isInsurance ? "insurance" : isHealthcare ? "healthcare" : isAerospace ? "aerospace" : isGcc ? "gcc" : isEducation ? "education" : "automotive"} aria-labelledby="automotive-hero-title">
           <div className="automotive-hero__inner">
             <header className="automotive-hero__brand">
               <Image src="/assets/arete-partners-logo-header-navy.png" alt="Arete Partners" width={190} height={190} priority />
@@ -505,34 +506,34 @@ export function IndustryDirectionPage({ route }: { route: string }) {
             <div className="automotive-hero__copy">
               <p className="automotive-hero__kicker"><i /> {isPharma ? "Pharmaceutical Sector" : isManufacturing ? "Industrial Manufacturing Sector" : isHealthcare ? "Industry" : isInsurance ? "Insurance Sector" : isAerospace ? "Aerospace & Defence" : isGcc ? "Global Capability Centers" : isEducation ? "Education Sector" : "Automotive Sector"}</p>
               {isManufacturing ? (
-                <h1 id="automotive-hero-title">Building Industrial<br />Manufacturing Enterprises<br />That Compete on <strong>Cost,</strong><br /><strong>Quality, and Reliability.</strong></h1>
+                <h1 id="automotive-hero-title">Building Industrial<br />{" "}Manufacturing Enterprises<br />{" "}That Compete on <strong>Cost,</strong><br />{" "}<strong>Quality, and Reliability.</strong></h1>
               ) : isPharma ? (
-                <h1 id="automotive-hero-title">Transforming Pharma<br /><strong>Through Strategy, Digital,</strong><br /><strong>and Operational Excellence.</strong></h1>
+                <h1 id="automotive-hero-title">Transforming Pharma<br />{" "}<strong>Through Strategy, Digital,</strong><br />{" "}<strong>and Operational Excellence.</strong></h1>
               ) : isHealthcare ? (
-                <h1 id="automotive-hero-title">Transforming Healthcare<br />Enterprises for <strong>Quality,</strong><br /><strong>Access, and Sustainable</strong><br /><strong>Performance</strong></h1>
+                <h1 id="automotive-hero-title">Transforming Healthcare<br />{" "}Enterprises for <strong>Quality,</strong><br />{" "}<strong>Access, and Sustainable</strong><br />{" "}<strong>Performance</strong></h1>
               ) : isInsurance ? (
-                <h1 id="automotive-hero-title">Reimagining Insurance<br />Enterprises for<br /><strong>Growth, Trust, and</strong><br /><strong>Operational Resilience.</strong></h1>
+                <h1 id="automotive-hero-title">Reimagining Insurance<br />{" "}Enterprises for<br />{" "}<strong>Growth, Trust, and</strong><br />{" "}<strong>Operational Resilience.</strong></h1>
               ) : isAerospace ? (
-                <h1 id="automotive-hero-title">Strengthening Aerospace &amp;<br />Defence Enterprises Through<br /><strong>Strategy, Execution, and</strong><br /><strong>Transformation.</strong></h1>
+                <h1 id="automotive-hero-title">Strengthening Aerospace &amp;<br />{" "}Defence Enterprises Through<br />{" "}<strong>Strategy, Execution, and</strong><br />{" "}<strong>Transformation.</strong></h1>
               ) : isGcc ? (
-                <h1 id="automotive-hero-title">Reimagining Global<br />Capability Centers as<br /><strong>Engines of Enterprise Value</strong></h1>
+                <h1 id="automotive-hero-title">Reimagining Global<br />{" "}Capability Centers as<br />{" "}<strong>Engines of Enterprise Value</strong></h1>
               ) : isEducation ? (
-                <h1 id="automotive-hero-title">Shaping the Next<br />Generation of<br /><strong>Value Creators</strong></h1>
+                <h1 id="automotive-hero-title">Shaping the Next<br />{" "}Generation of<br />{" "}<strong>Value Creators</strong></h1>
               ) : (
-                <h1 id="automotive-hero-title">Reinventing Automotive<br />Enterprises Through<br />Strategy, Operations, and<br /><strong>Digital-Led Transformation</strong></h1>
+                <h1 id="automotive-hero-title">Reinventing Automotive<br />{" "}Enterprises Through<br />{" "}Strategy, Operations, and<br />{" "}<strong>Digital-Led Transformation</strong></h1>
               )}
               {isManufacturing ? (
-                <p className="automotive-hero__lead">We partner with industrial manufacturers to convert complex,<br />asset-heavy operations into stable, high-performing systems—<br />improving productivity, resilience, quality, and profitable growth.</p>
+                <p className="automotive-hero__lead">We partner with industrial manufacturers to convert complex,<br />{" "}asset-heavy operations into stable, high-performing systems—<br />{" "}improving productivity, resilience, quality, and profitable growth.</p>
               ) : isPharma ? (
-                <p className="automotive-hero__lead">We help pharmaceutical companies navigate complexity<br />and disruption with end-to-end transformation —<br />driving growth, ensuring compliance, and improving<br />patient outcomes.</p>
+                <p className="automotive-hero__lead">We help pharmaceutical companies navigate complexity<br />{" "}and disruption with end-to-end transformation —<br />{" "}driving growth, ensuring compliance, and improving<br />{" "}patient outcomes.</p>
               ) : isHealthcare ? (
-                <p className="automotive-hero__lead">We help healthcare organisations deliver better outcomes,<br />safer care, and greater access while improving operating<br />performance, workforce resilience, and trust.</p>
+                <p className="automotive-hero__lead">We help healthcare organisations deliver better outcomes,<br />{" "}safer care, and greater access while improving operating<br />{" "}performance, workforce resilience, and trust.</p>
               ) : isAerospace ? (
-                <p className="automotive-hero__lead">Partnering for higher readiness, resilience, and<br />a more secure tomorrow.</p>
+                <p className="automotive-hero__lead">Partnering for higher readiness, resilience, and<br />{" "}a more secure tomorrow.</p>
               ) : isGcc ? (
-                <p className="automotive-hero__lead">From cost centers to value creators — enabling capability,<br />innovation, and measurable impact.</p>
+                <p className="automotive-hero__lead">From cost centers to value creators — enabling capability,<br />{" "}innovation, and measurable impact.</p>
               ) : isEducation ? (
-                <p className="automotive-hero__lead">Partnering with educational institutions to build<br />future-ready talent, enabled by innovation and<br />operational excellence.</p>
+                <p className="automotive-hero__lead">Partnering with educational institutions to build<br />{" "}future-ready talent, enabled by innovation and<br />{" "}operational excellence.</p>
               ) : !isInsurance && <p className="automotive-hero__lead">Enabling smarter, more connected, and more<br className="automotive-desktop-break" /> resilient automotive businesses.</p>}
               <Link className="automotive-hero__cta" href="#industry-services">Explore Our {isManufacturing ? "Manufacturing" : isPharma ? "Pharmaceutical" : isHealthcare ? "Healthcare" : isInsurance ? "Insurance" : isAerospace ? "Aerospace & Defence" : isGcc ? "GCC" : isEducation ? "Education" : "Automotive"} Solutions <span aria-hidden="true">→</span></Link>
             </div>
@@ -575,23 +576,6 @@ export function IndustryDirectionPage({ route }: { route: string }) {
               <p className="healthcare-hero__callout healthcare-hero__callout--lives">Better<br />Care<br />Brighter<br />Lives<i /></p>
             </>}
 
-            {!isPharma && !isAerospace && !isGcc && !isEducation && <div className="automotive-hero__areas" aria-label={`${isManufacturing ? "Industrial manufacturing" : isHealthcare ? "Healthcare" : isInsurance ? "Insurance" : "Automotive"} solution areas`}>
-              {isManufacturing ? <>
-                <article><span><AutomotiveHeroIcon name="gear" /></span><div><strong>Operational<br />Excellence</strong><p>Streamlined operations<br />for sustainable performance.</p></div></article>
-                <article><span><AutomotiveHeroIcon name="monitor" /></span><div><strong>Industry 4.0<br />&amp; Digital</strong><p>Data-driven, connected<br />and intelligent manufacturing.</p></div></article>
-                <article><span><AutomotiveHeroIcon name="chain" /></span><div><strong>Resilient<br />Supply Chains</strong><p>Greater agility for<br />a changing world.</p></div></article>
-              </> : isHealthcare ? <>
-                <article><span><AutomotiveHeroIcon name="people" /></span><div><strong>Patient Experience</strong><p>Designing connected,<br />accessible care journeys</p></div></article>
-                <article><span><AutomotiveHeroIcon name="gear" /></span><div><strong>Clinical Operations</strong><p>Improving flow, capacity<br />and service quality</p></div></article>
-                <article><span><AutomotiveHeroIcon name="chart" /></span><div><strong>Digital Health</strong><p>Enabling data-led and<br />technology-supported care</p></div></article>
-                <article><span><AutomotiveHeroIcon name="shield" /></span><div><strong>Quality &amp; Trust</strong><p>Strengthening governance,<br />safety and compliance</p></div></article>
-              </> : <>
-                <article><span><AutomotiveHeroIcon name="chart" /></span><strong>{isInsurance ? <>Commercial<br />Growth</> : <>Growth &amp;<br />Portfolio</>}</strong></article>
-                <article><span><AutomotiveHeroIcon name="gear" /></span><strong>Operational<br />Excellence</strong></article>
-                <article><span><AutomotiveHeroIcon name={isInsurance ? "database" : "network"} /></span><strong>{isInsurance ? <>Data-Driven<br />Decisions</> : <>Digital<br />Mobility</>}</strong></article>
-                <article><span><AutomotiveHeroIcon name={isInsurance ? "shield" : "leaf"} /></span><strong>{isInsurance ? <>Risk &amp;<br />Compliance</> : <>Supply Chain<br />Resilience</>}</strong></article>
-              </>}
-            </div>}
 
             {!isHealthcare && !isPharma && !isManufacturing && !isAerospace && !isGcc && !isEducation && <p className="automotive-hero__signature"><span>People</span><i /> <span>Technology</span><i /> <span>Sustainable Mobility</span><b /></p>}
             {isInsurance && <p className="insurance-hero__tagline"><i />A More Resilient Tomorrow. Together.<b /></p>}
@@ -606,6 +590,31 @@ export function IndustryDirectionPage({ route }: { route: string }) {
             {isEducation && <p className="education-editorial-hero__tagline"><i />Learning Today. A Stronger Tomorrow.<b /></p>}
           </div>
         </section>
+        {!isPharma && !isAerospace && !isGcc && !isEducation && (
+          <section className="industry-focus" aria-label="Focus areas">
+            <div className="industry-focus__inner">
+              <p className="industry-focus__label">Focus areas</p>
+  <div className="industry-focus__grid" aria-label={`${isManufacturing ? "Industrial manufacturing" : isHealthcare ? "Healthcare" : isInsurance ? "Insurance" : "Automotive"} solution areas`}>
+                {isManufacturing ? <>
+                  <article><span><AutomotiveHeroIcon name="gear" /></span><div><strong>Operational<br />Excellence</strong><p>Streamlined operations<br />for sustainable performance.</p></div></article>
+                  <article><span><AutomotiveHeroIcon name="monitor" /></span><div><strong>Industry 4.0<br />&amp; Digital</strong><p>Data-driven, connected<br />and intelligent manufacturing.</p></div></article>
+                  <article><span><AutomotiveHeroIcon name="chain" /></span><div><strong>Resilient<br />Supply Chains</strong><p>Greater agility for<br />a changing world.</p></div></article>
+                </> : isHealthcare ? <>
+                  <article><span><AutomotiveHeroIcon name="people" /></span><div><strong>Patient Experience</strong><p>Designing connected,<br />accessible care journeys</p></div></article>
+                  <article><span><AutomotiveHeroIcon name="gear" /></span><div><strong>Clinical Operations</strong><p>Improving flow, capacity<br />and service quality</p></div></article>
+                  <article><span><AutomotiveHeroIcon name="chart" /></span><div><strong>Digital Health</strong><p>Enabling data-led and<br />technology-supported care</p></div></article>
+                  <article><span><AutomotiveHeroIcon name="shield" /></span><div><strong>Quality &amp; Trust</strong><p>Strengthening governance,<br />safety and compliance</p></div></article>
+                </> : <>
+                  <article><span><AutomotiveHeroIcon name="chart" /></span><strong>{isInsurance ? <>Commercial<br />Growth</> : <>Growth &amp;<br />Portfolio</>}</strong></article>
+                  <article><span><AutomotiveHeroIcon name="gear" /></span><strong>Operational<br />Excellence</strong></article>
+                  <article><span><AutomotiveHeroIcon name={isInsurance ? "database" : "network"} /></span><strong>{isInsurance ? <>Data-Driven<br />Decisions</> : <>Digital<br />Mobility</>}</strong></article>
+                  <article><span><AutomotiveHeroIcon name={isInsurance ? "shield" : "leaf"} /></span><strong>{isInsurance ? <>Risk &amp;<br />Compliance</> : <>Supply Chain<br />Resilience</>}</strong></article>
+                </>}
+              </div>
+            </div>
+          </section>
+        )}
+        </>
       ) : (
         <section className="industry-hero">
           <div className="industry-shell industry-hero__grid">

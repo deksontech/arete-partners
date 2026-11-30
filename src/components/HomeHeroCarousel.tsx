@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AreteIcon, type AreteIconName } from "./AreteIcon";
+import { HeroVideo } from "./HeroVideo";
 
 type HeroSlide = {
   eyebrow: string;
@@ -168,67 +170,16 @@ export function HomeHeroCarousel({ systemOnly = false }: { systemOnly?: boolean 
   };
 
   const renderIcon = (icon: string) => {
-    switch (icon) {
-      case "target":
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="16" />
-            <circle cx="24" cy="24" r="6" />
-            <path d="M24 3v10M24 35v10M3 24h10M35 24h10" />
-          </svg>
-        );
-      case "puzzle":
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <path d="M18 7h12v9h4a5 5 0 1 1 0 10h-4v15H18V30h-5a5 5 0 1 1 0-10h5V7Z" />
-          </svg>
-        );
-      case "chart":
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <path d="M8 40h32M13 34V22M24 34V14M35 34V8" />
-            <path d="M11 20l11-9 8 6 9-11" />
-          </svg>
-        );
-      case "knight":
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <path d="M19 8c9 3 12 9 10 18l6 8v6H13v-6l6-7c-4-7-1-14 0-19Z" />
-            <path d="M18 16h8M17 40h20" />
-          </svg>
-        );
-      case "people":
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <circle cx="24" cy="16" r="7" />
-            <circle cx="11" cy="21" r="5" />
-            <circle cx="37" cy="21" r="5" />
-            <path d="M10 39c2-8 8-12 14-12s12 4 14 12M3 38c1-6 5-9 10-9M35 29c5 0 9 3 10 9" />
-          </svg>
-        );
-      case "chip":
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <rect x="14" y="14" width="20" height="20" rx="3" />
-            <path d="M20 4v8M28 4v8M20 36v8M28 36v8M4 20h8M4 28h8M36 20h8M36 28h8" />
-            <circle cx="24" cy="24" r="4" />
-          </svg>
-        );
-      case "leaf":
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <path d="M40 8C22 9 12 19 12 34c16 2 27-8 28-26Z" />
-            <path d="M12 34c8-10 15-15 28-26" />
-          </svg>
-        );
-      default:
-        return (
-          <svg aria-hidden="true" viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="7" />
-            <path d="M24 4v7M24 37v7M9.9 9.9l5 5M33.1 33.1l5 5M4 24h7M37 24h7M9.9 38.1l5-5M33.1 14.9l5-5" />
-          </svg>
-        );
-    }
+    const names: Record<string, AreteIconName> = {
+      target: "target",
+      puzzle: "puzzle",
+      chart: "chart",
+      knight: "knight",
+      people: "people",
+      chip: "chip",
+      leaf: "leaf",
+    };
+    return <AreteIcon name={names[icon] ?? "system"} />;
   };
 
   const renderTitleLine = (line: string) => {
@@ -239,15 +190,14 @@ export function HomeHeroCarousel({ systemOnly = false }: { systemOnly?: boolean 
   };
 
   return (
-    <section className={`home-classic-slider ${activeSlide.variant === "system" ? "home-classic-slider--system home-execution-system-section" : "home-classic-slider--split"}`} aria-roledescription={systemOnly ? undefined : "carousel"} aria-label={systemOnly ? "The Arete Execution System" : "Homepage hero"}>
-      <div className="home-classic-slider__media" aria-hidden="true">
-        <Image
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          src={systemOnly ? "/assets/home-hero-background.jpeg" : "/assets/home-hero-template.png"}
-        />
+    <section className={`home-classic-slider ${activeSlide.variant === "system" ? "home-classic-slider--system home-execution-system-section" : "home-classic-slider--split home-hero--centered"}`} aria-roledescription={systemOnly ? undefined : "carousel"} aria-label={systemOnly ? "The Arete Execution System" : "Homepage hero"}>
+      <div className={`home-classic-slider__media${systemOnly ? "" : " home-hero-video"}`} aria-hidden="true">
+        {systemOnly ? (
+          <Image alt="" fill priority sizes="100vw" src="/assets/home-hero-background.jpeg" />
+        ) : (
+          /* Lower Manhattan night skyline clip (Pexels video 12190053, supplied by the client). Re-encoded for web, no audio. */
+          <HeroVideo className="home-hero-video__clip" poster="/assets/hero-city-poster.jpg" src="/assets/hero-city.mp4" />
+        )}
       </div>
 
       {!systemOnly ? <button
@@ -276,10 +226,18 @@ export function HomeHeroCarousel({ systemOnly = false }: { systemOnly?: boolean 
               <p>Powered by</p>
               <span />
             </div>
-            <h1>
-              The Arete Execution System
-              <sup>{"\u2122"}</sup>
-            </h1>
+            {/* Only the hero carries the page's single H1; the system section below it uses an H2. */}
+            {systemOnly ? (
+              <h2 className="home-classic-slider__system-title">
+                The Arete Execution System
+                <sup>{"\u2122"}</sup>
+              </h2>
+            ) : (
+              <h1>
+                The Arete Execution System
+                <sup>{"\u2122"}</sup>
+              </h1>
+            )}
             <div className="home-classic-slider__system-pillars">
               {systemPillars.map((pillar) => (
                 <div className="home-classic-slider__system-pillar" key={pillar.title + pillar.text}>
@@ -318,8 +276,11 @@ export function HomeHeroCarousel({ systemOnly = false }: { systemOnly?: boolean 
               <span className="home-classic-slider__rule" aria-hidden="true" />
               <p className="home-classic-slider__eyebrow">{activeSlide.eyebrow}</p>
               <h1>
-                {activeSlide.titleLines?.map((line) => (
-                  <span className="home-classic-slider__title-line" key={line}>{renderTitleLine(line)}</span>
+                {activeSlide.titleLines?.map((line, index) => (
+                  <span className="home-classic-slider__title-line" key={line}>
+                    {index > 0 ? " " : null}
+                    {renderTitleLine(line)}
+                  </span>
                 )) ?? activeSlide.title}
               </h1>
               <p>{activeSlide.body}</p>

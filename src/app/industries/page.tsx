@@ -1,13 +1,7 @@
-import type { Metadata } from "next";
-import { PageRenderer } from "@/components/PageRenderer";
-import { industries } from "@/content/live/industries";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: industries.title,
-  description: industries.description,
-  alternates: { canonical: industries.route },
-};
-
+// The Industries landing page has been removed. Each sector has its own page,
+// reached from the Industries menu in the header.
 export default function IndustriesPage() {
-  return <PageRenderer page={industries} />;
+  notFound();
 }
