@@ -29521,3 +29521,520 @@ html body main:has(.industry-hero-uniform[data-sector="aerospace"]) section.phar
 html body main:has(.industry-hero-uniform[data-sector="automotive"]) section.pharma-help .pharma-help__stage:not(#_):not(#__) { background-image: url("/assets/industry-hero-automotive.jpg") !important; }
 html body main:has(.industry-hero-uniform[data-sector="education"]) section.pharma-help .pharma-help__stage:not(#_):not(#__) { background-image: url("/assets/industry-hero-education.jpg") !important; }
 html body main:has(.industry-hero-uniform[data-sector="gcc"]) section.pharma-help .pharma-help__stage:not(#_):not(#__) { background-image: url("/assets/industry-hero-gcc.jpg") !important; }
+
+/* ==========================================================================
+   Home — Arete Execution System cards.
+   No decorative lines (the rule under each card's text and the border on the
+   pillar row above). Title and text sit on shared rows across all five cards,
+   so every card has the same layout and height.
+   ========================================================================== */
+html body main section.home-classic-slider--system .home-classic-slider__system-card p::after {
+  content: none !important;
+  display: none !important;
+}
+
+html body main section.home-classic-slider--system .home-classic-slider__system-pillars:not(#_) {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+@media (min-width: 901px) {
+  html body main section.home-classic-slider--system .home-classic-slider__system-grid:not(#_) {
+    grid-template-rows: auto auto auto !important;
+    row-gap: 0 !important;
+    align-items: stretch !important;
+  }
+
+  html body main section.home-classic-slider--system .home-classic-slider__system-card:not(#_) {
+    grid-row: span 3 !important;
+    grid-template-rows: subgrid !important;
+    row-gap: 0 !important;
+    min-height: 0 !important;
+    align-content: start !important;
+  }
+
+  html body main section.home-classic-slider--system .home-classic-slider__system-card:not(#_) h2 {
+    align-self: center !important;
+  }
+
+  html body main section.home-classic-slider--system .home-classic-slider__system-card:not(#_) p {
+    align-self: start !important;
+  }
+}
+
+/* ==========================================================================
+   Growth & Transformation — "Impact with Real Clients" as a slider.
+   Scoped to main.growth-page; other service pages are unaffected.
+   Three cards per view on desktop, two on tablets, one (with a peek) on phones.
+   ========================================================================== */
+html body main.growth-page .growth-client-slider {
+  --gc-gap: 24px;
+  --gc-per-view: 3;
+  position: relative;
+}
+
+html body main.growth-page .growth-client-slider__track:not(#_) {
+  display: flex !important;
+  gap: var(--gc-gap) !important;
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  margin: 0 -12px !important;
+  padding: 12px 12px 28px !important;
+}
+
+html body main.growth-page .growth-client-slider__track::-webkit-scrollbar { display: none; }
+
+html body main.growth-page .growth-client-slider__track:focus-visible {
+  outline: 2px solid #c7a052;
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+html body main.growth-page .growth-client-slider__track > .growth-client-story:not(#_) {
+  flex: 0 0 calc((100% - var(--gc-gap) * (var(--gc-per-view) - 1)) / var(--gc-per-view));
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+html body main.growth-page .growth-client-slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+html body main.growth-page .growth-client-slider__dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body main.growth-page .growth-client-slider__dots button:not(#_) {
+  width: 10px;
+  height: 10px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgb(2 12 79 / 0.18) !important;
+  cursor: pointer;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+html body main.growth-page .growth-client-slider__dots button[aria-current="true"]:not(#_) {
+  width: 32px;
+  background: #b31d7c !important;
+}
+
+html body main.growth-page .growth-client-slider__arrows {
+  display: flex;
+  gap: 10px;
+}
+
+html body main.growth-page .growth-client-slider__arrows button:not(#_) {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 1.5px solid #020c4f !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #020c4f !important;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+html body main.growth-page .growth-client-slider__arrows button:not(#_):hover:not(:disabled) {
+  background: #020c4f !important;
+  color: #fff !important;
+}
+
+html body main.growth-page .growth-client-slider__arrows button:not(#_):disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+html body main.growth-page .growth-client-slider__arrows svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html body main.growth-page .growth-client-slider__dots button:focus-visible,
+html body main.growth-page .growth-client-slider__arrows button:focus-visible {
+  outline: 2px solid #c7a052;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1199px) {
+  html body main.growth-page .growth-client-slider { --gc-per-view: 2; }
+}
+
+@media (max-width: 760px) {
+  html body main.growth-page .growth-client-slider { --gc-gap: 14px; }
+  html body main.growth-page .growth-client-slider__track > .growth-client-story:not(#_) { flex-basis: 86%; }
+  html body main.growth-page .growth-client-slider__arrows button:not(#_) { width: 42px; height: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body main.growth-page .growth-client-slider__track:not(#_) { scroll-behavior: auto; }
+  html body main.growth-page .growth-client-slider__dots button:not(#_),
+  html body main.growth-page .growth-client-slider__arrows button:not(#_) { transition: none; }
+}
+
+/* Impact with Real Clients: full-width title, summary line moved to the end, tighter spacing. */
+html body main.growth-page section.growth-clients:not(#_) { padding: 64px 0 64px !important; }
+html body main.growth-page .growth-clients .growth-section-head:not(#_) { margin-bottom: 24px !important; align-items: end !important; }
+html body main.growth-page .growth-clients .growth-section-head h2:not(#_) { margin-bottom: 0 !important; white-space: nowrap; }
+html body main.growth-page .growth-clients .growth-kicker:not(#_) { margin-bottom: 12px !important; }
+html body main.growth-page .growth-client-slider__track > .growth-client-story:not(#_) { gap: 14px !important; padding: 24px 26px !important; }
+html body main.growth-page .growth-client-slider__track > .growth-client-story .growth-client-story__copy h3:not(#_) { margin-bottom: 8px !important; font-size: 20px !important; }
+html body main.growth-page .growth-client-slider__track > .growth-client-story .growth-client-story__copy p:not(#_) { font-size: 15px !important; line-height: 1.6 !important; }
+html body main.growth-page .growth-client-slider__track > .growth-client-story .growth-client-story__results:not(#_) { padding-top: 14px !important; }
+html body main.growth-page .growth-client-slider__track:not(#_) { padding-bottom: 18px !important; }
+html body main.growth-page .growth-clients .growth-impact-strip:not(#_) { margin-top: 28px !important; padding: 22px 32px !important; }
+html body main.growth-page .growth-clients__note:not(#_) {
+  margin: 24px 0 0 !important;
+  padding-top: 18px;
+  border-top: 1px solid rgb(2 12 79 / 0.1);
+  color: #3d4166 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+}
+@media (max-width: 900px) {
+  html body main.growth-page section.growth-clients:not(#_) { padding: 48px 0 !important; }
+  html body main.growth-page .growth-clients .growth-section-head h2:not(#_) { white-space: normal; }
+  html body main.growth-page .growth-clients__note:not(#_) { font-size: 15px !important; }
+}
+
+/* ==========================================================================
+   Growth & Transformation — "How We Drive Transformation" as a road map.
+   Full-width title; five stops on a road with cards alternating above and
+   below; the intro paragraph sits at the end of the section.
+   ========================================================================== */
+html body main.growth-page section.growth-drive:not(#_) { padding: 72px 0 64px !important; }
+html body main.growth-page .growth-drive .growth-drive__head:not(#_) { display: block !important; margin: 0 0 8px !important; }
+html body main.growth-page .growth-drive .growth-drive__head .growth-kicker:not(#_) { margin: 0 0 12px !important; }
+html body main.growth-page .growth-drive .growth-drive__head h2:not(#_) { white-space: nowrap; }
+
+html body main.growth-page .growth-roadmap:not(#_) {
+  position: relative;
+  margin: 0;
+}
+
+html body main.growth-page .growth-roadmap ol:not(#_) {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto 96px auto;
+  column-gap: 20px;
+  margin: 32px 0 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+/* The road: a navy band with a dashed gold centre line in the middle grid row, ending in an arrow. */
+html body main.growth-page .growth-roadmap ol:not(#_)::before {
+  content: "" !important;
+  display: block !important;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: center;
+  height: 16px;
+  margin-right: 18px;
+  border-radius: 999px 0 0 999px;
+  background:
+    repeating-linear-gradient(90deg, #c7a052 0 18px, transparent 18px 32px) center / 100% 2px no-repeat,
+    linear-gradient(90deg, #020c4f, #2b0f5e);
+}
+
+html body main.growth-page .growth-roadmap ol:not(#_)::after {
+  content: "" !important;
+  display: block !important;
+  grid-column: -2 / -1;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  width: 0;
+  height: 0;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-left: 20px solid #2b0f5e;
+}
+
+html body main.growth-page .growth-roadmap__stop:nth-child(1) { grid-column: 1; }
+html body main.growth-page .growth-roadmap__stop:nth-child(2) { grid-column: 2; }
+html body main.growth-page .growth-roadmap__stop:nth-child(3) { grid-column: 3; }
+html body main.growth-page .growth-roadmap__stop:nth-child(4) { grid-column: 4; }
+html body main.growth-page .growth-roadmap__stop:nth-child(5) { grid-column: 5; }
+
+html body main.growth-page .growth-roadmap__stop:not(#_) {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html body main.growth-page .growth-roadmap__stop:not(#_)::before,
+html body main.growth-page .growth-roadmap__stop:not(#_)::after { display: none !important; }
+
+html body main.growth-page .growth-roadmap__marker:not(#_) {
+  grid-row: 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #b31d7c;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(179 29 124 / 0.3), 0 10px 24px rgb(179 29 124 / 0.32);
+}
+
+html body main.growth-page .growth-roadmap__marker svg:not(#_) { width: 24px; height: 24px; }
+
+html body main.growth-page .growth-roadmap__card:not(#_) {
+  position: relative;
+  width: 100%;
+  margin: 0 !important;
+  padding: 22px 22px 22px !important;
+  border: 1px solid rgb(2 12 79 / 0.08) !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 14px 34px rgb(2 12 79 / 0.08) !important;
+}
+
+/* Odd stops above the road, even stops below. */
+html body main.growth-page .growth-roadmap__stop:nth-child(odd) .growth-roadmap__card:not(#_) { grid-row: 1; align-self: end; }
+html body main.growth-page .growth-roadmap__stop:nth-child(even) .growth-roadmap__card:not(#_) { grid-row: 3; align-self: start; }
+
+/* Stem joining each card to its marker. */
+html body main.growth-page .growth-roadmap__card:not(#_)::after {
+  content: "" !important;
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 19px;
+  background: #b31d7c;
+  transform: translateX(-50%);
+  display: block !important;
+}
+html body main.growth-page .growth-roadmap__stop:nth-child(odd) .growth-roadmap__card:not(#_)::after { top: 100%; }
+html body main.growth-page .growth-roadmap__stop:nth-child(even) .growth-roadmap__card:not(#_)::after { bottom: 100%; }
+html body main.growth-page .growth-roadmap__card:not(#_)::before { display: none !important; }
+
+html body main.growth-page .growth-roadmap__card b:not(#_) {
+  display: block;
+  margin: 0 0 6px !important;
+  color: #b31d7c !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1 !important;
+}
+
+html body main.growth-page .growth-roadmap__card h3:not(#_) {
+  margin: 0 0 8px !important;
+  color: #020c4f !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html body main.growth-page .growth-roadmap__card p:not(#_) {
+  margin: 0 !important;
+  color: #3d4166 !important;
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+}
+
+html body main.growth-page .growth-drive__note:not(#_) {
+  margin: 32px 0 0 !important;
+  padding-top: 18px;
+  border-top: 1px solid rgb(2 12 79 / 0.1);
+  color: #3d4166 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+}
+
+html body main.growth-page .growth-drive__note strong:not(#_) { color: #020c4f !important; font-weight: 800 !important; }
+
+/* Tablets and phones: a vertical road on the left, cards to the right. */
+@media (max-width: 1024px) {
+  html body main.growth-page .growth-drive .growth-drive__head h2:not(#_) { white-space: normal; }
+  html body main.growth-page .growth-roadmap ol:not(#_) {
+    grid-template-columns: 58px minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    column-gap: 18px;
+    row-gap: 16px;
+    margin-top: 24px !important;
+  }
+  html body main.growth-page .growth-roadmap__stop:not(#_) {
+    grid-template-columns: subgrid;
+    grid-template-rows: none;
+    align-items: center;
+  }
+  html body main.growth-page .growth-roadmap__marker:not(#_) { grid-row: 1; grid-column: 1; }
+  html body main.growth-page .growth-roadmap__stop .growth-roadmap__card:not(#_) { grid-row: 1 !important; grid-column: 2; align-self: auto !important; }
+  html body main.growth-page .growth-roadmap__card:not(#_)::after { display: none !important; }
+  html body main.growth-page .growth-roadmap__stop:nth-child(n):not(#_) { grid-column: 1 / -1; }
+  html body main.growth-page .growth-roadmap__stop:nth-child(1):not(#_) { grid-row: 1; }
+  html body main.growth-page .growth-roadmap__stop:nth-child(2):not(#_) { grid-row: 2; }
+  html body main.growth-page .growth-roadmap__stop:nth-child(3):not(#_) { grid-row: 3; }
+  html body main.growth-page .growth-roadmap__stop:nth-child(4):not(#_) { grid-row: 4; }
+  html body main.growth-page .growth-roadmap__stop:nth-child(5):not(#_) { grid-row: 5; }
+  html body main.growth-page .growth-roadmap ol:not(#_)::before {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    justify-self: center;
+    align-self: stretch;
+    width: 16px;
+    height: auto;
+    margin: 24px 0 18px;
+    border-radius: 999px 999px 0 0;
+    background:
+      repeating-linear-gradient(180deg, #c7a052 0 18px, transparent 18px 32px) center / 2px 100% no-repeat,
+      linear-gradient(180deg, #020c4f, #2b0f5e);
+  }
+  html body main.growth-page .growth-roadmap ol:not(#_)::after {
+    grid-column: 1;
+    grid-row: 5;
+    align-self: end;
+    justify-self: center;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 20px solid #2b0f5e;
+    border-bottom: 0;
+    margin-bottom: -20px;
+  }
+}
+
+@media (max-width: 600px) {
+  html body main.growth-page section.growth-drive:not(#_) { padding: 48px 0 !important; }
+  html body main.growth-page .growth-roadmap ol:not(#_) { grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; }
+  html body main.growth-page .growth-roadmap__marker:not(#_) { width: 46px; height: 46px; border-width: 3px; }
+  html body main.growth-page .growth-roadmap ol:not(#_)::before { width: 14px; }
+  html body main.growth-page .growth-roadmap__card:not(#_) { padding: 18px !important; }
+  html body main.growth-page .growth-drive__note:not(#_) { font-size: 15px !important; }
+}
+
+/* Industrial manufacturing: featured insight (margin recovery) */
+html body .industry-feature-insight:not(#_){padding:56px 0 !important;background:#f6f3fa !important;}
+html body .industry-feature-insight__panel:not(#_){display:grid !important;grid-template-columns:minmax(0,5fr) minmax(0,7fr) !important;gap:0 !important;background:#fff !important;border-radius:6px !important;overflow:hidden !important;box-shadow:0 1px 0 rgba(2,12,79,.08) !important;padding:0 !important;}
+html body .industry-feature-insight__media:not(#_){position:relative !important;display:block !important;min-height:340px !important;}
+html body .industry-feature-insight__media:not(#_) img{object-fit:cover !important;}
+html body .industry-feature-insight__copy:not(#_){padding:40px 48px !important;display:flex !important;flex-direction:column !important;gap:14px !important;justify-content:center !important;border-left:4px solid #c7a052 !important;}
+html body .industry-feature-insight__kicker:not(#_){margin:0 !important;color:#b31d7c !important;font-size:13px !important;font-weight:700 !important;letter-spacing:.02em !important;text-transform:none !important;}
+html body .industry-feature-insight__copy:not(#_) h2{margin:0 !important;color:#020c4f !important;font-size:clamp(22px,2vw,30px) !important;line-height:1.22 !important;font-weight:700 !important;text-wrap:balance;text-align:left !important;}
+html body .industry-feature-insight__copy:not(#_) > p:not(.industry-feature-insight__kicker){margin:0 !important;color:#3d4166 !important;font-size:16px !important;line-height:1.6 !important;text-align:left !important;}
+html body .industry-feature-insight__copy:not(#_) ul{list-style:none !important;margin:4px 0 0 !important;padding:0 !important;display:flex !important;flex-wrap:wrap !important;gap:8px !important;}
+html body .industry-feature-insight__copy:not(#_) li{margin:0 !important;padding:6px 12px !important;border:1px solid rgba(2,12,79,.16) !important;border-radius:999px !important;color:#020c4f !important;font-size:13px !important;line-height:1.3 !important;background:#fff !important;}
+html body .industry-feature-insight__copy:not(#_) li::before{content:none !important;display:none !important;}
+html body .industry-feature-insight__cta:not(#_){align-self:flex-start !important;margin-top:6px !important;display:inline-flex !important;align-items:center !important;gap:10px !important;padding:12px 22px !important;border-radius:999px !important;background:#020c4f !important;color:#fff !important;font-size:15px !important;font-weight:600 !important;text-decoration:none !important;}
+html body .industry-feature-insight__cta:not(#_):hover,html body .industry-feature-insight__cta:not(#_):focus-visible{background:#b31d7c !important;}
+html body .industry-feature-insight__cta:not(#_) span{font-family:"Segoe UI Symbol",system-ui,sans-serif !important;font-size:16px !important;color:inherit !important;}
+@media (max-width:900px){
+  html body .industry-feature-insight:not(#_){padding:40px 0 !important;}
+  html body .industry-feature-insight__panel:not(#_){grid-template-columns:1fr !important;}
+  html body .industry-feature-insight__media:not(#_){min-height:220px !important;}
+  html body .industry-feature-insight__copy:not(#_){padding:28px 22px !important;border-left:0 !important;border-top:4px solid #c7a052 !important;}
+}
+
+/* Growth & Transformation spine (SPMO cards): tighter padding, gaps and type — client review, Dec 2026 */
+html body main.growth-page .gx-map:not(#_) { gap: 12px !important; }
+html body main.growth-page .gx-row:not(#_) { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) !important; }
+html body main.growth-page .gx-card:not(#_) { grid-template-columns: 44px minmax(0, 1fr) !important; gap: 16px !important; padding: 18px 22px !important; border-radius: 14px !important; }
+html body main.growth-page .gx-card__icon:not(#_) { width: 44px !important; height: 44px !important; }
+html body main.growth-page .gx-card__tag:not(#_) { margin-bottom: 4px !important; }
+html body main.growth-page .gx-card h3:not(#_),
+html body main.growth-page .gx-card h2:not(#_) { margin: 0 0 8px !important; font-size: 19px !important; }
+html body main.growth-page .gx-card ul:not(#_) { gap: 4px !important; }
+html body main.growth-page .gx-card li:not(#_) { font-size: 15px !important; line-height: 1.5 !important; }
+@media (max-width: 900px) {
+  html body main.growth-page .gx-row:not(#_) { grid-template-columns: 1fr !important; }
+  html body main.growth-page .gx-card:not(#_) { grid-template-columns: 1fr !important; padding: 18px !important; }
+}
+
+/* About: Leadership Advisory Board card */
+html body main .about-board-card:not(#_) { padding: 8px 0 72px; background: #fff; }
+html body main .about-board-card__panel:not(#_) { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 40px; padding: 36px 40px; border-radius: 20px; background: linear-gradient(135deg, #020c4f 0%, #0a1263 55%, #2b0f5e 100%); }
+html body main .about-board-card__copy h2:not(#_) { margin: 0 !important; color: #fff !important; font-size: clamp(28px, 2.4vw, 36px) !important; font-weight: 800 !important; line-height: 1.15 !important; }
+html body main .about-board-card__copy p:not(#_) { margin: 12px 0 0 !important; color: rgb(255 255 255 / .82) !important; font-size: 16px !important; line-height: 1.6 !important; }
+html body main .about-board-card__cta:not(#_) { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: #b31d7c; color: #fff !important; font-size: 15px !important; font-weight: 600 !important; text-decoration: none; }
+html body main .about-board-card__cta:not(#_):hover { background: #c7a052; color: #020c4f !important; }
+html body main .about-board-card__cta b:not(#_) { font-family: "Segoe UI Symbol", system-ui, sans-serif !important; color: inherit !important; }
+html body main .about-board-card__people:not(#_) { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+html body main .about-board-card__people li:not(#_) { margin: 0; padding: 0; }
+html body main .about-board-card__people li:not(#_)::before { content: none !important; }
+html body main .about-board-card__people a:not(#_) { display: grid; justify-items: center; gap: 4px; height: 100%; padding: 18px 12px; border: 1px solid rgb(255 255 255 / .14); border-radius: 14px; background: rgb(255 255 255 / .05); text-align: center; text-decoration: none; transition: border-color .2s ease, background .2s ease; }
+html body main .about-board-card__people a:not(#_):hover { border-color: #c7a052; background: rgb(255 255 255 / .1); }
+html body main .about-board-card__photo:not(#_) { position: relative; display: block; width: 84px; height: 84px; margin-bottom: 8px; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 3px #c7a052; }
+html body main .about-board-card__photo img:not(#_) { object-fit: cover; object-position: 50% 22%; }
+html body main .about-board-card__people strong:not(#_) { color: #fff !important; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+html body main .about-board-card__people small:not(#_) { color: rgb(255 255 255 / .66) !important; font-size: 12.5px !important; line-height: 1.4 !important; }
+@media (max-width: 900px) {
+  html body main .about-board-card__panel:not(#_) { grid-template-columns: 1fr; padding: 28px 22px; }
+}
+
+/* Growth & Transformation: cover (replaces the generated banner image) */
+html body main .gt-cover:not(#_) { position: relative; overflow: hidden; background: #020c4f; }
+html body main .gt-cover:not(#_)::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, #c7a052 0 18%, #b31d7c 18% 100%); }
+html body main .gt-cover__inner:not(#_) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; width: min(1240px, calc(100% - 72px)); min-height: 480px; margin: 0 auto; padding: 56px 0; }
+html body main .gt-cover__kicker:not(#_) { margin: 0 0 18px !important; color: #c7a052 !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0.04em !important; }
+html body main .gt-cover__copy h1:not(#_) { margin: 0 !important; color: #fff !important; font-size: clamp(38px, 4vw, 58px) !important; font-weight: 700 !important; line-height: 1.08 !important; letter-spacing: -0.01em !important; }
+html body main .gt-cover__copy h1 span:not(#_) { color: #c7a052 !important; font: inherit !important; }
+html body main .gt-cover__lead:not(#_) { max-width: 46ch; margin: 22px 0 0 !important; color: rgb(255 255 255 / .8) !important; font-size: 18px !important; line-height: 1.6 !important; }
+html body main .gt-cover__art:not(#_) { width: 100%; height: auto; overflow: visible; }
+html body main .gt-cover__grid line:not(#_) { stroke: rgb(255 255 255 / .08); stroke-width: 1; }
+html body main .gt-cover__area:not(#_) { fill: rgb(179 29 124 / .14); }
+html body main .gt-cover__step:not(#_) { fill: none; stroke: #c7a052; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1400; stroke-dashoffset: 0; animation: gtCoverDraw 1.6s cubic-bezier(.4,0,.2,1) both; }
+html body main .gt-cover__arrow:not(#_) { fill: none; stroke: #c7a052; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+html body main .gt-cover__node:not(#_) { fill: #020c4f; stroke: #fff; stroke-width: 2.5; }
+html body main .gt-cover__label:not(#_) { fill: #fff !important; stroke: none !important; font-family: "Montserrat", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+@keyframes gtCoverDraw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { html body main .gt-cover__step:not(#_) { animation: none; } }
+@media (max-width: 900px) {
+  html body main .gt-cover__inner:not(#_) { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 40px 0 44px; width: calc(100% - 40px); }
+  html body main .gt-cover__art:not(#_) { max-width: 520px; }
+  html body main .gt-cover__lead:not(#_) { font-size: 16px !important; }
+}
+
+/* Growth spine intro: full-width title, lead line moved to the section foot */
+html body main.growth-page .gx-intro--wide:not(#_) { display: block; padding-bottom: 40px; }
+html body main.growth-page .gx-intro--wide h2:not(#_) { max-width: none !important; text-wrap: wrap; }
+html body main.growth-page .gx-intro--wide h2 span:not(#_) { display: inline; }
+html body main.growth-page .gx-note:not(#_) { max-width: 1100px; margin: 32px 0 0 !important; padding-top: 20px; border-top: 1px solid rgb(2 12 79 / .1); color: #3d4166 !important; font-size: 17px !important; line-height: 1.65 !important; }
+@media (max-width: 900px) { html body main.growth-page .gx-note:not(#_) { font-size: 15.5px !important; } }
+
+/* Engagement triggers: full-width title, intro moved under the cards */
+html body main.growth-page .growth-triggers .growth-section-head.growth-triggers__head:not(#_):not(#_) { display: block !important; grid-template-columns: none !important; max-width: none !important; text-align: left !important; }
+html body main.growth-page .growth-triggers .growth-triggers__head h2:not(#_):not(#_) { width: auto !important; max-width: none !important; }
+html body main.growth-page .growth-triggers__head h2:not(#_) { max-width: none !important; }
+html body main.growth-page .growth-triggers__head h2 br:not(#_) { display: none; }
+html body main.growth-page .growth-triggers__note:not(#_) { margin: 28px 0 24px !important; }
+
+/* Result-first client cards: one card (with a peek of the next) on phones */
+@media (max-width: 640px) {
+  html body main.growth-page .growth-client-slider:not(#_) { --gc-per-view: 1.15; --gc-gap: 14px; }
+}

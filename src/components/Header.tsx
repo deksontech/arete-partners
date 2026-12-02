@@ -26,12 +26,20 @@ const navigation = [
 
 type NavIconName =
   | "growth" | "gauge" | "flow" | "service" | "building"
-  | "pill" | "factory" | "pulse" | "umbrella" | "plane" | "car" | "globe" | "cap";
+  | "pill" | "factory" | "pulse" | "umbrella" | "plane" | "car" | "globe" | "cap"
+  | "about" | "board";
 
 type MenuItem = { label: string; href: string; text: string; icon: NavIconName };
-type MenuName = "Services" | "Industries";
+type MenuName = "About" | "Services" | "Industries";
 
 const menus: Record<MenuName, { intro: string; allLabel?: string; allHref?: string; items: MenuItem[] }> = {
+  About: {
+    intro: "Who we are, how we work, and the senior advisors who guide our client work.",
+    items: [
+      { label: "About Us", href: "/about", text: "Our purpose, philosophy and execution system", icon: "about" },
+      { label: "Advisory Board", href: "/advisory-board", text: "Senior practitioners who advise our teams", icon: "board" },
+    ],
+  },
   Services: {
     intro: "Five practices, one execution system. Each one turns strategy into results you can measure.",
     allLabel: "View all services",
@@ -73,6 +81,8 @@ function NavIcon({ name }: { name: NavIconName }) {
     plane: <><path d="M10.2 13.8 3.5 11l1.6-1.6 7.4 1.1 4.2-4.2a1.9 1.9 0 0 1 2.7 2.7l-4.2 4.2 1.1 7.4-1.6 1.6-2.8-6.7" /><path d="m7 17 1.5-1.5" /></>,
     car: <><path d="M4 16.5v-4l2-4.5a2 2 0 0 1 1.8-1.2h8.4A2 2 0 0 1 18 8l2 4.5v4" /><path d="M3.5 12.5h17v4h-17Z" /><circle cx="7.5" cy="18" r="1.6" /><circle cx="16.5" cy="18" r="1.6" /></>,
     globe: <><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5Z" /></>,
+    about: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5" /><path d="M12 7.8v.01" /></>,
+    board: <><circle cx="8" cy="8.5" r="2.6" /><circle cx="16" cy="8.5" r="2.6" /><path d="M3.5 19c.4-3.2 2.2-5 4.5-5s4.1 1.8 4.5 5" /><path d="M11.5 19c.4-3.2 2.2-5 4.5-5s4.1 1.8 4.5 5" /></>,
     cap: <><path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5Z" /><path d="M6.5 11.5v4.5c1.5 1.3 3.4 2 5.5 2s4-.7 5.5-2v-4.5" /><path d="M21.5 9.5v5" /></>,
   };
   return <svg aria-hidden="true" className={styles.icon} fill="none" viewBox="0 0 24 24">{shapes[name]}</svg>;
@@ -94,7 +104,7 @@ function HeaderIcon({ name }: { name: HeaderIconName }) {
   return <svg aria-hidden="true" className={`header-icon header-icon--${name}`} viewBox="0 0 24 24">{paths[name]}</svg>;
 }
 
-const isMenu = (label: string): label is MenuName => label === "Services" || label === "Industries";
+const isMenu = (label: string): label is MenuName => label === "About" || label === "Services" || label === "Industries";
 
 export function Header() {
   const pathname = usePathname();
@@ -108,9 +118,9 @@ export function Header() {
   const itemRefs = useRef<Record<string, HTMLLIElement | null>>({});
 
   const activeLabel = navigation.find((item) => {
-    if (item.label === "Services" || item.label === "Industries") {
+    if (isMenu(item.label)) {
       const m = menus[item.label];
-      return pathname === m.allHref || m.items.some((child) => child.href === pathname);
+      return pathname === m.allHref || m.items.some((child) => pathname === child.href || pathname.startsWith(`${child.href}/`));
     }
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   })?.label ?? null;

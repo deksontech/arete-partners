@@ -99,7 +99,7 @@
 /* Search panel */
 .search {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
   gap: 12px;
   width: min(1120px, 100%);
   margin: 14px auto 0;
@@ -656,6 +656,22 @@
   color: var(--ins-muted) !important;
 }
 
+/* Shown in the Latest Insights grid while there are no articles yet. */
+.emptyLatest {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  max-width: none;
+  margin: 0;
+  padding: 48px 40px;
+  text-align: left;
+}
+
+.emptyLatest p {
+  margin-bottom: 0 !important;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1080px) {
@@ -679,7 +695,7 @@
   }
 
   .search {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .search > .field:first-child,

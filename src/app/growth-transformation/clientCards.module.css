@@ -1,0 +1,219 @@
+/* Impact with Real Clients — result-first cards in the Growth & Transformation slider.
+   The headline result leads; the story and all results slide up over the card on hover,
+   keyboard focus or tap. Global styles set type with !important, so type rules here do too. */
+
+.card {
+  --navy: #020c4f;
+  --plum: #b31d7c;
+  --gold: #c7a052;
+  --font: "Montserrat", var(--site-font-body, system-ui), sans-serif;
+  position: relative;
+  display: flex;
+  flex: 0 0 calc((100% - var(--gc-gap, 24px) * (var(--gc-per-view, 3) - 1)) / var(--gc-per-view, 3));
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgb(2 12 79 / 0.08);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(2 12 79 / 0.06);
+  scroll-snap-align: start;
+  cursor: default;
+  outline: none;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card :where(p, li, h3, span, strong, small) {
+  font-family: var(--font) !important;
+  letter-spacing: 0 !important;
+}
+
+.card :where(ul) { margin: 0; padding: 0; list-style: none; }
+.card :where(li)::before { content: none !important; }
+
+.card:hover,
+.card:focus-within,
+.card:focus-visible {
+  box-shadow: 0 22px 48px rgb(2 12 79 / 0.14);
+  transform: translateY(-4px);
+}
+
+.card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Result ---------- */
+
+.result {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  min-height: 168px;
+  padding: 30px 28px 22px;
+  background: linear-gradient(180deg, #f6f3fa 0%, #fff 100%);
+  border-bottom: 1px solid rgb(2 12 79 / 0.08);
+}
+
+.card .result strong {
+  color: var(--plum) !important;
+  font-size: clamp(52px, 4.6vw, 70px) !important;
+  font-weight: 800 !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.card .result span {
+  color: var(--navy) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+.card .result .resultText {
+  color: var(--plum) !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+
+/* ---------- Client + title ---------- */
+
+.meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 28px 26px;
+}
+
+.sector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+}
+
+.sector > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  background: #f6f3fa;
+  color: var(--plum);
+}
+
+.sector > span:first-child svg { width: 18px; height: 18px; }
+
+.sector > span:last-child { display: grid; gap: 1px; }
+
+.card .sector strong {
+  color: var(--navy) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.card .sector small {
+  color: #6b6f8f !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+
+.card .meta h3 {
+  margin: 0 !important;
+  color: var(--navy) !important;
+  font-size: 17.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.card .hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--plum) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+
+.card .hint b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--plum);
+  color: #fff !important;
+  font-family: var(--font) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+/* ---------- Story overlay ---------- */
+
+.more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 28px;
+  background: linear-gradient(150deg, #020c4f 0%, #0a1263 60%, #2b0f5e 100%);
+  opacity: 0;
+  transform: translateY(16px);
+  visibility: hidden;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.card:hover .more,
+.card:focus .more,
+.card:focus-within .more {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+}
+
+.card .more p {
+  margin: 0 !important;
+  color: rgb(255 255 255 / 0.88) !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+
+.card .more .moreSector {
+  margin-bottom: auto !important;
+  color: var(--gold) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.more ul { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.card .more li {
+  padding: 6px 12px;
+  border: 1px solid rgb(199 160 82 / 0.55);
+  border-radius: 999px;
+  color: #fff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+@media (max-width: 720px) {
+  .result { min-height: 150px; padding: 24px 22px 18px; }
+  .meta { padding: 18px 22px 22px; }
+  .more { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .more { transition: none !important; }
+}

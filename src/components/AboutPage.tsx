@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { advisors } from "@/content/advisoryBoard";
 
 type IconName =
   | "target" | "people" | "chart" | "globe" | "shield" | "gear"
@@ -128,7 +129,7 @@ export function AboutPage() {
         <div className="about-purpose-spec__upper">
           <div className="about-purpose-spec__main">
             <p className="about-purpose-spec__kicker">Purpose &amp; Philosophy</p>
-            <h2><span>Execution&mdash;not strategy&mdash;</span><br />{" "}is the true source of<br />{" "}<em>competitive advantage.</em></h2>
+            <h2><span>Execution&mdash;not strategy alone&mdash;</span><br />{" "}is the true source of<br />{" "}<em>profit.</em></h2>
             <i className="about-purpose-spec__rule" />
             <div className="about-purpose-spec__copy">
               <p>Most organisations have capable people, clear strategies, and significant technology investments.<br />Yet transformation fails when execution becomes fragmented.</p>
@@ -219,6 +220,29 @@ export function AboutPage() {
               <div className="about-v2-metrics">{principle.metrics.map(([value,label]) => <div key={label}><span><AboutIcon name={value === "95%+" ? "smile" : value === "80%+" ? "handshake" : "chart"}/></span><strong>{value}</strong><p>{label}</p></div>)}</div>
               <blockquote><b>“</b><span>When our clients succeed,<br />we succeed — <em>every time.</em></span><PrincipleSummitIllustration /></blockquote>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-board-card" id="advisory-board" aria-labelledby="about-board-title">
+        <div className="about-v2-shell">
+          <div className="about-board-card__panel">
+            <div className="about-board-card__copy">
+              <h2 id="about-board-title">Leadership Advisory Board</h2>
+              <p>Senior practitioners in transformation, operational excellence, quality and risk who work alongside our teams on client programmes.</p>
+              <Link className="about-board-card__cta" href="/advisory-board">Meet the Advisory Board <b aria-hidden="true">→</b></Link>
+            </div>
+            <ul className="about-board-card__people">
+              {advisors.map((advisor) => (
+                <li key={advisor.slug}>
+                  <Link href={`/advisory-board/${advisor.slug}`}>
+                    <span className="about-board-card__photo"><Image alt="" fill sizes="96px" src={advisor.photo} /></span>
+                    <strong>{advisor.name}</strong>
+                    <small>{advisor.industries.join(", ")}</small>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

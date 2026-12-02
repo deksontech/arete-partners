@@ -5,85 +5,22 @@ import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import styles from "./insights.module.css";
 
-type Article = {
-  category: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  href?: string;
-};
+import {
+  CROSS_INDUSTRY,
+  INDUSTRIES,
+  SERVICES,
+  latestInsights,
+  tagLine,
+  type Article,
+  type Industry,
+  type Service,
+} from "@/content/insightsCatalog";
 
-const latestInsights: Article[] = [
-  {
-    category: "GCC Maturity",
-    title: "From Execution Engines to Enterprise Intelligence",
-    excerpt:
-      "A leadership narrative on how Global Capability Centres evolve from efficient delivery engines into systems that sense, learn, and influence enterprise outcomes.",
-    image: "/assets/execution-enterprise-hero.png",
-    href: "/insights/from-execution-engines-to-enterprise-intelligence",
-  },
-  {
-    category: "Newsletter",
-    title: "India Transformation Insights - July 2026",
-    excerpt:
-      "A concise view of operating priorities, growth pressures, and execution themes shaping leadership agendas across Indian and global markets.",
-    image: "/assets/banner-new.jpg",
-  },
-  {
-    category: "Early Impressions",
-    title: "Model built or bought, the risk is still yours",
-    excerpt:
-      "Technology can accelerate transformation, but leaders remain accountable for governance, adoption, controls, and measurable outcomes.",
-    image: "/assets/purple-wave.jpeg",
-  },
-];
+// Old articles removed; new blog posts go here.
+const publications: Article[] = [];
 
-const publications: Article[] = [
-  {
-    category: "Regulatory Perspective",
-    title: "IFRS 20 Regulatory Assets and Regulatory Liabilities",
-    excerpt:
-      "A practical perspective on regulatory assets, liabilities, controls, reporting expectations, and implementation readiness.",
-    image: "/assets/banner-new.jpg",
-  },
-  {
-    category: "Point of View",
-    title: "Practical considerations for telecommunications companies across fixed asset management",
-    excerpt:
-      "A view on asset governance, operating discipline, technology enablement, and better visibility across complex infrastructure portfolios.",
-    image: "/assets/city-consulting.jpg",
-  },
-  {
-    category: "Point of View",
-    title: "Being Resilient Amidst Business Disruption",
-    excerpt:
-      "How leaders can improve resilience through sharper operating models, faster decision loops, and stronger execution systems.",
-    image: "/assets/who-we-are.png",
-  },
-];
-
-const newsletters: Article[] = [
-  {
-    category: "Newsletter",
-    title: "Sustainability & Climate Pulse - July 2026",
-    excerpt:
-      "A leadership update on sustainability, climate action, and operating implications for organisations building long-term resilience.",
-    image: "/assets/city-consulting.jpg",
-  },
-  {
-    category: "Newsletter",
-    title: "Sustainability & Climate Pulse - June 2026",
-    excerpt:
-      "A focused review of climate priorities, transition choices, and governance questions facing leadership teams.",
-    image: "/assets/who-we-are.png",
-  },
-  {
-    category: "Newsletter",
-    title: "FRM Regulatory Pulse - May 2026",
-    excerpt: "A concise update on risk, reporting, regulatory change, and management attention areas.",
-    image: "/assets/banner-new.jpg",
-  },
-];
+// Old articles removed; new blog posts go here.
+const newsletters: Article[] = [];
 
 const inTheNews = [
   { date: "03 July, 2026", title: "Transformation programs make leadership teams work longer and harder for ROI wins" },
@@ -136,7 +73,7 @@ function ReadLink({ href }: { href?: string }) {
 function ImageLabel({ article }: { article: Article }) {
   return (
     <span aria-hidden="true" className={styles.imageLabel}>
-      <small>{article.category}</small>
+      <small>{tagLine(article)}</small>
       <strong>{article.title}</strong>
     </span>
   );
@@ -150,7 +87,7 @@ function ArticleCard({ article }: { article: Article }) {
         <ImageLabel article={article} />
       </Link>
       <div className={styles.cardBody}>
-        <p className={styles.category}>{article.category}</p>
+        <p className={styles.category}>{tagLine(article)}</p>
         <h3>{article.title}</h3>
         <p className={styles.excerpt}>{article.excerpt}</p>
         <ReadLink href={article.href} />
@@ -185,42 +122,56 @@ function SectionHeading({
 
 export function InsightsLanding() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
+  const [service, setService] = useState("all");
+  const [industry, setIndustry] = useState("all");
   const [sort, setSort] = useState("latest");
-  const [applied, setApplied] = useState<{ query: string; category: string; sort: string } | null>(null);
+  const [applied, setApplied] = useState<{ query: string; service: string; industry: string; sort: string } | null>(null);
 
-  const categories = useMemo(
-    () => Array.from(new Set(allArticles.map((article) => article.category))).sort((a, b) => a.localeCompare(b)),
-    [],
-  );
+  // Only offer options that have at least one article.
+  const serviceOptions = useMemo(() => SERVICES.filter((item) => allArticles.some((a) => a.services.includes(item))), []);
+  const industryOptions = useMemo(() => INDUSTRIES.filter((item) => allArticles.some((a) => a.industries.includes(item))), []);
+  const hasCrossIndustry = useMemo(() => allArticles.some((a) => a.industries.length === 0), []);
 
   const results = useMemo(() => {
     if (!applied) return [];
     const needle = applied.query.trim().toLowerCase();
     const filtered = allArticles.filter((article) => {
-      const matchesCategory = applied.category === "all" || article.category === applied.category;
-      const matchesQuery =
-        !needle || `${article.title} ${article.excerpt} ${article.category}`.toLowerCase().includes(needle);
-      return matchesCategory && matchesQuery;
+      const matchesService = applied.service === "all" || article.services.includes(applied.service as Service);
+      const matchesIndustry =
+        applied.industry === "all" ||
+        (applied.industry === CROSS_INDUSTRY
+          ? article.industries.length === 0
+          : article.industries.includes(applied.industry as Industry));
+      const haystack = `${article.title} ${article.excerpt} ${article.services.join(" ")} ${article.industries.join(" ")}`;
+      const matchesQuery = !needle || haystack.toLowerCase().includes(needle);
+      return matchesService && matchesIndustry && matchesQuery;
     });
     return applied.sort === "title-asc" ? [...filtered].sort((a, b) => a.title.localeCompare(b.title)) : filtered;
   }, [applied]);
 
   const search = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const nothingChosen = !query.trim() && category === "all" && sort === "latest";
-    setApplied(nothingChosen ? null : { query, category, sort });
+    const nothingChosen = !query.trim() && service === "all" && industry === "all" && sort === "latest";
+    setApplied(nothingChosen ? null : { query, service, industry, sort });
     document.getElementById("latest")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const clearSearch = () => {
     setQuery("");
-    setCategory("all");
+    setService("all");
+    setIndustry("all");
     setSort("latest");
     setApplied(null);
   };
 
-  const feature = latestInsights[0];
+  const appliedFilters = applied
+    ? [
+        applied.service !== "all" ? applied.service : null,
+        applied.industry === CROSS_INDUSTRY ? "Cross-industry" : applied.industry !== "all" ? applied.industry : null,
+      ].filter(Boolean)
+    : [];
+
+  const feature: Article | undefined = latestInsights[0];
 
   return (
     <div className={styles.page}>
@@ -250,14 +201,26 @@ export function InsightsLanding() {
               />
             </label>
             <label className={styles.field}>
-              <span className={styles.fieldLabel}>Category</span>
-              <select onChange={(event) => setCategory(event.target.value)} value={category}>
-                <option value="all">All categories</option>
-                {categories.map((item) => (
+              <span className={styles.fieldLabel}>Service</span>
+              <select onChange={(event) => setService(event.target.value)} value={service}>
+                <option value="all">All services</option>
+                {serviceOptions.map((item) => (
                   <option key={item} value={item}>
                     {item}
                   </option>
                 ))}
+              </select>
+            </label>
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Industry</span>
+              <select onChange={(event) => setIndustry(event.target.value)} value={industry}>
+                <option value="all">All industries</option>
+                {industryOptions.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+                {hasCrossIndustry ? <option value={CROSS_INDUSTRY}>Cross-industry</option> : null}
               </select>
             </label>
             <label className={styles.field}>
@@ -280,7 +243,7 @@ export function InsightsLanding() {
             <SectionHeading eyebrow="SEARCH RESULTS" title={`${results.length} ${results.length === 1 ? "article" : "articles"} found`} />
             <p className={styles.resultsNote}>
               {applied.query.trim() ? `Matching “${applied.query.trim()}”` : "All articles"}
-              {applied.category !== "all" ? ` in ${applied.category}` : ""}.{" "}
+              {appliedFilters.length ? ` in ${appliedFilters.join(" and ")}` : ""}.{" "}
               <button className={`${styles.textLink} ${styles.clearButton}`} onClick={clearSearch} type="button">
                 Clear search
               </button>
@@ -294,7 +257,7 @@ export function InsightsLanding() {
             ) : (
               <div className={styles.empty}>
                 <h3>No articles match that search</h3>
-                <p>Try a different keyword or choose another category.</p>
+                <p>Try a different keyword, service or industry.</p>
                 <button className={`${styles.textLink} ${styles.clearButton}`} onClick={clearSearch} type="button">
                   Show all insights <ArrowIcon />
                 </button>
@@ -305,9 +268,10 @@ export function InsightsLanding() {
           <>
             <section className={styles.section} id="latest">
               <SectionHeading eyebrow="LATEST THINKING" title="Latest Insights" />
+              {feature ? (
               <article className={styles.feature}>
                 <div>
-                  <p className={styles.category}>{feature.category}</p>
+                  <p className={styles.category}>{tagLine(feature)}</p>
                   <h2>{feature.title}</h2>
                   <p className={styles.excerpt}>{feature.excerpt}</p>
                   <ReadLink href={feature.href} />
@@ -317,13 +281,23 @@ export function InsightsLanding() {
                   <ImageLabel article={feature} />
                 </Link>
               </article>
+              ) : null}
 
               <div className={styles.gridWithNews}>
-                <div className={styles.cardGrid}>
-                  {latestInsights.slice(1).map((article) => (
-                    <ArticleCard article={article} key={article.title} />
-                  ))}
-                </div>
+                {latestInsights.length > 1 ? (
+                  <div className={styles.cardGrid}>
+                    {latestInsights.slice(1).map((article) => (
+                      <ArticleCard article={article} key={article.title} />
+                    ))}
+                  </div>
+                ) : latestInsights.length === 0 ? (
+                  <div className={`${styles.empty} ${styles.emptyLatest}`}>
+                    <h3>New insights are on the way</h3>
+                    <p>Our latest articles will be published here shortly.</p>
+                  </div>
+                ) : (
+                  <div />
+                )}
                 <aside className={styles.newsCard}>
                   <p className={styles.category}>In the news</p>
                   <h3>Ideas making an impact</h3>
@@ -342,6 +316,7 @@ export function InsightsLanding() {
               </div>
             </section>
 
+            {publications.length ? (
             <section className={styles.section}>
               <SectionHeading eyebrow="POINTS OF VIEW" title="Publications" />
               <div className={`${styles.cardGrid} ${styles.cardGridThree}`}>
@@ -350,6 +325,7 @@ export function InsightsLanding() {
                 ))}
               </div>
             </section>
+            ) : null}
 
             <section className={styles.section} id="arete-in-news">
               <SectionHeading eyebrow="IN THE MEDIA" title="Arete in News" />
@@ -369,6 +345,7 @@ export function InsightsLanding() {
               </ul>
             </section>
 
+            {newsletters.length ? (
             <section className={styles.section}>
               <SectionHeading eyebrow="MONTHLY PERSPECTIVES" title="Our Monthly Newsletter" />
               <div className={`${styles.cardGrid} ${styles.cardGridThree}`}>
@@ -377,6 +354,7 @@ export function InsightsLanding() {
                 ))}
               </div>
             </section>
+            ) : null}
 
             <section className={styles.section}>
               <SectionHeading eyebrow="OUR PEOPLE" title="Our Leaders" />

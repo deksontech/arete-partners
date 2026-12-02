@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import styles from "./page.module.css";
+import styles from "./trainings.module.css";
+import { ProgrammeExplorer } from "./ProgrammeExplorer";
+import { TrainingIcon } from "./TrainingIcon";
 
 export const metadata: Metadata = {
   title: "Trainings | Arete Partners",
   description:
     "Arete Transformation Academy builds AI, Lean, operational excellence, transformation and leadership capabilities for professionals and organisations.",
 };
+
 
 const differenceCards = [
   ["Practitioner-led", "Learn from experienced transformation and business practitioners - not just theory."],
@@ -214,7 +217,6 @@ const heroHighlights = [
   ["chart", "Measurable Impact"],
 ];
 
-const proofIcons = ["people", "target", "brain", "clipboard", "shield"];
 
 const whyPillars = [
   ["people", "People Capability"],
@@ -229,149 +231,58 @@ const capabilityLoop = [
   { position: "sustainStage", icon: "target", title: "Sustain", text: "Embed learnings, build habits and create lasting impact." },
 ];
 
-function HeroIcon({ name }: { name: string }) {
-  switch (name) {
-    case "people":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M16 10.5a3 3 0 1 0-2.1-5.14" />
-          <path d="M8 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
-          <path d="M2.8 19.5a5.2 5.2 0 0 1 10.4 0" />
-          <path d="M13.5 14.3a5 5 0 0 1 7.7 4.2" />
-        </svg>
-      );
-    case "settings":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z" />
-          <path d="m19.2 13.4 1.5 1.2-1.8 3.1-1.9-.7a7.4 7.4 0 0 1-1.7 1l-.3 2h-3.6l-.3-2a7.4 7.4 0 0 1-1.7-1l-1.9.7-1.8-3.1 1.5-1.2a7.6 7.6 0 0 1 0-2l-1.5-1.2 1.8-3.1 1.9.7a7.4 7.4 0 0 1 1.7-1l.3-2H15l.3 2a7.4 7.4 0 0 1 1.7 1l1.9-.7 1.8 3.1-1.5 1.2a7.6 7.6 0 0 1 0 2Z" />
-        </svg>
-      );
-    case "flow":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 7h4v4H5zM15 4h4v4h-4zM15 16h4v4h-4z" />
-          <path d="M9 9h3a3 3 0 0 0 3-3M9 9h3a3 3 0 0 1 3 3v6" />
-        </svg>
-      );
-    case "chart":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 19V5" />
-          <path d="M4 19h16" />
-          <path d="M7 15.5 11 11l3 2.5 5-7" />
-          <path d="M17 6.5h2v2" />
-        </svg>
-      );
-    case "shield":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3 19 6v5.4c0 4.5-2.8 7.5-7 9.6-4.2-2.1-7-5.1-7-9.6V6l7-3Z" />
-          <path d="m9 12 2 2 4-5" />
-        </svg>
-      );
-    case "target":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 20a8 8 0 1 0-8-8 8 8 0 0 0 8 8Z" />
-          <path d="M12 16a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" />
-          <path d="m15 9 4-4M17 5h2v2" />
-        </svg>
-      );
-    case "briefcase":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 7V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8V7" />
-          <path d="M4 8h16v11H4z" />
-          <path d="M4 12h16M10 12v2h4v-2" />
-        </svg>
-      );
-    case "book":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3.5 5.5c3.1-.7 5.9-.1 8.5 1.7v12c-2.6-1.8-5.4-2.4-8.5-1.7v-12Z" />
-          <path d="M20.5 5.5c-3.1-.7-5.9-.1-8.5 1.7v12c2.6-1.8 5.4-2.4 8.5-1.7v-12Z" />
-          <path d="M6.5 9h3M6.5 12h3M14.5 9h3M14.5 12h3" />
-        </svg>
-      );
-    case "clipboard":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M8 5H5v16h14V5h-3" />
-          <path d="M9 3h6v4H9zM8 11h5M8 15h4" />
-          <path d="m15 17 4-4 2 2-4 4-3 1 1-3Z" />
-        </svg>
-      );
-    case "practitioner":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM3 20a7 7 0 0 1 10.5-6.1" />
-          <path d="m18 13 1.2 2.4 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4L18 13Z" />
-        </svg>
-      );
-    case "rocket":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M14.5 5.5c2.2-2.2 4.7-2.4 5.8-2.3.1 1.1-.1 3.6-2.3 5.8l-4.8 4.8-4-4 5.3-4.3Z" />
-          <path d="m9.2 9.8-3.8.7-2.2 2.2 5.1 1M13.2 13.8l-.7 3.8-2.2 2.2-1-5.1" />
-          <path d="M16.5 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM6.8 17.2c-1.8.1-3 1.2-3.4 3.4 2.2-.4 3.3-1.6 3.4-3.4Z" />
-        </svg>
-      );
-    case "award":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z" />
-          <path d="m8.5 15.1-1.3 6 4.8-2.7 4.8 2.7-1.3-6" />
-          <path d="M12 5.2 13.5 8l3.1.5-2.2 2.2.5 3.1-2.9-1.5-2.9 1.5.5-3.1-2.2-2.2 3.1-.5L12 5.2Z" />
-        </svg>
-      );
-    case "star":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2-4.5-4.4 6.3-.9L12 2.8Z" />
-        </svg>
-      );
-    case "person":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
-          <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
-        </svg>
-      );
-    case "brain":
-    default:
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 5.4A3 3 0 0 0 4.8 9 3.4 3.4 0 0 0 6 15.6V20" />
-          <path d="M15 5.4A3 3 0 0 1 19.2 9 3.4 3.4 0 0 1 18 15.6V20" />
-          <path d="M9 5.4V20M15 5.4V20M9 10h6M9 15h6" />
-        </svg>
-      );
-  }
-}
+const principleIcons = ["practitioner", "briefcase", "brain", "rocket", "shield"];
+const pathwayIcons = ["briefcase", "rocket", "settings", "person", "people"];
 
-function Cta({
-  href,
-  children,
-  variant = "primary",
-}: {
-  href: string;
-  children: React.ReactNode;
-  variant?: "primary" | "secondary" | "light";
-}) {
+const leanDisciplines = [
+  ["brain", "AI", "Accelerate analysis, decisions and execution."],
+  ["flow", "Lean", "Remove friction and redesign value flow."],
+  ["target", "Six Sigma", "Build capable, controlled processes."],
+  ["chart", "Transformation", "Connect improvement to measurable outcomes."],
+];
+
+const aiLeanOutcomes = [
+  ["people", "Higher Productivity"],
+  ["award", "Better Quality"],
+  ["chart", "Lower Costs"],
+  ["star", "Greater Customer Value"],
+  ["shield", "A More Sustainable Future"],
+];
+
+const learningValues = [
+  ["target", "Real-World Relevance", "Practical, business-focused learning"],
+  ["practitioner", "Expert Faculty", "Industry and consulting experience"],
+  ["chart", "Measurable Impact", "Tools, frameworks and application"],
+  ["shield", "Built for the Future", "Capabilities that last"],
+];
+
+const ecosystemValues = [
+  ["people", "Role-Relevant Journeys"],
+  ["clipboard", "Practical Application"],
+  ["chart", "Measurable Outcomes"],
+  ["star", "Future-Ready Organisation"],
+];
+
+const closingOutcomes = [
+  ["people", "People Capability", "Future-ready talent"],
+  ["settings", "Practical Application", "Real business scenarios"],
+  ["chart", "Measurable Outcomes", "Capability that delivers"],
+  ["shield", "Sustainable Impact", "A stronger tomorrow"],
+];
+
+function Button({ href, children, tone = "solid" }: { href: string; children: React.ReactNode; tone?: "solid" | "outline" | "outlineLight" }) {
   return (
-    <Link className={`${styles.cta} ${styles[variant]}`} href={href}>
-      <span>{children}</span>
-      <span aria-hidden="true">-&gt;</span>
+    <Link className={`${styles.button} ${styles[tone]}`} href={href}>
+      {children}
+      <TrainingIcon name="arrow" />
     </Link>
   );
 }
 
-function AcademyLockup({ className }: { className?: string }) {
+function AcademyMark() {
   return (
-    <div className={`${styles.academyLockup} ${className ?? ""}`} role="img" aria-label="Arete Transformation Academy — Learn, Apply, Transform">
+    <div className={styles.mark} role="img" aria-label="Arete Transformation Academy — Learn, Apply, Transform">
       <Image src="/assets/arete-partners-icon.png" alt="" width={290} height={240} />
-      <i aria-hidden="true" />
       <span>
         <strong>Transformation Academy</strong>
         <small>Learn <b>|</b> Apply <b>|</b> Transform</small>
@@ -380,437 +291,419 @@ function AcademyLockup({ className }: { className?: string }) {
   );
 }
 
+function SectionIntro({ kicker, children, id, light = false }: { kicker: string; children: React.ReactNode; id?: string; light?: boolean }) {
+  return (
+    <div className={`${styles.intro} ${light ? styles.introLight : ""}`}>
+      <p className={styles.kicker}>{kicker}</p>
+      <h2 id={id}>{children}</h2>
+    </div>
+  );
+}
+
+function SectionNote({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return <p className={`${styles.sectionNote} ${light ? styles.sectionNoteLight : ""}`}>{children}</p>;
+}
+
 export default function TrainingsPage() {
   return (
     <main className={styles.page} id="main">
-      <section className={styles.hero}>
-        <div className={styles.heroBg} aria-hidden="true" />
-        <div className={styles.heroArtwork} aria-hidden="true" />
-        <div className={styles.container}>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <p className={styles.heroEyebrow}>Arete Transformation Academy</p>
-              <h1>
-                Build the Skills.
-                <span>Transform the Future.</span>
-              </h1>
-              <p className={styles.heroLead}>
-                From AI and Lean Six Sigma to leadership and operational excellence, Arete Academy empowers individuals and organisations to turn capability into measurable business impact.
-              </p>
-              <div className={styles.heroHighlights} aria-label="Academy outcomes">
-                {heroHighlights.map(([icon, label]) => (
-                  <div className={styles.heroHighlight} key={label}>
-                    <span><HeroIcon name={icon} /></span>
-                    <strong>{label}</strong>
-                  </div>
-                ))}
-              </div>
-              <div className={styles.heroActions}>
-                <Cta href="#online">Explore Online Programmes</Cta>
-                <Cta href="#corporate" variant="secondary">Build a Corporate Academy</Cta>
-              </div>
-              <div className={styles.heroSignature} aria-label="People, capability, impact">
-                <span aria-hidden="true" />
-                <p>People <b>|</b> Capability <b>|</b> Impact</p>
-              </div>
+      {/* Opening */}
+      <section className={styles.opening}>
+        <div className={styles.openingPhoto} aria-hidden="true">
+          <Image src="/assets/training-hero-executive.png" alt="" fill priority sizes="(max-width: 900px) 100vw, 60vw" />
+        </div>
+        <div className={styles.wrap}>
+          <div className={styles.openingCopy}>
+            <p className={styles.kicker}>Arete Transformation Academy</p>
+            <h1>
+              Build the Skills. <span>Transform the Future.</span>
+            </h1>
+            <p className={styles.openingLead}>
+              From AI and Lean Six Sigma to leadership and operational excellence, Arete Academy empowers individuals and organisations to turn capability into measurable business impact.
+            </p>
+            <div className={styles.actions}>
+              <Button href="#online">Explore Online Programmes</Button>
+              <Button href="#corporate" tone="outlineLight">Build a Corporate Academy</Button>
             </div>
-            <div className={styles.heroSystem} aria-hidden="true" />
           </div>
         </div>
       </section>
 
-      <section className={styles.whyProof} id="why-arete" aria-labelledby="why-arete-title">
-        <div className={styles.container}>
-          <div className={styles.whyTop}>
-            <div className={styles.whyCopy}>
-              <p className={styles.whyEyebrow}>Arete Transformation Academy</p>
-              <h2 id="why-arete-title">
-                Don&apos;t just learn.
-                <span>Transform.</span>
-              </h2>
-              <div className={styles.whyRule} aria-hidden="true" />
-              <p>At Arete, we go beyond training. We partner with individuals and organisations to build the capabilities that drive real change.</p>
-              <p>Our programmes combine deep domain expertise, practical application, and measurable outcomes&mdash;helping you turn knowledge into action and action into lasting impact.</p>
-              <div className={styles.whyPillars} aria-label="Transformation Academy outcomes">
-                {whyPillars.map(([icon, label]) => (
-                  <div className={styles.whyPillar} key={label}>
-                    <span><HeroIcon name={icon} /></span>
-                    <strong>{label}</strong>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.capabilityDiagram} aria-label="Learn, apply, transform and sustain capability cycle">
-              <svg className={styles.loopArrows} viewBox="0 0 420 420" aria-hidden="true">
-                <defs>
-                  <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 0 L 10 5 L 0 10 z" />
-                  </marker>
-                </defs>
-                <path d="M210 50 A160 160 0 0 1 370 210" />
-                <path d="M370 210 A160 160 0 0 1 210 370" />
-                <path d="M210 370 A160 160 0 0 1 50 210" />
-                <path d="M50 210 A160 160 0 0 1 210 50" />
-              </svg>
-              <div className={styles.loopCenter}>
-                <Image src="/assets/arete-partners-icon.png" alt="Arete Partners" width={290} height={240} />
-                <strong>Transforming Capability<br />Into Impact</strong>
-              </div>
-              {capabilityLoop.map((stage) => (
-                <div className={`${styles.loopStage} ${styles[stage.position]}`} key={stage.title}>
-                  <span><HeroIcon name={stage.icon} /></span>
-                  <div>
-                    <strong>{stage.title}</strong>
-                    <p>{stage.text}</p>
-                  </div>
-                </div>
+      {/* Why Arete */}
+      <section className={styles.why} id="why-arete" aria-labelledby="why-arete-title">
+        <div className={styles.wrap}>
+          <div className={styles.factBar}>
+            <ul aria-label="Academy outcomes">
+              {heroHighlights.map(([icon, label]) => (
+                <li key={label}><span className={styles.iconDot}><TrainingIcon name={icon} /></span>{label}</li>
               ))}
-            </div>
-            <div className={styles.whyArtwork} role="img" aria-label="Leader applying transformation learning in a city setting" />
+            </ul>
+            <p>People <b>|</b> Capability <b>|</b> Impact</p>
           </div>
 
-          <div className={styles.fiveGrid}>
+          <div className={styles.whyGrid}>
+            <div className={styles.whyCopy}>
+              <p className={styles.kicker}>Arete Transformation Academy</p>
+              <h2 id="why-arete-title">
+                Don&apos;t just learn. <em>Transform.</em>
+              </h2>
+              <p>At Arete, we go beyond training. We partner with individuals and organisations to build the capabilities that drive real change.</p>
+              <p>Our programmes combine deep domain expertise, practical application, and measurable outcomes&mdash;helping you turn knowledge into action and action into lasting impact.</p>
+              <ul className={styles.chips} aria-label="Transformation Academy outcomes">
+                {whyPillars.map(([icon, label]) => (
+                  <li key={label}><TrainingIcon name={icon} />{label}</li>
+                ))}
+              </ul>
+            </div>
+
+            <figure className={styles.cycle} aria-label="Learn, apply, transform and sustain capability cycle">
+              <svg className={styles.cycleRing} viewBox="0 0 400 400" aria-hidden="true">
+                <circle cx="200" cy="200" r="150" />
+                <path d="M306 94 l10 -2 l-2 10" />
+                <path d="M306 306 l-2 10 l10 -2" transform="rotate(90 306 306)" />
+                <path d="M94 306 l-10 2 l2 -10" />
+                <path d="M94 94 l2 -10 l-10 2" transform="rotate(90 94 94)" />
+              </svg>
+              <figcaption className={styles.cycleCore}>
+                <Image src="/assets/arete-partners-icon.png" alt="Arete Partners" width={290} height={240} />
+                <strong>Transforming Capability Into Impact</strong>
+              </figcaption>
+              <ol>
+                {capabilityLoop.map((stage, index) => (
+                  <li key={stage.title} className={styles[`stage${index}`]}>
+                    <span className={styles.iconDot}><TrainingIcon name={stage.icon} /></span>
+                    <div>
+                      <strong>{stage.title}</strong>
+                      <p>{stage.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </figure>
+          </div>
+
+          <div className={styles.principles}>
             {differenceCards.map(([title, text], index) => (
-              <article className={styles.cleanCard} key={title}>
-                <span className={styles.cardNumber}>
-                  <HeroIcon name={proofIcons[index] ?? "person"} />
-                </span>
+              <article key={title}>
+                <span className={styles.iconGold}><TrainingIcon name={principleIcons[index] ?? "star"} /></span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
             ))}
           </div>
-          <div className={styles.whyQuote}>
-            <span aria-hidden="true">&ldquo;</span>
-            <strong>We don&apos;t just close training programmes. We open doors to transformation.</strong>
-          </div>
+
+          <blockquote className={styles.quote}>
+            <span className={styles.quoteIcon}><TrainingIcon name="star" /></span>
+            <p>&ldquo;We don&apos;t just close training programmes. We open doors to transformation.&rdquo;</p>
+          </blockquote>
         </div>
       </section>
 
-      <section className={styles.flagshipSection} id="programmes">
-        <div className={styles.container}>
-          <div className={styles.flagshipTopline}>
-            <AcademyLockup />
-            <div className={styles.flagshipPromise}>
-              <span>Better people.<br />Stronger organisations.<br />Brighter tomorrows.</span>
+      {/* Flagship programmes */}
+      <section className={`${styles.band} ${styles.tint}`} id="programmes">
+        <div className={styles.wrap}>
+          <SectionIntro
+            kicker="Our Flagship Programmes"
+          >
+            Seven Programmes. <em>One Transformation Journey.</em>
+          </SectionIntro>
+
+          <ProgrammeExplorer
+            programmes={signatureProgrammes.map(({ title, subtitle, themes, school, duration }) => ({ title, subtitle, themes, school, duration }))}
+          />
+
+          <div className={styles.model}>
+            <div className={styles.modelIntro}>
+              <h3>The Arête Learning-to-Impact Model</h3>
+              <p>More than learning. A clear path to transformation.</p>
             </div>
-            <div className={styles.flagshipArtwork} aria-hidden="true" />
-          </div>
-          <header className={styles.flagshipHeader}>
-            <p>Our Flagship Programmes</p>
-            <h2>Seven Programmes. <em>One Transformation Journey.</em></h2>
-            <span>Practical, application-led programmes designed to build future-ready professionals and<br />high-performance teams &mdash; across core disciplines, digital innovation and business leadership.</span>
-          </header>
-          <div className={styles.programmeGrid}>
-            {signatureProgrammes.map((programme) => (
-              <article className={styles.programmeCard} data-accent={programme.accent} key={programme.title}>
-                <Image className={styles.programmeVisual} src={programme.image} alt="" width={218} height={120} loading="eager" style={{ width: "100%", height: "auto" }} />
-                <div className={styles.programmeContent}>
-                  <h3>{programme.title}</h3>
-                  <p className={styles.programmeSubtitle}>{programme.subtitle}</p>
-                  <ul>
-                    {programme.themes.map((theme) => <li key={theme}>{theme}</li>)}
-                  </ul>
-                </div>
-                <div className={styles.programmeFooter}>
-                  <div><HeroIcon name="settings" /><span><small>School</small>{programme.school}</span></div>
-                  <div><span><small>Duration</small>{programme.duration}</span></div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className={styles.impactStrip}>
-            <div className={styles.impactIntro}>
-              <span><HeroIcon name="target" /></span>
-              <div>
-                <strong>The Arête Learning-to-Impact Model</strong>
-                <p>More than learning. A clear path to transformation.</p>
-              </div>
-            </div>
-            <div className={styles.impactSteps}>
-              {impactModel.map(([icon, title, text], index) => (
-                <div className={styles.impactStep} key={title}>
-                  <HeroIcon name={icon} />
+            <ol className={styles.modelSteps}>
+              {impactModel.map(([icon, title, text]) => (
+                <li key={title}>
+                  <span className={styles.iconGold}><TrainingIcon name={icon} /></span>
                   <strong>{title}</strong>
                   <p>{text}</p>
-                  {index < impactModel.length - 1 ? <span aria-hidden="true">&rarr;</span> : null}
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
-          <div className={styles.flagshipFootnote}>
-            <span>People&nbsp;&nbsp;|&nbsp;&nbsp;Capability&nbsp;&nbsp;|&nbsp;&nbsp;Business Impact</span>
-            <div>
-              <i aria-hidden="true" />
-              <strong>A Better Tomorrow</strong>
-            </div>
-          </div>
+
+          <SectionNote>Practical, application-led programmes designed to build future-ready professionals and high-performance teams — across core disciplines, digital innovation and business leadership.</SectionNote>
         </div>
       </section>
 
-      <section className={styles.schoolsSection} id="schools">
-        <div className={styles.container}>
-          <div className={styles.schoolsTop}>
-            <Image className={styles.schoolsLogo} src="/assets/arete-partners-icon.png" alt="Arete Partners" width={290} height={240} />
-            <header className={styles.schoolsHeader}>
-              <p>Programme Schools</p>
-              <h2>Five Schools. <em>End-to-End Capability.</em></h2>
-              <span>Our programmes are organised into five schools to help you build the right<br />skills for your role, your team, and your organisation&apos;s transformation journey.</span>
-            </header>
-            <div className={styles.schoolsMantra}>People<br />Capability<br />Business Impact<br />A Better Tomorrow<span aria-hidden="true" /></div>
-          </div>
-          <div className={styles.schoolGrid}>
+      {/* Schools */}
+      <section className={`${styles.band} ${styles.white}`} id="schools">
+        <div className={styles.wrap}>
+          <SectionIntro
+            kicker="Programme Schools"
+          >
+            Five Schools. <em>End-to-End Capability.</em>
+          </SectionIntro>
+
+          <div className={styles.schools}>
             {schools.map((school) => (
-              <article className={styles.schoolCard} data-accent={school.accent} key={school.title}>
-                <Image className={styles.schoolVisual} src={school.image} alt="" width={297} height={162} />
-                <div className={styles.schoolCardBody}>
+              <article className={styles.school} key={school.title}>
+                <div className={styles.schoolTop}>
+                  <span className={styles.iconGold}><TrainingIcon name={school.icon} /></span>
                   <h3>{school.title}</h3>
-                  <span className={styles.schoolRule} aria-hidden="true" />
                   <p>{school.text}</p>
-                  <ul>
-                    {school.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <Link href="/contact-us">Explore School <span aria-hidden="true">&rarr;</span></Link>
                 </div>
+                <ul className={styles.schoolList}>
+                  {school.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <Link className={styles.textLink} href="/contact-us">Explore School <TrainingIcon name="arrow" /></Link>
               </article>
             ))}
           </div>
-          <div className={styles.schoolPromise}>
-            <div className={styles.schoolPromiseIntro}>
-              <span><HeroIcon name="star" /></span>
-              <div>
-                <strong>Integrated. Practical. Impactful.</strong>
-                <p>Each school is designed to be practical and application-focused&mdash;ensuring learners build real skills and apply them to real business challenges.</p>
-              </div>
+
+          <div className={styles.summary}>
+            <div className={styles.summaryLead}>
+              <h3>Integrated. Practical. Impactful.</h3>
+              <p>Each school is designed to be practical and application-focused&mdash;ensuring learners build real skills and apply them to real business challenges.</p>
             </div>
-            <div className={styles.schoolPromiseItems}>
+            <ul className={styles.summaryIcons}>
               {schoolOutcomes.map(([icon, label]) => (
-                <div key={label}>
-                  <HeroIcon name={icon} />
-                  <strong>{label}</strong>
-                </div>
+                <li key={label}><span className={styles.iconDot}><TrainingIcon name={icon} /></span>{label}</li>
               ))}
-            </div>
+            </ul>
           </div>
-          <div className={styles.schoolsFootnote}>
-            <div><i aria-hidden="true" /><span>Learn&nbsp;&nbsp;|&nbsp;&nbsp;Apply&nbsp;&nbsp;|&nbsp;&nbsp;Transform</span></div>
-            <div><i aria-hidden="true" /><span>People&nbsp;&nbsp;|&nbsp;&nbsp;Capability&nbsp;&nbsp;|&nbsp;&nbsp;Impact</span></div>
-          </div>
+
+          <SectionNote>Our programmes are organised into five schools to help you build the right skills for your role, your team, and your organisation&apos;s transformation journey.</SectionNote>
         </div>
       </section>
 
-      <section className={styles.differenceSection} id="methodology">
-        <div className={styles.container}>
-          <AcademyLockup className={styles.differenceBrand} />
-          <Image className={styles.differenceTopArt} src="/assets/training-difference-top-art.png" alt="" width={414} height={316} aria-hidden="true" />
-          <header className={styles.differenceHeader}>
-            <p><span aria-hidden="true" />The Arete Difference<span aria-hidden="true" /></p>
-            <h2><span>Learn</span><b>&rarr;</b><span>Apply</span><b>&rarr;</b><span>Transform</span></h2>
-            <div>We go beyond knowledge transfer. Our approach ensures that learning turns into<br />real-world application and measurable, sustainable transformation.</div>
-          </header>
+      {/* Method */}
+      <section className={`${styles.band} ${styles.tint}`} id="methodology">
+        <div className={styles.wrap}>
+          <SectionIntro
+            kicker="The Arete Difference"
+          >
+            Learn <span className={styles.arrow} aria-hidden="true">&rarr;</span> Apply <span className={styles.arrow} aria-hidden="true">&rarr;</span> <em>Transform</em>
+          </SectionIntro>
 
-          <div className={styles.differenceGrid}>
-            {differenceSteps.map((step, index) => (
-              <article className={`${styles.differenceCard} ${styles[`differenceCard_${step.accent}`]}`} key={step.title}>
-                <div className={styles.differenceImage}>
-                  <Image src={step.image} alt="" fill loading="eager" sizes="(max-width: 900px) 100vw, 33vw" />
-                </div>
-                <div className={styles.differenceBadge}><HeroIcon name={step.icon} /></div>
-                <div className={styles.differenceCardBody}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+          <ol className={styles.phases}>
+            {differenceSteps.map((step) => (
+              <li key={step.title}>
+                <div className={styles.phaseHead}>
+                  <span className={styles.iconDot}><TrainingIcon name={step.icon} /></span>
                   <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                  <i aria-hidden="true" />
-                  <ul>
-                    {step.items.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
                 </div>
-              </article>
+                <p>{step.text}</p>
+                <ul className={styles.checks}>
+                  {step.items.map((item) => <li key={item}><TrainingIcon name="check" />{item}</li>)}
+                </ul>
+              </li>
             ))}
-            <span className={`${styles.differenceArrow} ${styles.differenceArrowFirst}`} aria-hidden="true">&rarr;</span>
-            <span className={`${styles.differenceArrow} ${styles.differenceArrowSecond}`} aria-hidden="true">&rarr;</span>
-          </div>
+          </ol>
 
-          <div className={styles.differencePromise}>
-            <div className={styles.differencePromiseIntro}>
-              <span><HeroIcon name="star" /></span>
-              <div>
-                <strong>More than training.<br />A transformation partner.</strong>
-                <p>We partner with learners and organisations at every step of the journey&mdash;before, during and long after the programme.</p>
-              </div>
+          <div className={styles.partner}>
+            <div className={styles.partnerLead}>
+              <h3>More than training. A transformation partner.</h3>
+              <p>We partner with learners and organisations at every step of the journey&mdash;before, during and long after the programme.</p>
             </div>
-            <div className={styles.differenceOutcomes}>
+            <dl className={styles.partnerGrid}>
               {differenceOutcomes.map(([icon, title, text]) => (
                 <div key={title}>
-                  <HeroIcon name={icon} />
-                  <strong>{title}</strong>
-                  <p>{text}</p>
+                  <span className={styles.iconGold}><TrainingIcon name={icon} /></span>
+                  <dt>{title}</dt>
+                  <dd>{text}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
-          <div className={styles.differenceFootnote}>
-            <i aria-hidden="true" />
-            <span>People&nbsp;&nbsp;|&nbsp;&nbsp;Capability&nbsp;&nbsp;|&nbsp;&nbsp;Business Impact</span>
-            <i aria-hidden="true" />
-          </div>
+
+          <SectionNote>We go beyond knowledge transfer. Our approach ensures that learning turns into real-world application and measurable, sustainable transformation.</SectionNote>
         </div>
       </section>
 
-      <section className={styles.learningFormatsSection} id="online">
-        <div className={styles.container}>
-          <AcademyLockup className={styles.learningFormatsBrand} />
-          <div className={styles.learningFormatsMotto}><i aria-hidden="true" /><span>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</span><i aria-hidden="true" /></div>
-          <header className={styles.learningFormatsHeader}>
-            <p><span aria-hidden="true" />Flexible Learning<span aria-hidden="true" /></p>
-            <h2><span>Learn Your Way.</span> <strong>Build Capability That Lasts.</strong></h2>
-            <div>Choose focused professional learning or build a tailored academy around your organisation&apos;s priorities.</div>
-          </header>
+      {/* Learning formats */}
+      <section className={`${styles.band} ${styles.white}`} id="online">
+        <div className={styles.wrap}>
+          <SectionIntro
+            kicker="Flexible Learning"
+          >
+            Learn Your Way. <em>Build Capability That Lasts.</em>
+          </SectionIntro>
 
-          <div className={styles.learningFormatsGrid}>
-            <article className={`${styles.learningFormatPanel} ${styles.onlinePanel}`}>
-              <Image className={styles.learningFormatPhoto} src="/assets/industry-hero-education.jpg" alt="Learners working together with a facilitator" width={1920} height={1080} />
-              <div className={styles.learningFormatBody}>
-                <p className={styles.learningFormatEyebrow}><i><HeroIcon name="book" /></i>Online Programmes</p>
-                <h3>Learn from anywhere.<br />Apply everywhere.</h3>
+          <div className={styles.formats}>
+            <article className={styles.format}>
+              <div className={styles.formatPhoto}>
+                <Image src="/assets/industry-hero-education.jpg" alt="Learners working together with a facilitator" fill sizes="(max-width: 900px) 100vw, 45vw" />
+                <p className={styles.formatTag}><TrainingIcon name="book" />Online Programmes</p>
+              </div>
+              <div className={styles.formatBody}>
+                <h3>Learn from anywhere. Apply everywhere.</h3>
                 <p>Our online programmes combine live practitioner-led sessions, digital learning, practical exercises and application-based assignments.</p>
                 <p>Designed for professionals who want to build relevant capabilities without stepping away from their careers.</p>
-                <div className={styles.onlineFormatGrid}>
+                <dl className={styles.formatList}>
                   {onlineFormats.map(([icon, title, text]) => (
                     <div key={title}>
-                      <HeroIcon name={icon} />
-                      <span><strong>{title}</strong><small>{text}</small></span>
+                      <span className={styles.iconDot}><TrainingIcon name={icon} /></span>
+                      <dt>{title}</dt>
+                      <dd>{text}</dd>
                     </div>
                   ))}
-                </div>
-                <Cta href="/contact-us" variant="secondary">Explore Online Learning</Cta>
+                </dl>
+                <Button href="/contact-us">Explore Online Learning</Button>
               </div>
             </article>
 
-            <article className={`${styles.learningFormatPanel} ${styles.academyPanel}`} id="corporate">
-              <Image className={styles.learningFormatPhoto} src="/assets/about-hero-execution-boardroom.png" alt="Leadership team in a facilitated working session" width={1536} height={1024} />
-              <div className={styles.learningFormatBody}>
-                <p className={styles.learningFormatEyebrow}><i><HeroIcon name="people" /></i>Corporate Transformation Academies</p>
-                <h3>Build capability inside<br />the organisation.</h3>
+            <article className={styles.format} id="corporate">
+              <div className={styles.formatPhoto}>
+                <Image src="/assets/industry-hero-gcc.jpg" alt="Leadership team in a facilitated working session" fill sizes="(max-width: 900px) 100vw, 45vw" />
+                <p className={styles.formatTag}><TrainingIcon name="people" />Corporate Transformation Academies</p>
+              </div>
+              <div className={styles.formatBody}>
+                <h3>Build capability inside the organisation.</h3>
                 <p>Every organisation has different priorities, maturity and challenges. Arete works with leadership teams to create customised learning journeys aligned to business strategy and transformation priorities.</p>
-                <div className={styles.academyJourney}>
-                {corporateSteps.map(([title, text], index) => (
+                <ol className={styles.journey}>
+                  {corporateSteps.map(([title, text]) => (
+                    <li key={title}>
+                      <strong>{title}</strong>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </article>
+          </div>
+
+          <dl className={styles.values}>
+            {learningValues.map(([icon, title, text]) => (
+              <div key={title}>
+                <span className={styles.iconDot}><TrainingIcon name={icon} /></span>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <SectionNote>Choose focused professional learning or build a tailored academy around your organisation&apos;s priorities.</SectionNote>
+        </div>
+      </section>
+
+      {/* AI + Lean */}
+      <section className={`${styles.band} ${styles.navy}`} id="ai-lean">
+        <div className={styles.wrap}>
+          <SectionIntro
+            light
+            kicker="A More Intelligent Way to Operate"
+          >
+            The future of operational excellence <em>is not AI alone.</em>
+          </SectionIntro>
+
+          <div className={styles.leanGrid}>
+            <div className={styles.leanLeft}>
+              <dl className={styles.disciplines}>
+                {leanDisciplines.map(([icon, title, text]) => (
                   <div key={title}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <i><HeroIcon name={index === 0 ? "target" : index === 1 ? "flow" : index === 2 ? "book" : index === 3 ? "settings" : "shield"} /></i>
-                    <p><strong>{title}</strong><small>{text}</small></p>
+                    <span className={styles.iconGold}><TrainingIcon name={icon} /></span>
+                    <dt>{title}</dt>
+                    <dd>{text}</dd>
                   </div>
                 ))}
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div className={styles.learningFormatsValueStrip}>
-            <div><HeroIcon name="target" /><span><strong>Real-World Relevance</strong><small>Practical, business-focused learning</small></span></div>
-            <div><HeroIcon name="people" /><span><strong>Expert Faculty</strong><small>Industry and consulting experience</small></span></div>
-            <div><HeroIcon name="chart" /><span><strong>Measurable Impact</strong><small>Tools, frameworks and application</small></span></div>
-            <div><HeroIcon name="shield" /><span><strong>Built for the Future</strong><small>Capabilities that last</small></span></div>
-          </div>
-        </div>
-        <div className={styles.learningFormatsClosing}><i aria-hidden="true" /><em>&ldquo;More than training. A transformation partner.&rdquo;</em><span>People&nbsp;&nbsp;|&nbsp;&nbsp;Capability&nbsp;&nbsp;|&nbsp;&nbsp;Business Impact&nbsp;&nbsp;|&nbsp;&nbsp;A Better Tomorrow</span><i aria-hidden="true" /></div>
-      </section>
-
-      <section className={styles.aiLeanSection} id="ai-lean">
-        <div className={styles.container}>
-          <AcademyLockup className={styles.sectionAcademyBrand} />
-          <div className={styles.sectionAcademyMotto}>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</div>
-          <header className={styles.aiLeanHeader}>
-            <p><span aria-hidden="true" />A More Intelligent Way to Operate<span aria-hidden="true" /></p>
-            <h2>The future of operational excellence<br /><strong>is not AI alone.</strong></h2>
-            <div>AI accelerates the work. Lean, Six Sigma and transformation ensure it is the right work&mdash;designed, controlled and connected to business outcomes.</div>
-          </header>
-          <div className={styles.aiLeanLayout}>
-            <Image className={styles.aiLeanMountain} src="/assets/t8-mountain-v3.png" alt="Mountain representing higher capabilities and greater impact" width={375} height={550} />
-            <div className={styles.aiLeanPrinciples}>
-              <div><span><HeroIcon name="brain" /></span><strong>AI</strong><p>Accelerate analysis, decisions and execution.</p></div>
-              <div><span><HeroIcon name="flow" /></span><strong>Lean</strong><p>Remove friction and redesign value flow.</p></div>
-              <div><span><HeroIcon name="settings" /></span><strong>Six Sigma</strong><p>Build capable, controlled processes.</p></div>
-              <div><span><HeroIcon name="chart" /></span><strong>Transformation</strong><p>Connect improvement to measurable outcomes.</p></div>
+              </dl>
+              <p className={styles.bridge}>Integrated disciplines. <b>A stronger tomorrow.</b></p>
             </div>
-            <div className={styles.aiLeanBridge} aria-label="Integrated disciplines create a stronger tomorrow">
-              <i aria-hidden="true" />
-              <span>Integrated<br />disciplines.<br /><b>A stronger<br />tomorrow.</b></span>
-              <strong aria-hidden="true">›</strong>
-              <i aria-hidden="true" />
-            </div>
-            <div className={styles.aiLeanSteps}>
-              {leanSteps.map(([title, text], index) => (
-                <article key={title}>
-                  <Image src={`/assets/t8-step${index + 1}-v2.png`} alt="" fill sizes="15vw" />
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <i><HeroIcon name={index === 0 ? "target" : index === 1 ? "brain" : index === 2 ? "flow" : index === 3 ? "settings" : index === 4 ? "people" : "shield"} /></i>
-                  <div><h3>{title}</h3><p>{text}</p></div>
-                </article>
+            <ol className={styles.leanSteps}>
+              {leanSteps.map(([title, text]) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
               ))}
+            </ol>
+          </div>
+
+          <div className={styles.strip}>
+            <div>
+              <strong>AI-Enabled Operational Excellence.</strong>
+              <span>Disciplined thinking. Smarter execution. Measurable impact.</span>
             </div>
+            <ul>
+              {aiLeanOutcomes.map(([icon, label]) => <li key={label}><TrainingIcon name={icon} />{label}</li>)}
+            </ul>
           </div>
-          <div className={styles.aiLeanNote}><HeroIcon name="target" /><div><strong>AI-Enabled Operational Excellence.</strong><span>Disciplined thinking. Smarter execution. Measurable impact.</span></div>
-            {[["people","Higher Productivity"],["chart","Better Quality"],["target","Lower Costs"],["star","Greater Customer Value"],["shield","A More Sustainable Future"]].map(([icon,label])=><p key={label}><HeroIcon name={icon} /><b>{label}</b></p>)}
-          </div>
-          <div className={styles.academySectionFoot}>People&nbsp;&nbsp;|&nbsp;&nbsp;Capability&nbsp;&nbsp;|&nbsp;&nbsp;Business Impact</div>
+
+          <SectionNote light>AI accelerates the work. Lean, Six Sigma and transformation ensure it is the right work—designed, controlled and connected to business outcomes.</SectionNote>
         </div>
       </section>
 
-      <section className={styles.pathwaysSection} id="pathways">
-        <div className={styles.container}>
-          <AcademyLockup className={styles.sectionAcademyBrand} />
-          <Image className={styles.pathwaysMountain} src="/assets/t9-mountain-v4.png" alt="" width={212} height={270} aria-hidden="true" />
-          <div className={styles.sectionAcademyMotto}>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</div>
-          <header className={styles.pathwaysHeader}>
-            <p><span aria-hidden="true" />Learning Pathways<span aria-hidden="true" /></p>
-            <h2>Build Capability <strong>Progressively.</strong></h2>
-            <div>Structured journeys that meet learners where they are and guide them towards role-relevant mastery.</div>
-          </header>
-          <div className={styles.pathwaysList}>
+      {/* Pathways */}
+      <section className={`${styles.band} ${styles.tint}`} id="pathways">
+        <div className={styles.wrap}>
+          <SectionIntro
+            kicker="Learning Pathways"
+          >
+            Build Capability <em>Progressively.</em>
+          </SectionIntro>
+
+          <div className={styles.pathwaysGrid}>
+            <aside className={styles.pathwaysAside}>
+              <Image src="/assets/arete-partners-icon.png" alt="" width={290} height={240} />
+              <strong>Different Roles. A Stronger Tomorrow.</strong>
+              <span>From individual capability to enterprise transformation.</span>
+            </aside>
+            <div className={styles.pathways}>
               {pathways.map(({ title, description, stages }, index) => (
-                <article key={title}>
-                  <Image src={`/assets/t9-row${index + 1}.png`} alt="" fill sizes="32vw" />
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <i><HeroIcon name={index === 0 ? "briefcase" : index === 1 ? "people" : index === 2 ? "settings" : index === 3 ? "person" : "flow"} /></i>
-                  <header><h3>{title}</h3><p>{description}</p></header>
+                <article className={styles.pathway} key={title}>
+                  <span className={styles.iconDot}><TrainingIcon name={pathwayIcons[index] ?? "person"} /></span>
                   <div>
-                    {stages.map((stage, stageIndex) => (
-                      <span key={stage}>{stage}{stageIndex < stages.length - 1 && <b aria-hidden="true">&rarr;</b>}</span>
-                    ))}
+                    <h3>{title}</h3>
+                    <p>{description}</p>
                   </div>
+                  <ol aria-label={`${title} pathway`}>
+                    {stages.map((stage) => <li key={stage}><span className={styles.stage}>{stage}</span></li>)}
+                  </ol>
                 </article>
               ))}
+            </div>
           </div>
-          <aside className={styles.pathwaysAside}><strong>Different Roles.<br />A Stronger Tomorrow.</strong><i /><span>From individual capability to enterprise transformation.</span></aside>
-          <div className={styles.pathwaysPromise}><HeroIcon name="target" /><div><strong>A Unified Learning Ecosystem</strong><span>Flexible. Relevant. Impactful.</span></div>
-            {[["people","Role-Relevant Journeys"],["book","Practical Application"],["chart","Measurable Outcomes"],["star","Future-Ready Organisation"]].map(([icon,label])=><p key={label}><HeroIcon name={icon} /><b>{label}</b></p>)}
+
+          <div className={styles.ecosystem}>
+            <div>
+              <strong>A Unified Learning Ecosystem</strong>
+              <span>Flexible. Relevant. Impactful.</span>
+            </div>
+            <ul>
+              {ecosystemValues.map(([icon, label]) => <li key={label}><span className={styles.iconDot}><TrainingIcon name={icon} /></span>{label}</li>)}
+            </ul>
           </div>
-          <div className={styles.academySectionFoot}>People&nbsp;&nbsp;|&nbsp;&nbsp;Capability&nbsp;&nbsp;|&nbsp;&nbsp;Business Impact</div>
+
+          <SectionNote>Structured journeys that meet learners where they are and guide them towards role-relevant mastery.</SectionNote>
         </div>
       </section>
 
-      <section className={styles.academyClosingSection} id="academy-closing">
-        <div className={styles.container}>
-          <AcademyLockup className={styles.sectionAcademyBrand} />
-          <Image className={styles.academyClosingVisual} src="/assets/t10-climbers-v4.png" alt="Team climbing toward a shared summit" width={972} height={941} />
-          <div className={styles.sectionAcademyMotto}>Better People.<br />Stronger Organisations.<br />Brighter Tomorrows.</div>
-          <div className={styles.academyClosingContent}>
-            <div className={styles.academyClosingCopy}>
-              <h2>Don&apos;t Just Build Skills.<br /><strong>Build Transformation Capability.</strong></h2>
-              <span>Equip your people to think differently, work smarter, use AI intelligently, and turn improvement ideas into measurable business outcomes.</span>
-              <div>
-                <Cta href="/trainings" variant="primary">Explore the Academy</Cta>
-                <Cta href="/contact-us" variant="secondary">Talk to Us</Cta>
-              </div>
-              <div className={styles.academyClosingOutcomes}>
-                {[["people","People Capability","Future-ready talent"],["settings","Practical Application","Real business scenarios"],["chart","Measurable Outcomes","Capability that delivers"],["shield","Sustainable Impact","A stronger tomorrow"]].map(([icon,title,text])=><p key={title}><HeroIcon name={icon}/><strong>{title}</strong><span>{text}</span></p>)}
+      {/* Closing */}
+      <section className={styles.closing} id="academy-closing">
+        <div className={styles.closingPhoto} aria-hidden="true">
+          <Image src="/assets/city-consulting.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+        <div className={styles.wrap}>
+          <div className={styles.closingGrid}>
+            <div className={styles.closingCopy}>
+              <AcademyMark />
+              <h2>Don&apos;t Just Build Skills. <em>Build Transformation Capability.</em></h2>
+              <p className={styles.openingLead}>Equip your people to think differently, work smarter, use AI intelligently, and turn improvement ideas into measurable business outcomes.</p>
+              <div className={styles.actions}>
+                <Button href="/trainings">Explore the Academy</Button>
+                <Button href="/contact-us" tone="outlineLight">Talk to Us</Button>
               </div>
             </div>
+            <dl className={styles.closingOutcomes}>
+              {closingOutcomes.map(([icon, title, text]) => (
+                <div key={title}>
+                  <span className={styles.iconGold}><TrainingIcon name={icon} /></span>
+                  <dt>{title}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+          <p className={styles.closingSignoff}>
+            People <b>|</b> Capability <b>|</b> Business Impact <b>|</b> A Better Tomorrow
+          </p>
         </div>
       </section>
     </main>

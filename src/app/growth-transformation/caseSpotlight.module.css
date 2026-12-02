@@ -1,0 +1,303 @@
+/* Impact with Real Clients — case spotlight (Growth & Transformation page).
+   Global styles set type on p/li/h3 with !important, so type rules here use it too. */
+
+.spotlight {
+  --navy: #020c4f;
+  --plum: #b31d7c;
+  --gold: #c7a052;
+  --font: "Montserrat", var(--site-font-body, system-ui), sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(2 12 79 / 0.12);
+}
+
+.spotlight :where(p, li, h3, span, strong, small, b, button) {
+  font-family: var(--font) !important;
+  letter-spacing: 0 !important;
+}
+
+.spotlight :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.spotlight :where(li)::before { content: none !important; }
+
+/* ---------- Stage ---------- */
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  padding: 44px 48px 32px;
+  overflow: hidden;
+  background: linear-gradient(140deg, #020c4f 0%, #0a1263 58%, #2b0f5e 100%);
+  isolation: isolate;
+}
+
+/* Two thin gold arcs, quietly framing the headline figure. */
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgb(199 160 82 / 0.22);
+  border-radius: 50%;
+}
+
+.stage::before { top: -160px; right: -120px; width: 420px; height: 420px; }
+.stage::after { top: -90px; right: -50px; width: 280px; height: 280px; border-color: rgb(199 160 82 / 0.12); }
+
+.stageInner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: caseIn 0.55s cubic-bezier(0.22, 0.9, 0.24, 1) both;
+}
+
+@keyframes caseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sector {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 !important;
+}
+
+.sectorIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 12px;
+  color: var(--gold);
+}
+
+.sectorIcon svg { width: 22px; height: 22px; }
+
+.sector > span:last-child { display: grid; gap: 2px; }
+
+.spotlight .sector strong {
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.spotlight .sector small {
+  color: rgb(255 255 255 / 0.62) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 34px 0 0 !important;
+}
+
+.spotlight .figure strong {
+  color: var(--gold) !important;
+  font-size: clamp(64px, 7vw, 104px) !important;
+  font-weight: 800 !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.spotlight .figure span {
+  max-width: 22ch;
+  color: #fff !important;
+  font-size: clamp(17px, 1.5vw, 21px) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+.spotlight .title {
+  max-width: 34ch;
+  margin: 28px 0 0 !important;
+  color: #fff !important;
+  font-size: clamp(21px, 1.8vw, 26px) !important;
+  font-weight: 700 !important;
+  line-height: 1.28 !important;
+}
+
+.spotlight .body {
+  max-width: 62ch;
+  margin: 12px 0 0 !important;
+  color: rgb(255 255 255 / 0.74) !important;
+  font-size: 15.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px !important;
+}
+
+.spotlight .results li {
+  padding: 7px 14px;
+  border: 1px solid rgb(199 160 82 / 0.5);
+  border-radius: 999px;
+  color: #fff !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+.stageNav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.spotlight .count {
+  margin-right: auto;
+  color: rgb(255 255 255 / 0.55) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.spotlight .count b { color: #fff !important; font-size: 18px !important; font-weight: 800 !important; }
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow:hover,
+.arrow:focus-visible { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+
+/* ---------- Index ---------- */
+
+.index {
+  display: grid;
+  align-content: stretch;
+  padding: 14px 0 !important;
+  background: #fff;
+}
+
+.index li { display: flex; margin: 0; }
+
+.indexItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 13px 28px 13px 30px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.indexItem:hover { background: #f6f3fa; }
+
+.indexItem[aria-current="true"] {
+  border-left-color: var(--plum);
+  background: #f6f3fa;
+}
+
+.indexItem:focus-visible { outline: 2px solid var(--plum); outline-offset: -2px; }
+
+.indexText { display: grid; gap: 2px; }
+
+.spotlight .indexText strong {
+  color: #6b6f8f !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  transition: color 0.2s ease;
+}
+
+.spotlight .indexText small {
+  color: #8a8eab !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+
+.spotlight .indexItem:hover .indexText strong,
+.spotlight .indexItem[aria-current="true"] .indexText strong { color: var(--navy) !important; }
+
+.spotlight .indexItem[aria-current="true"] .indexText small { color: var(--plum) !important; }
+
+.progress {
+  position: absolute;
+  right: 28px;
+  bottom: 6px;
+  left: 30px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation-name: fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.isPaused .progress { animation-play-state: paused; }
+
+@keyframes fill {
+  to { transform: scaleX(1); }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .spotlight { grid-template-columns: 1fr; }
+  .stage { min-height: 0; padding: 32px 26px 24px; }
+  .index {
+    order: -1;
+    display: flex;
+    gap: 0;
+    padding: 0 !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgb(2 12 79 / 0.08);
+  }
+  .index::-webkit-scrollbar { display: none; }
+  .index li { flex: none; }
+  .indexItem { padding: 14px 18px 16px; border-left: 0; border-bottom: 3px solid transparent; }
+  .indexItem[aria-current="true"] { border-bottom-color: var(--plum); }
+  .spotlight .indexText small { display: none; }
+  .progress { right: 18px; left: 18px; bottom: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stageInner { animation: none; }
+  .progress { animation: none; transform: scaleX(1); opacity: 0.4; }
+}

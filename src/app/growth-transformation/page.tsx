@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { growthTransformation } from "@/content/live/growthTransformation";
+import { GrowthClientSlider } from "./GrowthClientSlider";
+import cards from "./clientCards.module.css";
 
 export const metadata: Metadata = {
   title: growthTransformation.title,
@@ -70,6 +71,15 @@ const enables = [
     icon: "people",
   },
 ];
+
+/** "3X growth in new business premium" -> { figure: "3X", label: "growth in new business premium" } */
+function leadResult(results: string[]) {
+  for (const result of results) {
+    const match = result.match(/^(\d[\d.,]*(?:\s*[–-]\s*\d[\d.,]*)?\s*(?:%|X|x)?\+?)\s+(.+)$/);
+    if (match) return { figure: match[1].replace(/\s+/g, ""), label: match[2] };
+  }
+  return null;
+}
 
 const impactPills = [
   { title: "3-5x revenue growth", icon: "compass" },
@@ -345,41 +355,37 @@ function BulletList({ bullets }: { bullets: string[] }) {
 export default function GrowthTransformationPage() {
   return (
     <main className="growth-page">
-      <section className="service-direction-visual-hero" aria-label="Growth and Transformation">
-        <Image
-          src="/assets/growth-transformation-hero-clean.png"
-          alt="Growth and Transformation — From ambition to a stronger tomorrow."
-          width={1983}
-          height={793}
-          sizes="100vw"
-          preload
-        />
+      <section className="gt-cover" aria-labelledby="gt-cover-title">
+        <div className="gt-cover__inner">
+          <div className="gt-cover__copy">
+            <p className="gt-cover__kicker">Growth &amp; Transformation</p>
+            <h1 id="gt-cover-title">From ambition to a <span>stronger tomorrow</span></h1>
+            <p className="gt-cover__lead">We help organisations unlock growth, accelerate transformation and build enduring value.</p>
+          </div>
+          <svg className="gt-cover__art" viewBox="0 0 640 400" role="img" aria-label="Four rising steps: strategy, operating model, sales and execution">
+            <g className="gt-cover__grid">
+              {[80, 160, 240, 320].map((y) => <line key={`h${y}`} x1="20" x2="620" y1={y} y2={y} />)}
+              {[160, 300, 440].map((x) => <line key={`v${x}`} x1={x} x2={x} y1="40" y2="360" />)}
+            </g>
+            <path className="gt-cover__area" d="M30 340 H160 V260 H300 V180 H440 V100 H600 V360 H30 Z" />
+            <path className="gt-cover__step" d="M30 340 H160 V260 H300 V180 H440 V100 H586" />
+            <path className="gt-cover__arrow" d="M578 92 L596 100 L578 108" />
+            {([[30, 340, "Strategy"], [160, 260, "Operating model"], [300, 180, "Sales"], [440, 100, "Execution"]] as const).map(([x, y, label]) => (
+              <g key={label}>
+                <circle className="gt-cover__node" cx={x} cy={y} r="7" />
+                <text className="gt-cover__label" x={x + 14} y={y - 16}>{label}</text>
+              </g>
+            ))}
+          </svg>
+        </div>
       </section>
       <section className="growth-spine">
         <div className="growth-container">
-          <div className="gx-intro">
-            <div>
-              <p className="gx-intro__kicker">Growth & Transformation</p>
-              <h1>
-                From scattered initiatives to a <span>single growth &amp; transformation spine</span>
-              </h1>
-            </div>
-            <div className="gx-intro__side">
-              <p>
-                We help organisations move from disconnected projects and firefighting to an integrated growth and
-                transformation system—where strategy, operating model, sales performance, and execution discipline
-                reinforce each other.
-              </p>
-              <div className="gx-backbone">
-                <strong>A pragmatic, execution-first backbone</strong>
-                <ul>
-                  <li>Strategy</li>
-                  <li>Operating model</li>
-                  <li>Sales</li>
-                  <li>Execution</li>
-                </ul>
-              </div>
-            </div>
+          <div className="gx-intro gx-intro--wide">
+            <p className="gx-intro__kicker">Growth & Transformation</p>
+            <h2>
+              From scattered initiatives to a <span>single growth &amp; transformation spine</span>
+            </h2>
           </div>
 
           <div className="gx-map">
@@ -443,6 +449,12 @@ export default function GrowthTransformationPage() {
               </div>
             ))}
           </div>
+
+          <p className="gx-note">
+            We help organisations move from disconnected projects and firefighting to an integrated growth and
+            transformation system—where strategy, operating model, sales performance, and execution discipline
+            reinforce each other.
+          </p>
         </div>
       </section>
 
@@ -454,41 +466,48 @@ export default function GrowthTransformationPage() {
               <h2>
                 Impact with <span>Real Clients</span>
               </h2>
-              <p>
-                A cross-section of programs we’ve led across insurance, manufacturing, healthcare, and digital-first
-                businesses—delivering management transformations, measurable growth, productivity, and value creation.
-              </p>
             </div>
             <Link href="/contact-us">Connect with us</Link>
           </div>
 
-          <div className="growth-client-editorial">
-            {clientImpacts.map((item, index) => (
-              <article className="growth-client-story" key={item.title}>
-                <header className="growth-client-story__header">
-                  <div className="growth-client-story__eyebrow">
-                    <span aria-hidden="true">
-                      <GrowthIcon name={item.icon} />
-                    </span>
-                    <p>
-                      <strong>{item.eyebrow.split(" • ")[0]}</strong>
-                      <span>({item.eyebrow.split(" • ")[1]})</span>
-                    </p>
+          <GrowthClientSlider>
+            {clientImpacts.map((item) => {
+              const [sector, engagement] = item.eyebrow.split(" • ");
+              const lead = leadResult(item.results);
+              return (
+                <article className={cards.card} key={item.title} tabIndex={0}>
+                  <div className={cards.result}>
+                    {lead ? (
+                      <>
+                        <strong>{lead.figure}</strong>
+                        <span>{lead.label}</span>
+                      </>
+                    ) : (
+                      <span className={cards.resultText}>{item.results[0]}</span>
+                    )}
                   </div>
-                  <b aria-hidden="true">{String(index + 1).padStart(2, "0")}</b>
-                </header>
-                <div className="growth-client-story__copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-                <ul className="growth-client-story__results" aria-label="Results">
-                  {item.results.map((result) => (
-                    <li key={result}>{result}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+                  <div className={cards.meta}>
+                    <p className={cards.sector}>
+                      <span aria-hidden="true"><GrowthIcon name={item.icon} /></span>
+                      <span>
+                        <strong>{sector}</strong>
+                        <small>{engagement}</small>
+                      </span>
+                    </p>
+                    <h3>{item.title}</h3>
+                    <span aria-hidden="true" className={cards.hint}>See the story <b>+</b></span>
+                  </div>
+                  <div className={cards.more}>
+                    <p className={cards.moreSector}>{sector} · {engagement}</p>
+                    <p>{item.body}</p>
+                    <ul aria-label="Results">
+                      {item.results.map((result) => <li key={result}>{result}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
+          </GrowthClientSlider>
 
           <div className="growth-impact-strip growth-impact-strip--clients">
             <strong>Typical impact unlocked</strong>
@@ -501,54 +520,52 @@ export default function GrowthTransformationPage() {
               </div>
             ))}
           </div>
+          <p className="growth-clients__note">
+            A cross-section of programs we’ve led across insurance, manufacturing, healthcare, and digital-first
+            businesses—delivering management transformations, measurable growth, productivity, and value creation.
+          </p>
         </div>
       </section>
 
       <section className="growth-drive">
         <div className="growth-container">
-          <div className="growth-section-head growth-section-head--center">
+          <div className="growth-section-head growth-drive__head">
             <p className="growth-kicker">Growth & Transformation</p>
             <h2>
               How We Drive <span>Transformation</span>
             </h2>
-            <p>
-              <strong>Transformation is not a program. A framework, a way of leadership.</strong>
-              We help organisations move from ambition to measurable impact through a structured transformation
-              approach—across strategy, operating model, capabilities, and culture.
-            </p>
           </div>
 
-          <div className="growth-drive__grid">
-            <div className="growth-drive__image">
-              <Image src="/assets/city-consulting.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 44vw" />
-            </div>
-            <div className="growth-drive__steps">
+          <div className="growth-roadmap">
+            <ol>
               {driveSteps.map((step, index) => (
-                <article key={step.title}>
-                  <span aria-hidden="true">
+                <li key={step.title} className="growth-roadmap__stop">
+                  <span className="growth-roadmap__marker" aria-hidden="true">
                     <GrowthIcon name={step.icon} />
                   </span>
-                  <b>{String(index + 1).padStart(2, "0")}</b>
-                  <div>
+                  <article className="growth-roadmap__card">
+                    <b>{String(index + 1).padStart(2, "0")}</b>
                     <h3>{step.title}</h3>
                     <p>{step.body}</p>
-                  </div>
-                </article>
+                  </article>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
+
+          <p className="growth-drive__note">
+            <strong>Transformation is not a program. A framework, a way of leadership.</strong>{" "}
+            We help organisations move from ambition to measurable impact through a structured transformation
+            approach—across strategy, operating model, capabilities, and culture.
+          </p>
         </div>
       </section>
 
       <section className="growth-triggers">
         <div className="growth-container">
-          <div className="growth-section-head growth-section-head--center">
+          <div className="growth-section-head growth-section-head--center growth-triggers__head">
             <p className="growth-kicker">Engagement Triggers</p>
             <h2>Where Leaders Typically Call Us In</h2>
-            <p>
-              Leaders engage us when growth stalls, complexity rises, or performance gaps widen—and they need a trusted
-              partner to diagnose, design, and deliver transformation that lasts.
-            </p>
           </div>
 
           <div className="growth-trigger-grid">
@@ -564,6 +581,11 @@ export default function GrowthTransformationPage() {
               </article>
             ))}
           </div>
+
+          <p className="gx-note growth-triggers__note">
+            Leaders engage us when growth stalls, complexity rises, or performance gaps widen—and they need a trusted
+            partner to diagnose, design, and deliver transformation that lasts.
+          </p>
 
           <Link className="growth-trigger-cta" href="/contact-us">
             Start a no-cost conversation

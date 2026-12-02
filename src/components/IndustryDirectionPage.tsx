@@ -711,6 +711,29 @@ export function IndustryDirectionPage({ route }: { route: string }) {
 
       <PharmaHelpShowcase content={showcaseContent} isPharma={isPharma} />
 
+      {isManufacturing && (
+        <section className="industry-feature-insight" aria-labelledby="mfg-insight-title">
+          <div className="industry-shell industry-feature-insight__panel">
+            <Link className="industry-feature-insight__media" href="/insights/margin-recovery-imperative" tabIndex={-1} aria-hidden="true">
+              <Image src="/assets/insights-margin-recovery-hero.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 44vw" />
+            </Link>
+            <div className="industry-feature-insight__copy">
+              <p className="industry-feature-insight__kicker">Featured perspective · Profitability</p>
+              <h2 id="mfg-insight-title">The Margin Recovery Imperative: Why Manufacturing Leaders Must Rethink Profitability</h2>
+              <p>Moving beyond cost reduction to build structurally profitable, resilient and competitive manufacturing enterprises.</p>
+              <ul aria-label="The five dimensions of margin recovery">
+                <li>Revenue and portfolio economics</li>
+                <li>Procurement and material value</li>
+                <li>Manufacturing and asset productivity</li>
+                <li>Supply chain and working capital</li>
+                <li>Digital intelligence and performance governance</li>
+              </ul>
+              <Link className="industry-feature-insight__cta" href="/insights/margin-recovery-imperative">Read the article <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="pharma-next">
         <div className="industry-shell pharma-next__panel">
           <div className="pharma-next__copy">

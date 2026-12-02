@@ -1,0 +1,1880 @@
+/*
+  Shared stylesheet for every Insights article (imported by each article page).
+  Single insight / article page.
+  Layout follows the rajeshkoul.com article page; type is Arete's Montserrat
+  and colours are Arete navy, plum and gold.
+  Everything is scoped to .ap-article and marked !important where the
+  site-wide rules in globals.css would otherwise win.
+*/
+
+.ap-article {
+  --ap-navy: #020c4f;
+  --ap-navy-deep: #010838;
+  --ap-plum: #b31d7c;
+  --ap-gold: #e2c68b;
+  --ap-text: #4a5179;
+  --ap-soft: #5f6488;
+  --ap-card: #faf8fc;
+  --ap-card-line: #e4dfec;
+  --ap-rule: #ddd7e7;
+  --ap-tint: #f4eef8;
+  --ap-on-dark: #c9cff0;
+
+  color: var(--ap-navy);
+  background: #ffffff;
+}
+
+/* The old Arete article styling drew gradient borders and glows with
+   ::before / ::after; the rajeshkoul.com layout has none. */
+html body main .ap-article :is(.article-pullquote, .article-callout, .article-summary, .article-summary-grid article, .arc-lens, .arc-grid article, .shift-grid article, .density-definition, .article-conclusion, .article-related, .article-section, .article-section header, .article-section header span, .article-hero h1, .article-hero h1 span, .article-toc nav a, .article-author, .article-author-mark, .article-infographic, .article-shell, .article-content)::before,
+html body main .ap-article :is(.article-pullquote, .article-callout, .article-summary, .article-summary-grid article, .arc-lens, .arc-grid article, .shift-grid article, .density-definition, .article-conclusion, .article-related, .article-section, .article-section header, .article-section header span, .article-hero h1, .article-hero h1 span, .article-toc nav a, .article-author, .article-author-mark, .article-infographic, .article-shell, .article-content)::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ---------- Hero ---------- */
+
+html body main .ap-article .article-hero {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  min-height: 650px !important;
+  height: auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--ap-navy-deep) !important;
+  color: #ffffff !important;
+}
+
+html body main .ap-article .article-hero img {
+  object-fit: cover !important;
+  object-position: 70% center !important;
+}
+
+html body main .ap-article .article-hero-shade {
+  position: absolute !important;
+  inset: 0 !important;
+  background:
+    linear-gradient(90deg, rgb(2 12 79 / 0.95) 0, rgb(2 12 79 / 0.8) 44%, rgb(2 12 79 / 0.2) 76%),
+    linear-gradient(rgb(2 12 79 / 0) 42%, rgb(2 12 79 / 0.7)) !important;
+}
+
+html body main .ap-article .article-hero-inner {
+  position: relative !important;
+  z-index: 1 !important;
+  width: min(1240px, calc(100% - 64px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 120px 0 64px !important;
+  text-align: left !important;
+}
+
+html body main .ap-article .article-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 0 54px !important;
+  color: #eef0f8 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  text-decoration: none !important;
+}
+
+html body main .ap-article .article-back svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+html body main .ap-article .article-label {
+  margin: 0 0 21px !important;
+  color: var(--ap-gold) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.25em !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-hero h1 {
+  max-width: 980px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(42px, 5.4vw, 76px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.04 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html body main .ap-article .article-hero h1 span {
+  display: inline !important;
+  color: var(--ap-gold) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html body main .ap-article .article-deck {
+  margin: 23px 0 25px !important;
+  color: #eef0f8 !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+
+html body main .ap-article .article-byline {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-byline span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 13px !important;
+}
+
+html body main .ap-article .article-byline b {
+  color: #ffffff !important;
+}
+
+html body main .ap-article .article-byline i {
+  display: block !important;
+  width: 1px !important;
+  height: 16px !important;
+  background: rgb(255 255 255 / 0.35) !important;
+}
+
+html body main .ap-article .article-byline svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* ---------- Shell: sticky contents + article ---------- */
+
+html body main .ap-article .article-shell {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 320px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 86px !important;
+  width: min(1361px, calc(100% - 64px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 82px 0 110px !important;
+}
+
+html body main .ap-article .article-toc {
+  position: sticky !important;
+  top: 112px !important;
+  padding: 25px 22px 20px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-top: 3px solid var(--ap-plum) !important;
+  border-radius: 0 0 16px 16px !important;
+  background: rgb(250 248 252 / 0.92) !important;
+  box-shadow: 0 18px 42px rgb(2 12 79 / 0.07) !important;
+}
+
+html body main .ap-article .article-toc::before,
+html body main .ap-article .article-toc::after {
+  content: none !important;
+}
+
+html body main .ap-article .article-toc > p {
+  margin: 0 0 20px !important;
+  color: var(--ap-soft) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.23em !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-toc nav a {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  gap: 9px !important;
+  padding: 12px 2px !important;
+  border-bottom: 1px solid var(--ap-rule) !important;
+  color: var(--ap-soft) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  text-decoration: none !important;
+  transition: color 160ms ease !important;
+}
+
+html body main .ap-article .article-toc nav a:hover {
+  color: var(--ap-navy) !important;
+}
+
+html body main .ap-article .article-toc nav a i {
+  color: var(--ap-plum) !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .article-toc nav a span {
+  color: inherit !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+html body main .ap-article .article-content {
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+/* Shared small label */
+html body main .ap-article .article-eyebrow {
+  margin: 0 0 14px !important;
+  color: var(--ap-plum) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.24em !important;
+  line-height: 1.2 !important;
+}
+
+/* ---------- Executive summary ---------- */
+
+html body main .ap-article .article-summary {
+  padding: 0 0 64px !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+html body main .ap-article .article-summary h2 {
+  max-width: 1080px !important;
+  margin: 0 0 24px !important;
+  color: var(--ap-navy) !important;
+  font-size: clamp(32px, 3.2vw, 44px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.12 !important;
+}
+
+html body main .ap-article .article-summary h2 span {
+  color: var(--ap-plum) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html body main .ap-article .article-summary > p:not(.article-eyebrow) {
+  max-width: 980px !important;
+  margin: 0 0 34px !important;
+  color: var(--ap-text) !important;
+  font-size: 19px !important;
+  line-height: 1.75 !important;
+}
+
+html body main .ap-article .article-summary-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+html body main .ap-article .article-summary-grid article {
+  min-height: 205px !important;
+  padding: 29px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 18px !important;
+  background: var(--ap-card) !important;
+  box-shadow: 0 18px 40px rgb(2 12 79 / 0.07) !important;
+}
+
+html body main .ap-article .article-summary-grid svg {
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 0 20px !important;
+  color: var(--ap-plum) !important;
+  stroke: var(--ap-plum) !important;
+}
+
+html body main .ap-article .article-summary-grid strong {
+  display: block !important;
+  margin: 0 0 8px !important;
+  color: var(--ap-navy) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+html body main .ap-article .article-summary-grid span {
+  display: block !important;
+  color: var(--ap-soft) !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+/* ---------- ARC lens panel ---------- */
+
+html body main .ap-article .arc-lens {
+  margin: 0 0 80px !important;
+  padding: 35px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--ap-navy) !important;
+  box-shadow: 0 24px 50px rgb(2 12 79 / 0.14) !important;
+  color: #ffffff !important;
+}
+
+html body main .ap-article .arc-lens > div:first-child {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  margin: 0 0 28px !important;
+}
+
+html body main .ap-article .arc-lens .article-eyebrow {
+  color: var(--ap-gold) !important;
+}
+
+html body main .ap-article .arc-lens h2 {
+  max-width: 500px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: 28px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+}
+
+html body main .ap-article .arc-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+html body main .ap-article .arc-grid article {
+  padding: 20px !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 10px !important;
+  background: rgb(255 255 255 / 0.067) !important;
+}
+
+html body main .ap-article .arc-grid b {
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 0 24px !important;
+  border-radius: 50% !important;
+  background: var(--ap-plum) !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .arc-grid h3 {
+  margin: 0 0 8px !important;
+  color: #ffffff !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .arc-grid p {
+  margin: 0 !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+}
+
+/* ---------- Numbered sections ---------- */
+
+html body main .ap-article .article-section {
+  margin: 0 0 84px !important;
+  scroll-margin-top: 120px !important;
+}
+
+html body main .ap-article .article-section header {
+  display: grid !important;
+  grid-template-columns: 58px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 18px !important;
+  margin: 0 0 31px !important;
+}
+
+html body main .ap-article .article-section header span {
+  display: grid !important;
+  place-items: center !important;
+  width: 51px !important;
+  height: 51px !important;
+  border-radius: 9px !important;
+  background: var(--ap-plum) !important;
+  box-shadow: 0 12px 24px rgb(179 29 124 / 0.16) !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .article-section header h2 {
+  margin: 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: clamp(26px, 2.4vw, 34px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.17 !important;
+}
+
+html body main .ap-article .article-section > p {
+  margin: 0 0 24px !important;
+  color: var(--ap-text) !important;
+  font-size: 17px !important;
+  line-height: 1.86 !important;
+}
+
+html body main .ap-article .article-section em {
+  color: var(--ap-navy) !important;
+  font-style: italic !important;
+}
+
+/* Pull quote */
+html body main .ap-article .article-pullquote {
+  position: relative !important;
+  margin: 40px 0 !important;
+  padding: 32px 36px 32px 74px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--ap-tint) !important;
+  box-shadow: none !important;
+}
+
+html body main .ap-article .article-pullquote span {
+  position: absolute !important;
+  top: 18px !important;
+  left: 24px !important;
+  color: var(--ap-plum) !important;
+  font-size: 64px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+html body main .ap-article .article-pullquote p {
+  margin: 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 22px !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+}
+
+/* Callout */
+html body main .ap-article .article-callout {
+  margin: 36px 0 !important;
+  padding: 27px 30px !important;
+  border: 0 !important;
+  border-left: 4px solid var(--ap-plum) !important;
+  border-radius: 0 !important;
+  background: var(--ap-tint) !important;
+}
+
+html body main .ap-article .article-callout strong {
+  color: var(--ap-plum) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-callout p {
+  margin: 8px 0 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+/* Infographic */
+html body main .ap-article .article-infographic {
+  margin: 4px 0 84px !important;
+}
+
+html body main .ap-article .article-infographic img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  box-shadow: 0 24px 55px rgb(2 12 79 / 0.12) !important;
+}
+
+html body main .ap-article .article-infographic figcaption {
+  margin: 14px 0 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* From / to shift cards */
+html body main .ap-article .shift-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 36px 0 !important;
+}
+
+html body main .ap-article .shift-grid article {
+  min-height: 190px !important;
+  padding: 24px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 10px !important;
+  background: var(--ap-card) !important;
+  box-shadow: 0 14px 32px rgb(2 12 79 / 0.055) !important;
+}
+
+html body main .ap-article .shift-grid span,
+html body main .ap-article .shift-grid i {
+  display: block !important;
+  color: var(--ap-plum) !important;
+  font-size: 10px !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .shift-grid i {
+  margin: 20px 0 7px !important;
+}
+
+html body main .ap-article .shift-grid strong {
+  display: block !important;
+  margin: 7px 0 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+html body main .ap-article .shift-grid i + strong {
+  margin-top: 0 !important;
+}
+
+/* Dark definition + conclusion panels */
+html body main .ap-article .density-definition,
+html body main .ap-article .article-conclusion {
+  border: 0 !important;
+  background: var(--ap-navy) !important;
+  box-shadow: 0 24px 50px rgb(2 12 79 / 0.14) !important;
+  color: #ffffff !important;
+}
+
+html body main .ap-article .density-definition {
+  margin: 36px 0 !important;
+  padding: 36px !important;
+  border-radius: 14px !important;
+}
+
+html body main .ap-article .density-definition .article-eyebrow,
+html body main .ap-article .article-conclusion .article-eyebrow {
+  color: var(--ap-gold) !important;
+}
+
+html body main .ap-article .density-definition h3 {
+  margin: 0 0 10px !important;
+  color: #ffffff !important;
+  font-size: 36px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.4 !important;
+}
+
+html body main .ap-article .density-definition > p:last-child,
+html body main .ap-article .article-conclusion > p:last-child {
+  max-width: 650px !important;
+  margin: 0 !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+
+html body main .ap-article .article-conclusion {
+  margin: 20px 0 75px !important;
+  padding: 48px !important;
+  border-radius: 16px !important;
+  text-align: center !important;
+}
+
+html body main .ap-article .article-conclusion h2 {
+  max-width: 650px !important;
+  margin: 0 auto 16px !important;
+  color: #ffffff !important;
+  font-size: clamp(26px, 2.5vw, 34px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.22 !important;
+  text-align: center !important;
+}
+
+html body main .ap-article .article-conclusion > p:last-child {
+  max-width: 620px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+html body main .ap-article .article-conclusion .article-eyebrow {
+  text-align: center !important;
+}
+
+/* Related reading, author, disclaimer */
+html body main .ap-article .article-related {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+  margin: 0 0 56px !important;
+  padding: 32px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ap-rule) !important;
+  border-bottom: 1px solid var(--ap-rule) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html body main .ap-article .article-related h2 {
+  max-width: 550px !important;
+  margin: 0 0 9px !important;
+  color: var(--ap-navy) !important;
+  font-size: 25px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+html body main .ap-article .article-related > div > p:last-child {
+  margin: 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 13px !important;
+}
+
+html body main .ap-article .article-related > a {
+  display: inline-flex !important;
+  flex: none !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: var(--ap-plum) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html body main .ap-article .article-related > a svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+html body main .ap-article .article-author {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+}
+
+html body main .ap-article .article-author-mark {
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background: var(--ap-plum) !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+html body main .ap-article .article-author p {
+  margin: 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+html body main .ap-article .article-author h2 {
+  margin: 2px 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ap-article .article-author span {
+  color: var(--ap-soft) !important;
+  font-size: 12px !important;
+}
+
+html body main .ap-article .article-disclaimer {
+  margin: 35px 0 0 !important;
+  padding: 24px 0 0 !important;
+  border-top: 1px solid var(--ap-rule) !important;
+  color: var(--ap-soft) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  html body main .ap-article .article-shell {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    padding-top: 56px !important;
+  }
+
+  html body main .ap-article .article-toc {
+    position: static !important;
+  }
+}
+
+@media (max-width: 720px) {
+  html body main .ap-article .article-hero {
+    min-height: 560px !important;
+  }
+
+  html body main .ap-article .article-hero-inner {
+    width: calc(100% - 40px) !important;
+    padding: 90px 0 44px !important;
+  }
+
+  html body main .ap-article .article-back {
+    margin-bottom: 36px !important;
+  }
+
+  html body main .ap-article .article-label {
+    font-size: 10px !important;
+    letter-spacing: 0.16em !important;
+  }
+
+  html body main .ap-article .article-deck {
+    font-size: 18px !important;
+  }
+
+  html body main .ap-article .article-shell {
+    width: calc(100% - 40px) !important;
+    padding-bottom: 72px !important;
+  }
+
+  html body main .ap-article .article-summary-grid,
+  html body main .ap-article .arc-grid,
+  html body main .ap-article .shift-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  html body main .ap-article .arc-lens > div:first-child,
+  html body main .ap-article .article-related {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  html body main .ap-article .arc-lens,
+  html body main .ap-article .density-definition {
+    padding: 26px !important;
+  }
+
+  html body main .ap-article .article-conclusion {
+    padding: 34px 24px !important;
+  }
+
+  html body main .ap-article .article-section header {
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  html body main .ap-article .article-section header span {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  html body main .ap-article .article-section > p {
+    font-size: 16px !important;
+  }
+
+  html body main .ap-article .article-pullquote {
+    padding: 28px 22px 26px 56px !important;
+  }
+
+  html body main .ap-article .article-pullquote span {
+    left: 16px !important;
+    font-size: 48px !important;
+  }
+
+  html body main .ap-article .article-pullquote p {
+    font-size: 18px !important;
+  }
+}
+
+/* ==========================================================================
+   Article building blocks (.ov-*): intro, pillar headings, tables, comparison,
+   step cards, stage timeline, figures, leadership questions, references.
+   ========================================================================== */
+
+html body main .ov-article .article-hero img { object-position: 60% center !important; }
+
+/* Intro */
+html body main .ov-article .ov-intro { padding-bottom: 56px !important; }
+
+html body main .ov-article .ov-standfirst {
+  max-width: 980px !important;
+  margin: 0 0 30px !important;
+  padding-left: 22px !important;
+  border-left: 3px solid var(--ap-gold) !important;
+  color: var(--ap-navy) !important;
+  font-size: 22px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ov-article .ov-standfirst em { font-style: normal !important; }
+
+html body main .ov-article .ov-intro > p:not(.ov-standfirst) { font-size: 17px !important; line-height: 1.86 !important; margin-bottom: 24px !important; }
+
+html body main .ov-article :is(.ov-intro, .article-section) strong { color: var(--ap-navy) !important; font-weight: 700 !important; }
+
+html body main .ov-article .article-pullquote p { font-style: normal !important; }
+
+/* Pillar headings inside section 03 */
+html body main .ov-article .ov-pillar-head {
+  margin: 56px 0 24px !important;
+  padding: 26px 30px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #020c4f 0%, #0a1263 60%, #2b0f5e 100%) !important;
+}
+
+html body main .ov-article .ov-pillar-head > span {
+  display: inline-block !important;
+  margin: 0 0 10px !important;
+  color: var(--ap-gold) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+}
+
+html body main .ov-article .ov-pillar-head h3 {
+  margin: 0 0 6px !important;
+  color: #ffffff !important;
+  font-size: clamp(22px, 2vw, 28px) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+
+html body main .ov-article .ov-pillar-head p {
+  margin: 0 !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+
+/* Small bold labels that introduce a table or list */
+html body main .ov-article .ov-label {
+  margin: 32px 0 14px !important;
+  color: var(--ap-navy) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+/* Tables */
+html body main .ov-article .ov-table-wrap {
+  margin: 8px 0 32px !important;
+  overflow-x: auto !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+}
+
+html body main .ov-article .ov-table {
+  width: 100% !important;
+  min-width: 620px !important;
+  border-collapse: collapse !important;
+  font-size: 15px !important;
+}
+
+html body main .ov-article .ov-table caption {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+}
+
+html body main .ov-article .ov-table th,
+html body main .ov-article .ov-table td {
+  padding: 16px 20px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ap-card-line) !important;
+  color: var(--ap-text) !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+
+html body main .ov-article .ov-table thead th {
+  background: var(--ap-navy) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+html body main .ov-article .ov-table tbody th { color: var(--ap-navy) !important; font-weight: 700 !important; white-space: nowrap !important; }
+html body main .ov-article .ov-table tbody tr:last-child :is(th, td) { border-bottom: 0 !important; }
+html body main .ov-article .ov-table tbody tr:nth-child(even) { background: var(--ap-card) !important; }
+html body main .ov-article .ov-table tbody td:last-child { color: var(--ap-navy) !important; font-weight: 600 !important; }
+
+/* Core / Context / Commodity get a coloured marker */
+html body main .ov-article .ov-table-wrap--tiers tbody th::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin-right: 10px !important;
+  border-radius: 50% !important;
+  vertical-align: 1px !important;
+}
+html body main .ov-article .ov-table-wrap--tiers tbody tr:nth-child(1) th::before { background: var(--ap-plum) !important; }
+html body main .ov-article .ov-table-wrap--tiers tbody tr:nth-child(2) th::before { background: var(--ap-gold) !important; }
+html body main .ov-article .ov-table-wrap--tiers tbody tr:nth-child(3) th::before { background: #9aa0c2 !important; }
+
+/* Ecosystem priorities */
+html body main .ov-article .ov-priorities {
+  display: grid !important;
+  gap: 12px !important;
+  margin: 0 0 28px !important;
+  padding: 0 !important;
+  list-style: none !important;
+  counter-reset: ov-priority !important;
+}
+
+html body main .ov-article .ov-priorities li {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 18px 22px 18px 66px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 12px !important;
+  background: var(--ap-card) !important;
+  color: var(--ap-text) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  counter-increment: ov-priority !important;
+}
+
+html body main .ov-article .ov-priorities li::before {
+  content: counter(ov-priority) !important;
+  position: absolute !important;
+  top: 18px !important;
+  left: 20px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: var(--ap-plum) !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* Leadership question */
+html body main .ov-article .ov-question {
+  display: grid !important;
+  gap: 6px !important;
+  margin: 28px 0 8px !important;
+  padding: 22px 26px !important;
+  border-left: 4px solid var(--ap-plum) !important;
+  border-radius: 0 12px 12px 0 !important;
+  background: var(--ap-tint) !important;
+}
+
+html body main .ov-article .ov-question strong {
+  color: var(--ap-plum) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+html body main .ov-article .ov-question p {
+  margin: 0 !important;
+  color: var(--ap-navy) !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+/* Traditional vs Value Orchestration */
+html body main .ov-article .ov-compare {
+  margin: 8px 0 32px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--ap-card-line) !important;
+}
+
+html body main .ov-article .ov-compare__head,
+html body main .ov-article .ov-compare__row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+html body main .ov-article .ov-compare__head span {
+  padding: 16px 22px !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+html body main .ov-article .ov-compare__head span:first-child { background: #5f6488 !important; }
+html body main .ov-article .ov-compare__head span:last-child { background: var(--ap-plum) !important; }
+
+html body main .ov-article .ov-compare__row span {
+  position: relative !important;
+  padding: 15px 22px !important;
+  border-top: 1px solid var(--ap-card-line) !important;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+}
+
+html body main .ov-article .ov-compare__row span:first-child { color: var(--ap-soft) !important; background: #ffffff !important; }
+html body main .ov-article .ov-compare__row span:last-child { color: var(--ap-navy) !important; font-weight: 600 !important; background: var(--ap-tint) !important; }
+
+html body main .ov-article .ov-compare__row span:last-child::before {
+  content: "→" !important;
+  position: absolute !important;
+  left: -12px !important;
+  top: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background: var(--ap-plum) !important;
+  color: #ffffff !important;
+  font-family: "Segoe UI Symbol", "Segoe UI", "DejaVu Sans", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Five-step roadmap */
+html body main .ov-article .ov-roadmap {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 8px 0 32px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+html body main .ov-article .ov-roadmap li {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  padding: 20px 18px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-top: 4px solid var(--ap-plum) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 12px 28px rgb(2 12 79 / 0.06) !important;
+}
+
+html body main .ov-article .ov-roadmap__step {
+  color: var(--ap-plum) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+html body main .ov-article .ov-roadmap h4 {
+  margin: 6px 0 14px !important;
+  color: var(--ap-navy) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html body main .ov-article .ov-roadmap dl { display: grid !important; gap: 4px !important; margin: auto 0 0 !important; }
+html body main .ov-article .ov-roadmap dt { margin: 8px 0 0 !important; color: var(--ap-soft) !important; font-size: 11.5px !important; font-weight: 700 !important; letter-spacing: 0.1em !important; text-transform: uppercase !important; }
+html body main .ov-article .ov-roadmap dd { margin: 0 !important; color: var(--ap-text) !important; font-size: 14px !important; line-height: 1.5 !important; }
+html body main .ov-article .ov-roadmap dd:last-child { color: var(--ap-navy) !important; font-weight: 600 !important; }
+
+/* Closing thought */
+html body main .ov-article .article-conclusion > p:not(.article-eyebrow) {
+  max-width: 760px !important;
+  margin: 0 auto 22px !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 18px !important;
+  line-height: 1.7 !important;
+  text-align: center !important;
+}
+
+html body main .ov-article .article-conclusion h2 { max-width: 760px !important; margin-bottom: 0 !important; }
+html body main .ov-article .article-conclusion h2 span { color: var(--ap-gold) !important; }
+
+/* How Arête Partners can help */
+html body main .ov-article .ov-help {
+  margin: 0 0 40px !important;
+  padding: 40px 44px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 16px !important;
+  background: var(--ap-card) !important;
+}
+
+html body main .ov-article .ov-help > p:not(.article-eyebrow) {
+  max-width: 900px !important;
+  margin: 0 0 16px !important;
+  color: var(--ap-text) !important;
+  font-size: 17px !important;
+  line-height: 1.8 !important;
+}
+
+html body main .ov-article .ov-help .ov-signoff { margin: 8px 0 24px !important; }
+html body main .ov-article .ov-help .ov-signoff strong { color: var(--ap-plum) !important; font-size: 18px !important; }
+
+html body main .ov-article .ov-help__cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 50px !important;
+  padding: 0 26px !important;
+  border-radius: 999px !important;
+  background: var(--ap-plum) !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html body main .ov-article .ov-help__cta svg { width: 18px !important; height: 18px !important; }
+
+html body main .ov-article .ov-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1100px) {
+  html body main .ov-article .ov-roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 720px) {
+  html body main .ov-article .ov-standfirst { font-size: 19px !important; }
+  html body main .ov-article .ov-pillar-head { padding: 22px !important; }
+  html body main .ov-article .ov-roadmap { grid-template-columns: 1fr !important; }
+  html body main .ov-article .ov-compare__head span,
+  html body main .ov-article .ov-compare__row span { padding: 12px 14px 12px 16px !important; font-size: 14px !important; }
+  html body main .ov-article .ov-compare__row span:last-child::before { display: none !important; }
+  html body main .ov-article .ov-question p { font-size: 17px !important; }
+  html body main .ov-article .ov-help { padding: 28px 22px !important; }
+}
+
+/* ---------- Additions used from blog 2 onward ---------- */
+
+/* Long titles get a slightly smaller hero headline */
+html body main .ov-article .article-hero h1:has(span) { max-width: 1100px !important; }
+html body main .ov-article.ov-article--long-title .article-hero h1 { font-size: clamp(38px, 4.2vw, 62px) !important; line-height: 1.08 !important; }
+
+/* Framework figure */
+html body main .ov-article .ov-figure { margin: 36px 0 12px !important; }
+html body main .ov-article .ov-figure img {
+  width: 100% !important;
+  height: auto !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 40px rgb(2 12 79 / 0.08) !important;
+}
+
+/* Four-column table: first column narrower */
+html body main .ov-article .ov-table-wrap--wide .ov-table { min-width: 760px !important; }
+html body main .ov-article .ov-table-wrap--wide tbody th { width: 120px !important; }
+
+/* Five-stage timeline */
+html body main .ov-article .ov-stages {
+  position: relative !important;
+  display: grid !important;
+  gap: 14px !important;
+  margin: 8px 0 32px !important;
+  padding: 0 0 0 34px !important;
+  list-style: none !important;
+}
+
+html body main .ov-article .ov-stages::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 24px !important;
+  bottom: 24px !important;
+  left: 10px !important;
+  width: 2px !important;
+  background: linear-gradient(180deg, var(--ap-plum), #2b0f5e) !important;
+}
+
+html body main .ov-article .ov-stages li {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 20px 24px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 24px rgb(2 12 79 / 0.05) !important;
+}
+
+html body main .ov-article .ov-stages li::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 24px !important;
+  left: -31px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border: 3px solid #ffffff !important;
+  border-radius: 50% !important;
+  background: var(--ap-plum) !important;
+  box-shadow: 0 0 0 1px var(--ap-plum) !important;
+}
+
+html body main .ov-article .ov-stages__label {
+  color: var(--ap-plum) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+html body main .ov-article .ov-stages h4 {
+  margin: 4px 0 8px !important;
+  color: var(--ap-navy) !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html body main .ov-article .ov-stages p {
+  margin: 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 15.5px !important;
+  line-height: 1.7 !important;
+}
+
+/* "First, … Second, …" priorities */
+html body main .ov-article .article-section > p.ov-priority-para {
+  padding: 18px 22px !important;
+  border-left: 3px solid var(--ap-gold) !important;
+  border-radius: 0 10px 10px 0 !important;
+  background: var(--ap-card) !important;
+}
+
+/* Closing panel with a sentence after the headline */
+html body main .ov-article .article-conclusion > p.ov-conclusion-tail { margin: 22px auto 0 !important; }
+
+html body main .ov-article .ov-help .ov-help__focus strong { color: var(--ap-navy) !important; font-weight: 700 !important; }
+
+/* References */
+html body main .ov-article .ov-references {
+  margin: 0 0 40px !important;
+  padding-top: 28px !important;
+  border-top: 1px solid var(--ap-rule) !important;
+}
+
+html body main .ov-article .ov-references h2 {
+  margin: 0 0 10px !important;
+  color: var(--ap-navy) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+html body main .ov-article .ov-references > p {
+  max-width: 900px !important;
+  margin: 0 0 16px !important;
+  color: var(--ap-soft) !important;
+  font-size: 14.5px !important;
+  line-height: 1.7 !important;
+}
+
+html body main .ov-article .ov-references ol { margin: 0 !important; padding-left: 22px !important; }
+
+html body main .ov-article .ov-references li {
+  margin: 0 0 8px !important;
+  padding-left: 4px !important;
+  color: var(--ap-text) !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+}
+
+html body main .ov-article .ov-references li em { color: var(--ap-navy) !important; font-style: italic !important; }
+
+@media (max-width: 720px) {
+  html body main .ov-article .ov-stages { padding-left: 28px !important; }
+  html body main .ov-article .ov-stages li { padding: 18px !important; }
+  html body main .ov-article .ov-stages li::before { left: -25px !important; }
+  html body main .ov-article .ov-stages::before { left: 8px !important; }
+}
+
+html body main .ov-article.ov-article--long-title .article-byline { margin-top: 22px !important; }
+
+/* ---------- Additions used from blog 3 onward ---------- */
+
+/* Unnumbered heading inside the intro */
+html body main .ov-article .ov-intro .ov-intro__title {
+  margin: 8px 0 18px !important;
+  color: var(--ap-navy) !important;
+  font-size: clamp(24px, 2.2vw, 30px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+}
+
+/* Value cards (bold lead-in + text), two per row */
+html body main .ov-article .ov-values {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin: 8px 0 30px !important;
+}
+
+html body main .ov-article .ov-values > div {
+  padding: 22px 24px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-top: 4px solid var(--ap-plum) !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 24px rgb(2 12 79 / 0.05) !important;
+}
+
+html body main .ov-article .ov-values > div:nth-child(2) { border-top-color: var(--ap-gold) !important; }
+html body main .ov-article .ov-values > div:nth-child(3) { border-top-color: #2b0f5e !important; }
+html body main .ov-article .ov-values > div:nth-child(4) { border-top-color: var(--ap-navy) !important; }
+
+html body main .ov-article .ov-values dt {
+  margin: 0 0 8px !important;
+  color: var(--ap-navy) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html body main .ov-article .ov-values dd {
+  margin: 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+/* Bold final line in the closing panel */
+html body main .ov-article .article-conclusion > p.ov-conclusion-strong {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Links in references */
+html body main .ov-article .ov-references a {
+  color: var(--ap-plum) !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+@media (max-width: 720px) {
+  html body main .ov-article .ov-values { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- Additions used from blog 5 onward ---------- */
+
+/* Maturity levels: markers step from navy through plum to gold */
+html body main .ov-article .ov-stages--levels li:nth-child(1)::before { background: #3b4a8a !important; box-shadow: 0 0 0 1px #3b4a8a !important; }
+html body main .ov-article .ov-stages--levels li:nth-child(2)::before { background: #1f6f9f !important; box-shadow: 0 0 0 1px #1f6f9f !important; }
+html body main .ov-article .ov-stages--levels li:nth-child(3)::before { background: #2b5bd0 !important; box-shadow: 0 0 0 1px #2b5bd0 !important; }
+html body main .ov-article .ov-stages--levels li:nth-child(4)::before { background: #6b2fb3 !important; box-shadow: 0 0 0 1px #6b2fb3 !important; }
+html body main .ov-article .ov-stages--levels li:nth-child(5)::before { background: #c7a052 !important; box-shadow: 0 0 0 1px #c7a052 !important; }
+html body main .ov-article .ov-stages--levels li:nth-child(5) { border-color: #e2c68b !important; background: #fffbf3 !important; }
+html body main .ov-article .ov-stages--levels::before { background: linear-gradient(180deg, #3b4a8a, #6b2fb3 75%, #c7a052) !important; }
+
+/* ---------- Additions used from blog 6 onward ---------- */
+
+/* Three cards in a row (e.g. Learn / Apply / Transform) */
+html body main .ov-article .ov-values.ov-values--three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html body main .ov-article .ov-values--three > div:nth-child(1) { border-top-color: #1f4e8c !important; }
+html body main .ov-article .ov-values--three > div:nth-child(2) { border-top-color: #6b2fb3 !important; }
+html body main .ov-article .ov-values--three > div:nth-child(3) { border-top-color: var(--ap-gold) !important; }
+
+@media (max-width: 900px) {
+  html body main .ov-article .ov-values.ov-values--three { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- Additions used from blog 8 onward ---------- */
+html body main .ov-article .ov-help .ov-tagline {
+  margin: -16px 0 24px !important;
+  color: var(--ap-soft) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+/* Long contents lists (10+ sections) scroll inside the sticky sidebar instead of running off-screen. */
+@media (min-width: 1101px) {
+  html body main .ap-article .article-toc {
+    max-height: calc(100vh - 132px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- Evidence callouts (blog 11 onward) ---------- */
+html body main .ov-article .ov-stat {
+  display: grid !important;
+  grid-template-columns: minmax(150px, 0.34fr) 1fr !important;
+  column-gap: 28px !important;
+  align-items: center !important;
+  margin: 18px 0 26px !important;
+  padding: 24px 28px !important;
+  border-radius: 12px !important;
+  background: var(--ap-lavender, #f6f3fa) !important;
+  border-left: 4px solid var(--ap-gold, #c7a052) !important;
+}
+html body main .ov-article .ov-stat > strong {
+  grid-row: span 2 !important;
+  color: var(--ap-navy, #020c4f) !important;
+  font-size: clamp(24px, 2.4vw, 34px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.01em !important;
+}
+html body main .ov-article .ov-stat > p {
+  margin: 0 !important;
+  color: #3d4166 !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+html body main .ov-article .ov-stat > cite {
+  margin-top: 8px !important;
+  color: #6b6f8f !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+}
+html body main .ov-article .article-section > h3 {
+  margin: 40px 0 14px !important;
+  color: var(--ap-navy, #020c4f) !important;
+  font-size: clamp(20px, 1.7vw, 24px) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+@media (max-width: 700px) {
+  html body main .ov-article .ov-stat { grid-template-columns: 1fr !important; row-gap: 10px !important; padding: 20px !important; }
+  html body main .ov-article .ov-stat > strong { grid-row: auto !important; }
+}
+
+/* ---------- Built visuals: architecture, journey, scorecard (blog 12 onward) ---------- */
+html body main .ov-article :is(.ov-arch, .ov-journey, .ov-scorecard) {
+  margin: 30px 0 34px !important;
+  padding: 0 !important;
+}
+html body main .ov-article :is(.ov-arch, .ov-journey, .ov-scorecard) figcaption {
+  margin: 14px 0 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+html body main .ov-article .ov-arch {
+  padding: 26px !important;
+  border-radius: 14px !important;
+  background: var(--ap-tint) !important;
+}
+html body main .ov-article .ov-arch__title {
+  margin: 0 0 16px !important;
+  color: var(--ap-navy) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+}
+html body main .ov-article .ov-arch ol {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+html body main .ov-article .ov-arch li {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-height: 150px !important;
+  margin: 0 !important;
+  padding: 18px 14px !important;
+  border-radius: 10px 10px 0 0 !important;
+  background: var(--ap-navy) !important;
+  color: #fff !important;
+}
+html body main .ov-article .ov-arch li::before { content: none !important; }
+html body main .ov-article .ov-arch li span {
+  color: var(--ap-gold) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+html body main .ov-article .ov-arch li b {
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+html body main .ov-article .ov-arch__band {
+  margin: 0 !important;
+  padding: 12px 16px !important;
+  border-radius: 0 0 10px 10px !important;
+  background: #c7a052 !important;
+  color: var(--ap-navy) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+}
+
+html body main .ov-article .ov-journey ol {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  counter-reset: none !important;
+}
+html body main .ov-article .ov-journey li {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 30px 14px 0 0 !important;
+  border-top: 3px solid var(--ap-navy) !important;
+}
+html body main .ov-article .ov-journey li::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -9px !important;
+  left: 0 !important;
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  background: #c7a052 !important;
+  box-shadow: 0 0 0 4px #fff !important;
+}
+html body main .ov-article .ov-journey li:last-child { border-top-color: #c7a052 !important; }
+html body main .ov-article .ov-journey li span {
+  display: block !important;
+  margin: 0 0 4px !important;
+  color: var(--ap-plum) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+html body main .ov-article .ov-journey li b {
+  color: var(--ap-navy) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+html body main .ov-article .ov-scorecard {
+  padding: 22px !important;
+  border-radius: 14px !important;
+  background: var(--ap-navy) !important;
+}
+html body main .ov-article .ov-scorecard__grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+html body main .ov-article .ov-scorecard__grid > div {
+  padding: 16px !important;
+  border-radius: 10px !important;
+  background: rgb(255 255 255 / 0.06) !important;
+  border-top: 3px solid #c7a052 !important;
+}
+html body main .ov-article .ov-scorecard__grid b {
+  display: block !important;
+  margin: 0 0 10px !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+html body main .ov-article .ov-scorecard ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+html body main .ov-article .ov-scorecard li {
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 999px !important;
+  color: var(--ap-on-dark) !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+}
+html body main .ov-article .ov-scorecard li::before { content: none !important; }
+html body main .ov-article .ov-scorecard figcaption { color: var(--ap-on-dark) !important; }
+
+html body main .ov-article .ov-subhead {
+  margin: 34px 0 10px !important;
+  color: var(--ap-navy) !important;
+  font-size: clamp(19px, 1.6vw, 22px) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+html body main .ov-article .ov-subhead span {
+  display: block !important;
+  margin: 0 0 4px !important;
+  color: var(--ap-plum) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+html body main .ov-article .ov-conclusion-quote {
+  margin: 0 0 22px !important;
+  padding: 0 0 0 20px !important;
+  border-left: 3px solid var(--ap-gold) !important;
+}
+html body main .ov-article .ov-conclusion-quote p {
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  font-style: normal !important;
+}
+
+@media (max-width: 900px) {
+  html body main .ov-article .ov-arch ol { grid-template-columns: 1fr !important; gap: 6px !important; }
+  html body main .ov-article .ov-arch li { min-height: 0 !important; flex-direction: row !important; align-items: baseline !important; border-radius: 8px !important; padding: 14px !important; }
+  html body main .ov-article .ov-arch__band { margin-top: 6px !important; border-radius: 8px !important; }
+  html body main .ov-article .ov-journey ol { grid-template-columns: 1fr !important; }
+  html body main .ov-article .ov-journey li { border-top: 0 !important; border-left: 3px solid var(--ap-navy) !important; padding: 0 0 18px 22px !important; }
+  html body main .ov-article .ov-journey li::before { top: 0 !important; left: -9px !important; }
+  html body main .ov-article .ov-scorecard__grid { grid-template-columns: 1fr !important; }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  html body main .ov-article .ov-scorecard__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ---------- Figure strip (blog 13 onward) ---------- */
+html body main .ov-article .ov-figures { margin: 22px 0 28px !important; padding: 0 !important; }
+html body main .ov-article .ov-figures dl {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  margin: 0 !important;
+  border-top: 3px solid var(--ap-navy) !important;
+  border-bottom: 1px solid var(--ap-rule) !important;
+}
+html body main .ov-article .ov-figures dl > div { padding: 20px 20px 20px 0 !important; }
+html body main .ov-article .ov-figures dl > div + div { padding-left: 20px !important; border-left: 1px solid var(--ap-rule) !important; }
+html body main .ov-article .ov-figures dt {
+  margin: 0 0 6px !important;
+  color: var(--ap-plum) !important;
+  font-size: clamp(30px, 3vw, 42px) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+html body main .ov-article .ov-figures dd {
+  margin: 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+html body main .ov-article .ov-figures figcaption {
+  margin: 10px 0 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 13px !important;
+}
+@media (max-width: 700px) {
+  html body main .ov-article .ov-figures dl { grid-template-columns: 1fr !important; }
+  html body main .ov-article .ov-figures dl > div,
+  html body main .ov-article .ov-figures dl > div + div { padding: 16px 0 !important; border-left: 0 !important; }
+  html body main .ov-article .ov-figures dl > div + div { border-top: 1px solid var(--ap-rule) !important; }
+}
+
+/* ---------- Data charts and equation (blog 14 onward) ---------- */
+html body main .ov-article :is(.ov-bars, .ov-mix, .ov-equation) {
+  margin: 26px 0 30px !important;
+  padding: 24px 26px !important;
+  border: 1px solid var(--ap-card-line) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+}
+html body main .ov-article .ov-bars__title {
+  margin: 0 0 18px !important;
+  color: var(--ap-navy) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+html body main .ov-article :is(.ov-bars, .ov-mix, .ov-equation) figcaption {
+  margin: 16px 0 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+html body main .ov-article .ov-bars dl { display: grid !important; gap: 12px !important; margin: 0 !important; }
+html body main .ov-article .ov-bars__row {
+  display: grid !important;
+  grid-template-columns: minmax(120px, 0.28fr) 1fr !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+html body main .ov-article .ov-bars__row dt {
+  margin: 0 !important;
+  color: var(--ap-text) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+html body main .ov-article .ov-bars__row dd {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+html body main .ov-article .ov-bars__row dd span {
+  display: block !important;
+  height: 26px !important;
+  border-radius: 0 4px 4px 0 !important;
+  background: #6e74a6 !important;
+}
+html body main .ov-article .ov-bars__row--total dd span { background: var(--ap-navy) !important; }
+html body main .ov-article .ov-bars__row dd b {
+  flex: none !important;
+  color: var(--ap-navy) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+html body main .ov-article .ov-mix__bar {
+  display: flex !important;
+  height: 30px !important;
+  overflow: hidden !important;
+  border-radius: 6px !important;
+}
+html body main .ov-article .ov-mix__bar span:nth-child(1) { background: var(--ap-navy) !important; }
+html body main .ov-article .ov-mix__bar span:nth-child(2) { background: var(--ap-plum) !important; }
+html body main .ov-article .ov-mix__bar span:nth-child(3) { background: #c7a052 !important; }
+html body main .ov-article .ov-mix dl {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 16px 0 0 !important;
+}
+html body main .ov-article .ov-mix dl > div { padding-left: 12px !important; border-left: 4px solid var(--ap-navy) !important; }
+html body main .ov-article .ov-mix dl > div:nth-child(2) { border-left-color: var(--ap-plum) !important; }
+html body main .ov-article .ov-mix dl > div:nth-child(3) { border-left-color: #c7a052 !important; }
+html body main .ov-article .ov-mix dt { margin: 0 !important; color: var(--ap-navy) !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.1 !important; }
+html body main .ov-article .ov-mix dd { margin: 4px 0 0 !important; color: var(--ap-text) !important; font-size: 14px !important; }
+
+html body main .ov-article .ov-equation ol {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+html body main .ov-article .ov-equation li {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 18px 20px !important;
+  background: var(--ap-tint) !important;
+  border-top: 3px solid var(--ap-navy) !important;
+}
+html body main .ov-article .ov-equation li + li { border-left: 1px solid #fff !important; }
+html body main .ov-article .ov-equation li:last-child { border-top-color: #c7a052 !important; }
+html body main .ov-article .ov-equation li::before { content: none !important; }
+html body main .ov-article .ov-equation li b { color: var(--ap-navy) !important; font-size: 17px !important; font-weight: 700 !important; }
+html body main .ov-article .ov-equation li span { color: var(--ap-text) !important; font-size: 14px !important; }
+
+html body main .ov-article .ov-journey--six ol { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+
+@media (max-width: 900px) {
+  html body main .ov-article .ov-journey--six ol { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 700px) {
+  html body main .ov-article :is(.ov-bars, .ov-mix, .ov-equation) { padding: 18px !important; }
+  html body main .ov-article .ov-bars__row { grid-template-columns: 1fr !important; gap: 6px !important; }
+  html body main .ov-article .ov-mix dl,
+  html body main .ov-article .ov-equation ol { grid-template-columns: 1fr !important; }
+  html body main .ov-article .ov-equation li + li { border-left: 0 !important; border-top-width: 3px !important; margin-top: 6px !important; }
+}
+
+/* ---------- Lifecycle detail + scorecard title (blog 15 onward) ---------- */
+html body main .ov-article .ov-journey--detail li em {
+  display: block !important;
+  margin: 6px 0 0 !important;
+  color: var(--ap-soft) !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+  line-height: 1.45 !important;
+}
+html body main .ov-article .ov-journey__band {
+  margin: 20px 0 0 !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  background: var(--ap-tint) !important;
+  color: var(--ap-navy) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+html body main .ov-article .ov-scorecard__title {
+  margin: 0 0 14px !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Architecture sub-labels (blog 16 onward) ---------- */
+html body main .ov-article .ov-arch li em {
+  color: var(--ap-on-dark) !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+  line-height: 1.45 !important;
+}
+@media (max-width: 900px) {
+  html body main .ov-article .ov-arch li { flex-wrap: wrap !important; }
+  html body main .ov-article .ov-arch li em { flex-basis: 100% !important; }
+}
+
+/* ---------- Bulleted lists (blog 19 onward) ---------- */
+html body main .ov-article .ov-bullets {
+  display: grid !important;
+  gap: 8px !important;
+  margin: 4px 0 24px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+html body main .ov-article .ov-bullets li {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 0 0 22px !important;
+  color: var(--ap-text) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+}
+html body main .ov-article .ov-bullets li::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0.62em !important;
+  left: 2px !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 2px !important;
+  background: #c7a052 !important;
+}
