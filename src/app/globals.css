@@ -30305,3 +30305,19 @@ html body main .industry-page .pharma-help__card .pharma-help__body > p:not(#_) 
    were white, white, lavender, lavender. Alternate them (Dec 18 site check). */
 html body main section.growth-spine + section.growth-drive:not(#_):not(#_) { background: #f6f3fa !important; }
 html body main section.growth-spine + section.growth-drive + section.growth-triggers:not(#_):not(#_) { background: #fff !important; }
+
+/* Header tagline dots are separate <text> elements now (iOS Safari fix) — same type as the tagline */
+html body .site-header .brand-wordmark text.brand-wordmark__tagdot:not(#_) {
+  font-family: var(--font-montserrat), Arial, sans-serif;
+  font-size: 10.2px;
+  font-weight: 600;
+}
+
+/* Header logo (Dec 19): original emblem + wordmark image with the original file's spacing */
+html body .site-header .brand.brand--lockup:not(#_) { gap: 10px !important; width: auto !important; align-items: center !important; }
+html body .site-header .brand--lockup .brand-mark:not(#_) { width: auto !important; height: 64px !important; }
+html body .site-header .brand--lockup .brand-wordmark--image:not(#_) { display: block !important; width: auto !important; max-width: none !important; height: 56px !important; }
+@media (max-width: 900px) {
+  html body .site-header .brand--lockup .brand-mark:not(#_) { height: 54px !important; }
+  html body .site-header .brand--lockup .brand-wordmark--image:not(#_) { height: 48px !important; }
+}

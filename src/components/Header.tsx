@@ -216,20 +216,9 @@ export function Header() {
               src="/assets/arete-partners-icon.png"
               width={290}
             />
-            {/* Wordmark drawn as SVG so all three lines share one exact width, like the printed logo. */}
-            <svg aria-hidden="true" className="brand-wordmark" viewBox="0 0 220 56">
-              <text className="brand-wordmark__name" lengthAdjust="spacing" textAnchor="middle" textLength="100" x="110" y="22">
-                AR&Ecirc;TE
-              </text>
-              <line className="brand-wordmark__rule" x1="6" x2="58" y1="32.5" y2="32.5" />
-              <line className="brand-wordmark__rule" x1="162" x2="214" y1="32.5" y2="32.5" />
-              <text className="brand-wordmark__sub" lengthAdjust="spacing" textAnchor="middle" textLength="92" x="110" y="36.5">
-                PARTNERS
-              </text>
-              <text className="brand-wordmark__tagline" lengthAdjust="spacing" textAnchor="middle" textLength="216" x="110" y="54">
-                STRATEGY <tspan className="brand-wordmark__dot">&bull;</tspan> EXECUTION <tspan className="brand-wordmark__dot">&bull;</tspan> RESULTS
-              </text>
-            </svg>
+            {/* Wordmark: ARÊTE / — PARTNERS — / tagline with the spacing of the original logo file, as one vector image (same in every browser). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="" className="brand-wordmark brand-wordmark--image" height={329} src="/assets/logo/arete-wordmark.svg" width={803} />
           </Link>
           <nav aria-label="Primary navigation" className={styles.nav}>
             <ul className={styles.list} onMouseLeave={() => setHovered(null)} ref={listRef}>
