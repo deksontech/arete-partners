@@ -1,6 +1,6 @@
 /*
   Promise strip under the homepage hero.
-  Navy field, gold verbs, white text; a thin gold edge separates it from the hero video.
+  Navy field, gold verbs, white text.
   Compact single row: promise | supporting line | button.
   Type carries !important because globals.css sets size, weight and colour on main h2/p.
 */
@@ -8,7 +8,6 @@
 .strip:not(#_) {
   position: relative;
   overflow: hidden;
-  border-top: 2px solid #c7a052;
   background:
     radial-gradient(40% 140% at 88% 50%, rgb(179 29 124 / 0.32), transparent 70%),
     #020c4f;

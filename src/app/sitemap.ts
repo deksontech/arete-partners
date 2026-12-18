@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { livePages } from "@/content/live";
-
-const siteUrl = "https://mediumpurple-ant-531485.hostingersite.com";
+import { SITE_URL as siteUrl } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const docxRoutes = [
@@ -16,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/automotive",
     "/global-capability-centers",
     "/education",
+    "/cement-industry",
     "/insights",
     "/insights/from-make-or-buy-to-value-orchestration",
     "/insights/digital-operating-core",
@@ -37,6 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/insights/high-performance-hospital",
     "/insights/healthcare-working-capital",
     "/insights/intelligent-healthcare-enterprise",
+    "/insights/intelligent-pharma-enterprise",
+    "/insights/when-growth-exposes-the-gaps",
+    "/insights/automated-to-adaptive-factories",
+    "/insights/cement-competitiveness-equation",
+    "/insights/adaptive-manufacturing-enterprise",
     "/advisory-board",
     "/advisory-board/sandeep-kumar-srivastava",
     "/advisory-board/anil-kumar-dwivedi",
@@ -44,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [
-    ...livePages.filter((page) => page.route !== "/industries").map((page) => ({
+    ...livePages.filter((page) => page.route !== "/industries" && page.route !== "/products").map((page) => ({
     url: `${siteUrl}${page.route}`,
     lastModified: new Date("2026-07-27"),
     changeFrequency: page.route === "/" ? ("weekly" as const) : ("monthly" as const),

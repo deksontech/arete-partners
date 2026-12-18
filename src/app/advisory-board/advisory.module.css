@@ -33,7 +33,7 @@
 }
 
 .wrap {
-  width: min(1240px, calc(100% - 72px));
+  width: min(1450px, calc(100% - 96px));
   margin: 0 auto;
 }
 
@@ -394,8 +394,9 @@
   position: relative;
   padding: 26px 28px;
   overflow: hidden;
+  border: 1px solid #ece6f3;
   border-radius: 14px;
-  background: linear-gradient(140deg, #020c4f 0%, #0a1263 60%, #2b0f5e 100%);
+  background: #f8f6fb;
 }
 
 .marquee::before {
@@ -405,14 +406,14 @@
   right: -60px;
   width: 180px;
   height: 180px;
-  border: 1px solid rgb(199 160 82 / 0.28);
+  border: 1px solid rgb(199 160 82 / 0.3);
   border-radius: 50%;
 }
 
 .page .marqueeLabel {
   position: relative;
   margin: 0 0 14px !important;
-  color: var(--gold) !important;
+  color: var(--plum) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
 }
@@ -423,7 +424,7 @@
   display: grid;
   gap: 2px;
   padding: 11px 0 11px 20px;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
+  border-top: 1px solid rgb(2 12 79 / 0.08);
   position: relative;
 }
 
@@ -441,14 +442,14 @@
 .dossier:hover .marquee li::after { width: 14px; }
 
 .page .marquee strong {
-  color: #fff !important;
+  color: var(--navy) !important;
   font-size: 15px !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
 }
 
 .page .marquee span {
-  color: rgb(255 255 255 / 0.66) !important;
+  color: var(--soft) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
@@ -470,8 +471,9 @@
   min-height: 96px;
   padding: 20px 22px 18px;
   overflow: hidden;
+  border: 1px solid #ece6f3;
   border-radius: 12px;
-  background: linear-gradient(140deg, #020c4f 0%, #0a1263 60%, #2b0f5e 100%);
+  background: #f8f6fb;
 }
 
 .marqueeGrid li::after {
@@ -487,14 +489,14 @@
 .marqueeGrid li:first-child { grid-column: 1 / -1; }
 
 .page .marqueeGrid strong {
-  color: #fff !important;
+  color: var(--navy) !important;
   font-size: 16.5px !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
 }
 
 .page .marqueeGrid span {
-  color: var(--gold) !important;
+  color: var(--plum) !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
 }

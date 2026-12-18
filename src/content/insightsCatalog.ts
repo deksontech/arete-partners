@@ -27,6 +27,7 @@ export const INDUSTRIES = [
   "Automotive",
   "Global Capability Centers",
   "Education",
+  "Cement",
 ] as const;
 export type Service = (typeof SERVICES)[number];
 export type Industry = (typeof INDUSTRIES)[number];
@@ -38,6 +39,46 @@ export const tagLine = (article: Article) =>
 
 // Newest first: the first entry is shown as the featured article.
 export const latestInsights: Article[] = [
+  {
+    services: ["Growth & Transformation", "Corporate Function Transformation", "Operational Excellence"],
+    industries: [],
+    title: "When Growth Exposes the Gaps",
+    excerpt: "The Organisational Coherence Gap: why complexity can outpace capability\u2014and how leaders can build organisations that scale with confidence.",
+    image: "/assets/insights-growth-gaps-hero.jpg",
+    href: "/insights/when-growth-exposes-the-gaps",
+  },
+  {
+    services: ["Operational Excellence", "Growth & Transformation", "Process Advisory"],
+    industries: ["Automotive"],
+    title: "From Automated Factories to Adaptive Factories",
+    excerpt: "How automotive manufacturers can connect intelligent production, flexible capacity, resilient supply networks and human decision-making to compete through disruption.",
+    image: "/assets/insights-adaptive-factories-hero.jpg",
+    href: "/insights/automated-to-adaptive-factories",
+  },
+  {
+    services: ["Operational Excellence", "Growth & Transformation", "Process Advisory"],
+    industries: ["Cement"],
+    title: "The Cement Competitiveness Equation",
+    excerpt: "Decarbonising the kiln. Strengthening the economics. Building the adaptive cement enterprise.",
+    image: "/assets/insights-cement-competitiveness-hero.jpg",
+    href: "/insights/cement-competitiveness-equation",
+  },
+  {
+    services: ["Operational Excellence", "Growth & Transformation", "Process Advisory"],
+    industries: ["Manufacturing"],
+    title: "From Efficient to Adaptive",
+    excerpt: "Building the manufacturing enterprise that competes on cost, quality and reliability.",
+    image: "/assets/insights-adaptive-manufacturing-hero.jpg",
+    href: "/insights/adaptive-manufacturing-enterprise",
+  },
+  {
+    services: ["Growth & Transformation", "Operational Excellence", "Process Advisory"],
+    industries: ["Pharmaceutical"],
+    title: "The Intelligent Pharma Enterprise",
+    excerpt: "Connecting R&D productivity, quality maturity, manufacturing reliability and supply resilience to bring better medicines to patients—faster.",
+    image: "/assets/insights-intelligent-pharma-hero.jpg",
+    href: "/insights/intelligent-pharma-enterprise",
+  },
   {
     services: ["Operational Excellence", "Process Advisory"],
     industries: ["Healthcare"],
@@ -227,4 +268,5 @@ export const INDUSTRY_HREF: Record<Industry, string> = {
   Automotive: "/automotive",
   "Global Capability Centers": "/global-capability-centers",
   Education: "/education",
+  Cement: "/cement-industry",
 };

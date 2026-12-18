@@ -26,7 +26,7 @@ const navigation = [
 
 type NavIconName =
   | "growth" | "gauge" | "flow" | "service" | "building"
-  | "pill" | "factory" | "pulse" | "umbrella" | "plane" | "car" | "globe" | "cap"
+  | "pill" | "factory" | "pulse" | "umbrella" | "plane" | "car" | "globe" | "cap" | "silo"
   | "about" | "board";
 
 type MenuItem = { label: string; href: string; text: string; icon: NavIconName };
@@ -63,6 +63,7 @@ const menus: Record<MenuName, { intro: string; allLabel?: string; allHref?: stri
       { label: "Automotive", href: "/automotive", text: "Operations and digital-led change", icon: "car" },
       { label: "Global Capability Centers", href: "/global-capability-centers", text: "GCCs as engines of enterprise value", icon: "globe" },
       { label: "Education", href: "/education", text: "Shaping the next generation of value creators", icon: "cap" },
+      { label: "Cement", href: "/cement-industry", text: "Smarter, leaner and more sustainable plants", icon: "silo" },
     ],
   },
 };
@@ -75,6 +76,7 @@ function NavIcon({ name }: { name: NavIconName }) {
     service: <><path d="M4 16h16" /><path d="M5.5 16a6.5 6.5 0 0 1 13 0" /><path d="M12 9.5V7.5" /><path d="M3 19.5h18" /></>,
     building: <><path d="M4.5 20.5V6.5l7.5-3 7.5 3v14" /><path d="M3 20.5h18" /><path d="M9 9.5h.01M15 9.5h.01M9 13.5h.01M15 13.5h.01" /><path d="M10.5 20.5v-3.5h3v3.5" /></>,
     pill: <><rect x="3.2" y="8.5" width="17.6" height="7" rx="3.5" transform="rotate(-45 12 12)" /><path d="m9.5 9.5 5 5" /></>,
+    silo: <><path d="M4 20.5h16" /><path d="M6 20.5V8l3-3 3 3v12.5" /><path d="M12 20.5v-7l4-2 4 2v7" /><path d="M6 12h6M14 15.5h4" /></>,
     factory: <><path d="M3 20.5V11l5 3V11l5 3V5.5h4l1.5 15" /><path d="M3 20.5h18" /><path d="M7 17h2M12 17h2" /></>,
     pulse: <><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z" /><path d="M7 12.5h2.5l1.3-2.3 2 4.3 1.3-2h2.9" /></>,
     umbrella: <><path d="M3 12a9 9 0 0 1 18 0Z" /><path d="M12 12v6a2 2 0 0 1-4 0" /><path d="M12 3v.5" /></>,

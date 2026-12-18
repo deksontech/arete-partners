@@ -129,7 +129,7 @@ export function AboutPage() {
         <div className="about-purpose-spec__upper">
           <div className="about-purpose-spec__main">
             <p className="about-purpose-spec__kicker">Purpose &amp; Philosophy</p>
-            <h2><span>Execution&mdash;not strategy alone&mdash;</span><br />{" "}is the true source of<br />{" "}<em>profit.</em></h2>
+            <h2><span>Execution&mdash;not strategy alone&mdash;</span><br />{" "}is the true source of<br />{" "}<em>competitive advantage.</em></h2>
             <i className="about-purpose-spec__rule" />
             <div className="about-purpose-spec__copy">
               <p>Most organisations have capable people, clear strategies, and significant technology investments.<br />Yet transformation fails when execution becomes fragmented.</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { growthTransformation } from "@/content/live/growthTransformation";
 import { GrowthClientSlider } from "./GrowthClientSlider";
+import { GROWTH_VIDEOS, VideoLink } from "./VideoLink";
 import cards from "./clientCards.module.css";
 
 export const metadata: Metadata = {
@@ -383,9 +384,12 @@ export default function GrowthTransformationPage() {
         <div className="growth-container">
           <div className="gx-intro gx-intro--wide">
             <p className="gx-intro__kicker">Growth & Transformation</p>
-            <h2>
-              From scattered initiatives to a <span>single growth &amp; transformation spine</span>
-            </h2>
+            <div className="gx-intro__row">
+              <h2>
+                From scattered initiatives to a <span>single growth &amp; transformation spine</span>
+              </h2>
+              <VideoLink href={GROWTH_VIDEOS.spine} />
+            </div>
           </div>
 
           <div className="gx-map">
@@ -497,13 +501,24 @@ export default function GrowthTransformationPage() {
                     <h3>{item.title}</h3>
                     <span aria-hidden="true" className={cards.hint}>See the story <b>+</b></span>
                   </div>
-                  <div className={cards.more}>
-                    <p className={cards.moreSector}>{sector} · {engagement}</p>
-                    <p>{item.body}</p>
-                    <ul aria-label="Results">
-                      {item.results.map((result) => <li key={result}>{result}</li>)}
-                    </ul>
-                  </div>
+                  <dl className={cards.more}>
+                    <div>
+                      <dt>Problem</dt>
+                      <dd>{item.title}</dd>
+                    </div>
+                    <div>
+                      <dt>Approach &amp; solution</dt>
+                      <dd>{item.body}</dd>
+                    </div>
+                    <div>
+                      <dt>Result</dt>
+                      <dd>
+                        <ul>
+                          {item.results.map((result) => <li key={result}>{result}</li>)}
+                        </ul>
+                      </dd>
+                    </div>
+                  </dl>
                 </article>
               );
             })}
@@ -587,9 +602,12 @@ export default function GrowthTransformationPage() {
             partner to diagnose, design, and deliver transformation that lasts.
           </p>
 
-          <Link className="growth-trigger-cta" href="/contact-us">
-            Start a no-cost conversation
-          </Link>
+          <div className="growth-triggers__actions">
+            <Link className="growth-trigger-cta" href="/contact-us">
+              Start a no-cost conversation
+            </Link>
+            <VideoLink href={GROWTH_VIDEOS.triggers} />
+          </div>
         </div>
       </section>
     </main>

@@ -70,13 +70,16 @@ export function HomePage() {
           </div>
 
           <aside className="home-way-v2__belief">
-            <div className="home-way-v2__belief-top">
-              <span className="home-way-v2__quote-mark" aria-hidden="true">“</span>
-              <p>Arete Partners is a technology-enabled global consulting firm built on a simple but powerful belief:</p>
+            <div className="home-way-v2__belief-top home-way-v2__belief-top--plain">
+              <p className="home-way-v2__belief-quote">
+                <span className="home-way-v2__q home-way-v2__q--open" aria-hidden="true">“</span>
+                Arete Partners is a technology-enabled global consulting firm built on a simple but powerful belief:
+                <span className="home-way-v2__q home-way-v2__q--close" aria-hidden="true">”</span>
+              </p>
             </div>
             <blockquote>
-              Business performance<br />improves when execution is<br />
-              <em>disciplined, integrated,</em> and<br /><em>measurable.</em>
+              Business performance improves when execution is{" "}
+              <em>disciplined, integrated,</em> and <em>measurable.</em>
             </blockquote>
           </aside>
 

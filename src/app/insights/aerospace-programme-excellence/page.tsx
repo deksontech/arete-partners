@@ -206,7 +206,7 @@ export default function AerospaceProgrammeExcellenceArticle() {
           <Link className="ov-help__cta" href="/contact-us">Talk to us <ArrowRight/></Link>
         </section>
 
-        <section className="ov-references" aria-labelledby="references">
+        <section className="ov-references ov-references--cited" aria-labelledby="references">
           <h2 id="references">References and evidence base</h2>
           <ol>
             <li>U.S. Government Accountability Office (GAO), Weapon Systems Annual Assessment: Requiring Mature Technologies Could Enable Shift to Rapid Delivery, GAO-26-108457, 2 July 2026. <a href="https://www.gao.gov/products/gao-26-108457" target="_blank" rel="noreferrer">View source</a>.</li>

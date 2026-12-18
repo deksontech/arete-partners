@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import styles from "./industryPartner.module.css";
 
 export type IndustryShowcaseService = {
   title: string;
@@ -129,10 +130,26 @@ const partnerValues = [
   ["Long-Term Partnership", "Built on trust, transparency, and a commitment to your success.", "◇"],
 ] as const;
 
+/* Simple line icons for the four partner values (replacing unicode glyphs). */
+const valueIcons: ReactNode[] = [
+  <svg key="impact" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="m12 12 7-7M16 5h3v3" /></svg>,
+  <svg key="senior" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5" /><path d="M5 20c0-4 3-7 7-7s7 3 7 7" /><path d="m15.5 4 1.5-1.5L18.5 4" /></svg>,
+  <svg key="fit" viewBox="0 0 24 24"><path d="M12 3c3 2.5 6 2.5 8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6c2-.5 5-.5 8-3Z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>,
+  <svg key="long" viewBox="0 0 24 24"><path d="M3 12h4l3-3 4 4 3-3h4" /><path d="M3 17h18M3 7h18" /></svg>,
+];
+
+/** Pharma's heading keeps its original emphasis; other sectors highlight "Work With Us". */
+function partnerHeadingFor(title?: string): ReactNode {
+  if (!title) return <>Why Pharma <em>Firms</em> Work With Us</>;
+  const cut = title.lastIndexOf(" Work With Us");
+  return cut > 0 ? <>{title.slice(0, cut)} <em>Work With Us</em></> : title;
+}
+
 export default function PharmaHelpShowcase({ content, isPharma = false }: { content?: IndustryShowcaseContent; isPharma?: boolean }) {
   const showcaseServices = content?.services ?? services;
   const showcaseReasons = content?.partnerReasons ?? partnerReasons;
   const showcaseSteps = content?.workSteps ?? workSteps;
+  const partnerHeading = partnerHeadingFor(content?.partnerTitle);
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const service = showcaseServices[active];
@@ -149,6 +166,7 @@ export default function PharmaHelpShowcase({ content, isPharma = false }: { cont
   };
 
   return (
+    <>
     <section className={`pharma-help${isPharma ? " pharma-help--pharma" : ""}`} aria-labelledby="pharma-help-heading">
       <div className="pharma-help__stage">
         <div className="industry-shell pharma-help__layout">
@@ -171,12 +189,19 @@ export default function PharmaHelpShowcase({ content, isPharma = false }: { cont
             <article className="pharma-help__ghost pharma-help__ghost--two" key={`two-${previewTwo.title}`} aria-hidden="true"><span>{previewTwo.title}</span><h4>{previewTwo.heading}</h4><p>{previewTwo.intro}</p></article>
             <article className="pharma-help__ghost pharma-help__ghost--one" key={`one-${previewOne.title}`} aria-hidden="true"><span>{previewOne.title}</span><h4>{previewOne.heading}</h4><p>{previewOne.intro}</p></article>
             <article className={`pharma-help__card ${direction > 0 ? "is-forward" : "is-backward"}`} key={service.title}>
-              <div className="pharma-help__meta"><span>05 · Business Impact</span><b>{String(active + 1).padStart(2, "0")} · {service.title}</b></div>
-              <h3>{service.heading}</h3>
-              <p>{service.intro}</p>
-              <strong>{service.label}</strong>
-              <ul>{service.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-              <div className="pharma-help__impact"><span aria-hidden="true">↗</span><p><b>Impact:</b> {service.impact}</p></div>
+              {/* Every service is laid out in the same grid cell so the card always takes the tallest one's height — switching tabs no longer makes the section jump. Only the active one is visible. */}
+              <div className="pharma-help__bodies">
+                {showcaseServices.map((item, index) => (
+                  <div className={`pharma-help__body${index === active ? " is-current" : ""}`} key={item.title} aria-hidden={index === active ? undefined : true}>
+                    <div className="pharma-help__meta"><span>05 · Business Impact</span><b>{String(index + 1).padStart(2, "0")} · {item.title}</b></div>
+                    <h3>{item.heading}</h3>
+                    <p>{item.intro}</p>
+                    <strong>{item.label}</strong>
+                    <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                    <div className="pharma-help__impact"><span aria-hidden="true">↗</span><p><b>Impact:</b> {item.impact}</p></div>
+                  </div>
+                ))}
+              </div>
               <div className="pharma-help__dots" aria-label={`Service ${active + 1} of ${showcaseServices.length}`}>
                 {showcaseServices.map((item, index) => <button aria-label={`Show ${item.title}`} className={index === active ? "is-active" : ""} key={item.title} onClick={() => select(index)} type="button" />)}
               </div>
@@ -187,35 +212,78 @@ export default function PharmaHelpShowcase({ content, isPharma = false }: { cont
         </div>
       </div>
 
-      <div className="pharma-partner">
-        <div className="industry-shell pharma-partner__grid">
-          <section className="pharma-partner__why">
-            <header>
-              <p>Why Partner With Us</p>
-              <h2>{content?.partnerTitle ?? <>Why Pharma <em>Firms</em><br />Work With Us</>}</h2>
-              <i />
-              <span>{content?.partnerIntro ?? "A boardroom-grade approach built for regulated environments — designed to translate strategy into outcomes across quality, compliance, cost, and speed."}</span>
-            </header>
-            <div className="pharma-partner__reasons">
-              {showcaseReasons.map(([title, body]) => <article key={title}><span aria-hidden="true">✓</span><div><h3>{title}</h3><p>{body}</p></div></article>)}
-            </div>
-            <div className="pharma-partner__actions"><Link href="/contact-us">Talk to us <span aria-hidden="true">→</span></Link><Link href="/services">View services</Link></div>
-          </section>
+    </section>
 
-          <section className="pharma-partner__work">
-            <header><p>How We Work</p><h2>From intent <span>→</span> execution <span>→</span> measurable outcomes</h2></header>
-            <div className="pharma-partner__steps">
-              {showcaseSteps.map(([title, body, tag], index) => <article key={title}><b>{String(index + 1).padStart(2, "0")}</b><div><h3>{title}</h3><p>{body}</p></div><span>{tag}</span></article>)}
-            </div>
-            <footer><span aria-hidden="true">↗</span><p><b>Focus on What Matters:</b> {content?.focusText ?? "Every engagement is designed to improve growth, cost efficiency, quality, and compliance."}</p></footer>
-          </section>
+    {/* Why partner with us — its own section */}
+    <section className={styles.why} aria-labelledby="industry-why-title">
+      <div className={`industry-shell ${styles.inner}`}>
+        <header className={styles.head}>
+          <p className={styles.kicker}>Why Partner With Us</p>
+          <h2 id="industry-why-title">{partnerHeading}</h2>
+        </header>
+
+        <div className={styles.reasons}>
+          {showcaseReasons.map(([title, body]) => (
+            <article key={title}>
+              <span className={styles.check} aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7" /></svg>
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </article>
+          ))}
         </div>
 
-        <div className="industry-shell pharma-partner__values">
-          <div><b>A New Partner<br />Focused on Impact</b><p>{content?.valueIntro ?? "We are a new firm built by industry leaders with a shared mission — to create measurable value for pharma organisations."}</p></div>
-          {partnerValues.map(([title, body, icon]) => <article key={title}><span aria-hidden="true">{icon}</span><div><b>{title}</b><p>{body}</p></div></article>)}
+        <div className={styles.values}>
+          <div className={styles.valuesLead}>
+            <b>A New Partner<br />Focused on Impact</b>
+            <p>{content?.valueIntro ?? "We are a new firm built by industry leaders with a shared mission — to create measurable value for pharma organisations."}</p>
+          </div>
+          {partnerValues.map(([title, body], index) => (
+            <article key={title}>
+              <span className={styles.valueIcon} aria-hidden="true">{valueIcons[index]}</span>
+              <b>{title}</b>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className={styles.foot}>
+          <p className={styles.note}>{content?.partnerIntro ?? "A boardroom-grade approach built for regulated environments — designed to translate strategy into outcomes across quality, compliance, cost, and speed."}</p>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/contact-us">Talk to us <span aria-hidden="true">→</span></Link>
+            <Link className={styles.ghost} href="/services">View services</Link>
+          </div>
         </div>
       </div>
     </section>
+
+    {/* How we work — its own section */}
+    <section className={styles.work} aria-labelledby="industry-work-title">
+      <div className={`industry-shell ${styles.inner}`}>
+        <header className={styles.head}>
+          <p className={`${styles.kicker} ${styles.kickerGold}`}>How We Work</p>
+          <h2 id="industry-work-title">From intent <span aria-hidden="true">→</span> execution <span aria-hidden="true">→</span> <em>measurable outcomes</em></h2>
+        </header>
+
+        <ol className={styles.steps}>
+          {showcaseSteps.map(([title, body, tag], index) => (
+            <li key={title}>
+              <span className={styles.stepNo}>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <span className={styles.tag}>{tag}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p className={`${styles.note} ${styles.noteLight}`}>
+          <b>Focus on What Matters:</b> {content?.focusText ?? "Every engagement is designed to improve growth, cost efficiency, quality, and compliance."}
+        </p>
+      </div>
+    </section>
+    </>
   );
 }

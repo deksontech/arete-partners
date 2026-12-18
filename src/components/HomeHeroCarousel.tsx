@@ -196,7 +196,7 @@ export function HomeHeroCarousel({ systemOnly = false }: { systemOnly?: boolean 
           <Image alt="" fill priority sizes="100vw" src="/assets/home-hero-background.jpeg" />
         ) : (
           /* Lower Manhattan night skyline clip (Pexels video 12190053, supplied by the client). Re-encoded for web, no audio. */
-          <HeroVideo className="home-hero-video__clip" poster="/assets/hero-city-poster.jpg" src="/assets/hero-city.mp4" />
+          <HeroVideo className="home-hero-video__clip" poster="/assets/hero-skyline-poster.jpg" src="/assets/hero-skyline.mp4" />
         )}
       </div>
 

@@ -1,7 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+
+/** Small trend line that draws itself in when an offering is selected: rising for "↑", falling for "↓". */
+function OutcomeTrend({ rising }: { rising: boolean }) {
+  return (
+    <svg className="home-clean-outcome__trend" viewBox="0 0 56 32" aria-hidden="true">
+      <path className="home-clean-outcome__base" d="M2 30H54" />
+      {rising ? (
+        <>
+          <path className="home-clean-outcome__line" pathLength={1} d="M3 26 15 18l9 4 22-16" />
+          <path className="home-clean-outcome__head" pathLength={1} d="M38 6h8v8" />
+        </>
+      ) : (
+        <>
+          <path className="home-clean-outcome__line" pathLength={1} d="M3 5l12 8 9-4 22 16" />
+          <path className="home-clean-outcome__head" pathLength={1} d="M38 25h8v-8" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 type OfferingIconName = "target" | "people" | "brain" | "leaf" | "process" | "chart" | "handshake" | "shield" | "globe" | "star";
 
@@ -126,8 +146,24 @@ export function CoreOfferings() {
                 <li key={bullet}><span><OfferingIcon name={index === 0 ? "chart" : index === 1 ? "target" : index === 2 ? "handshake" : "people"} /></span>{bullet}</li>
               ))}
             </ul>
-            <div className="home-clean-detail__summary" aria-label="Offering outcomes">
-              {activeOffering.outcomes.map((outcome) => <span key={outcome}>{outcome}</span>)}
+            <div className="home-clean-outcomes" aria-label="Outcomes we drive">
+              {activeOffering.outcomes.map((outcome, index) => {
+                const rising = outcome.trim().startsWith("↑");
+                const label = outcome.replace(/^[↑↓]\s*/, "");
+                return (
+                  <div
+                    className={`home-clean-outcome home-clean-outcome--${rising ? "up" : "down"}`}
+                    key={`${activeOffering.title}-${outcome}`}
+                    style={{ "--i": index } as CSSProperties}
+                  >
+                    <OutcomeTrend rising={rising} />
+                    <p>
+                      <small>{rising ? "Increase" : "Reduce"}</small>
+                      {label}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
             <div className="home-clean-detail__actions">
               <Link className="home-clean-btn home-clean-btn--white" href="/contact-us">Talk to us</Link>

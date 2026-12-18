@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PharmaHelpShowcase, { type IndustryShowcaseContent } from "./PharmaHelpShowcase";
+import next from "./industryPartner.module.css";
 
 type Item = { title: string; body: string; icon?: string };
 
@@ -461,6 +462,24 @@ const pharmaChallengeValues = [
   ["Future-Ready", "Building capabilities that sustain growth tomorrow."],
 ] as const;
 
+/** Sector tabs shown at the top of every industry page (also used by the standalone Cement page). */
+const RAIL_EXTRA = [{ route: "/cement-industry", nav: "Cement", icon: "▤" }];
+
+export function IndustryRail({ route }: { route: string }) {
+  const items = [...INDUSTRIES.map((item) => ({ route: item.route, nav: item.nav, icon: item.capabilities[0].icon ?? "" })), ...RAIL_EXTRA];
+  return (
+    <nav className="industry-rail" aria-label="Industry sectors">
+      <div className="industry-shell industry-rail__inner">
+        {items.map((item) => (
+          <Link key={item.route} href={item.route} className={item.route === route ? "is-active" : ""}>
+            <span aria-hidden="true">{item.icon}</span>{item.nav}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export function IndustryDirectionPage({ route }: { route: string }) {
   const industry = INDUSTRIES.find((item) => item.route === route) ?? INDUSTRIES[0];
   const proofs = proofBodies(industry);
@@ -484,15 +503,7 @@ export function IndustryDirectionPage({ route }: { route: string }) {
 
   return (
     <div className={`industry-page industry-page--pharma${isPharma ? "" : " industry-page--other"}`}>
-      <nav className="industry-rail" aria-label="Industry sectors">
-        <div className="industry-shell industry-rail__inner">
-          {INDUSTRIES.map((item) => (
-            <Link key={item.route} href={item.route} className={item.route === route ? "is-active" : ""}>
-              <span aria-hidden="true">{item.capabilities[0].icon}</span>{item.nav}
-            </Link>
-          ))}
-        </div>
-      </nav>
+      <IndustryRail route={route} />
 
       {usesEditorialHero ? (
         <>
@@ -506,21 +517,21 @@ export function IndustryDirectionPage({ route }: { route: string }) {
             <div className="automotive-hero__copy">
               <p className="automotive-hero__kicker"><i /> {isPharma ? "Pharmaceutical Sector" : isManufacturing ? "Industrial Manufacturing Sector" : isHealthcare ? "Industry" : isInsurance ? "Insurance Sector" : isAerospace ? "Aerospace & Defence" : isGcc ? "Global Capability Centers" : isEducation ? "Education Sector" : "Automotive Sector"}</p>
               {isManufacturing ? (
-                <h1 id="automotive-hero-title">Building Industrial<br />{" "}Manufacturing Enterprises<br />{" "}That Compete on <strong>Cost,</strong><br />{" "}<strong>Quality, and Reliability.</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Building Industrial Manufacturing{" "}</span><span>Enterprises That Compete on{" "}</span><span><strong>Cost, Quality, and Reliability.</strong></span></h1>
               ) : isPharma ? (
-                <h1 id="automotive-hero-title">Transforming Pharma<br />{" "}<strong>Through Strategy, Digital,</strong><br />{" "}<strong>and Operational Excellence.</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Transforming Pharma{" "}</span><span><strong>Through Strategy, Digital,</strong>{" "}</span><span><strong>and Operational Excellence.</strong></span></h1>
               ) : isHealthcare ? (
-                <h1 id="automotive-hero-title">Transforming Healthcare<br />{" "}Enterprises for <strong>Quality,</strong><br />{" "}<strong>Access, and Sustainable</strong><br />{" "}<strong>Performance</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Transforming Healthcare{" "}</span><span>Enterprises for <strong>Quality, Access,</strong>{" "}</span><span><strong>and Sustainable Performance</strong></span></h1>
               ) : isInsurance ? (
-                <h1 id="automotive-hero-title">Reimagining Insurance<br />{" "}Enterprises for<br />{" "}<strong>Growth, Trust, and</strong><br />{" "}<strong>Operational Resilience.</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Reimagining Insurance Enterprises{" "}</span><span>for <strong>Growth, Trust, and</strong>{" "}</span><span><strong>Operational Resilience.</strong></span></h1>
               ) : isAerospace ? (
-                <h1 id="automotive-hero-title">Strengthening Aerospace &amp;<br />{" "}Defence Enterprises Through<br />{" "}<strong>Strategy, Execution, and</strong><br />{" "}<strong>Transformation.</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Strengthening Aerospace &amp; Defence{" "}</span><span>Enterprises Through <strong>Strategy,</strong>{" "}</span><span><strong>Execution, and Transformation.</strong></span></h1>
               ) : isGcc ? (
-                <h1 id="automotive-hero-title">Reimagining Global<br />{" "}Capability Centers as<br />{" "}<strong>Engines of Enterprise Value</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Reimagining Global{" "}</span><span>Capability Centers as{" "}</span><span><strong>Engines of Enterprise Value</strong></span></h1>
               ) : isEducation ? (
-                <h1 id="automotive-hero-title">Shaping the Next<br />{" "}Generation of<br />{" "}<strong>Value Creators</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Shaping the Next{" "}</span><span>Generation of{" "}</span><span><strong>Value Creators</strong></span></h1>
               ) : (
-                <h1 id="automotive-hero-title">Reinventing Automotive<br />{" "}Enterprises Through<br />{" "}Strategy, Operations, and<br />{" "}<strong>Digital-Led Transformation</strong></h1>
+                <h1 id="automotive-hero-title" className="industry-hero-title3"><span>Reinventing Automotive Enterprises{" "}</span><span>Through Strategy, Operations, and{" "}</span><span><strong>Digital-Led Transformation</strong></span></h1>
               )}
               {isManufacturing ? (
                 <p className="automotive-hero__lead">We partner with industrial manufacturers to convert complex,<br />{" "}asset-heavy operations into stable, high-performing systems—<br />{" "}improving productivity, resilience, quality, and profitable growth.</p>
@@ -734,17 +745,19 @@ export function IndustryDirectionPage({ route }: { route: string }) {
         </section>
       )}
 
-      <section className="pharma-next">
-        <div className="industry-shell pharma-next__panel">
-          <div className="pharma-next__copy">
-            <p>Next Steps</p>
-            <h2>{isPharma ? <>Let’s Build the Next-Generation<br />Pharma Enterprise</> : industry.ctaTitle}</h2>
-            <span>{isPharma ? "From strategy and shared services to digital transformation, ESG, and operational excellence — our team brings multi-disciplinary depth tailored specifically for the pharmaceutical industry." : industry.ctaBody}</span>
-            <strong><i aria-hidden="true" /> Strategy · Ops · Digital · ESG</strong>
+      <section className={next.next} aria-labelledby="industry-next-title">
+        <div className={`industry-shell ${next.nextInner}`}>
+          <div className={next.nextCopy}>
+            <p className={next.nextKicker}>Next Steps</p>
+            <h2 id="industry-next-title">{isPharma ? <>Let’s Build the Next-Generation<br />Pharma Enterprise</> : industry.ctaTitle}</h2>
+            <p className={next.nextBody}>{isPharma ? "From strategy and shared services to digital transformation, ESG, and operational excellence — our team brings multi-disciplinary depth tailored specifically for the pharmaceutical industry." : industry.ctaBody}</p>
+            <ul className={next.nextAreas} aria-label="Strategy · Ops · Digital · ESG">
+              {["Strategy", "Ops", "Digital", "ESG"].map((area) => <li key={area}>{area}</li>)}
+            </ul>
           </div>
-          <div className="pharma-next__actions">
-            <Link href="/contact-us">Talk to us</Link>
-            <Link href="/contact-us">Request a consultation <span aria-hidden="true">→</span></Link>
+          <div className={next.nextActions}>
+            <Link className={next.nextPrimary} href="/contact-us">Request a consultation <span aria-hidden="true">→</span></Link>
+            <Link className={next.nextGhost} href="/contact-us">Talk to us</Link>
           </div>
         </div>
       </section>

@@ -234,7 +234,7 @@ export default function PatientFlowEconomicsArticle() {
           <Link className="ov-help__cta" href="/contact-us">Talk to us <ArrowRight/></Link>
         </section>
 
-        <section className="ov-references" aria-labelledby="references">
+        <section className="ov-references ov-references--cited" aria-labelledby="references">
           <h2 id="references">References and supporting research</h2>
           <ol>
             <li>CRISIL Intelligence analysis of nine major Indian hospital operators, FY2023–FY2025, reproduced in a SEBI-filed industry disclosure. Sector reference figures cited: approximately 62% average occupancy and 3.84 days average length of stay in FY2025. <a href="https://www.sebi.gov.in/" target="_blank" rel="noreferrer">View source</a>.</li>

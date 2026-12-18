@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import styles from "./trainings.module.css";
 import { ProgrammeExplorer } from "./ProgrammeExplorer";
 import { TrainingIcon } from "./TrainingIcon";
 
 export const metadata: Metadata = {
-  title: "Trainings | Arete Partners",
+  title: "Trainings",
   description:
     "Arete Transformation Academy builds AI, Lean, operational excellence, transformation and leadership capabilities for professionals and organisations.",
 };
@@ -211,11 +212,6 @@ const pathways = [
   { title: "Enterprise", description: "For organisations building a future-ready workforce.", stages: ["AI Literacy", "Role-Based AI", "Process Transformation", "AI Academy"] },
 ];
 
-const heroHighlights = [
-  ["brain", "Future-Ready Skills"],
-  ["settings", "Practical Application"],
-  ["chart", "Measurable Impact"],
-];
 
 
 const whyPillars = [
@@ -306,7 +302,7 @@ function SectionNote({ children, light = false }: { children: React.ReactNode; l
 
 export default function TrainingsPage() {
   return (
-    <main className={styles.page} id="main">
+    <div className={styles.page}>
       {/* Opening */}
       <section className={styles.opening}>
         <div className={styles.openingPhoto} aria-hidden="true">
@@ -332,15 +328,6 @@ export default function TrainingsPage() {
       {/* Why Arete */}
       <section className={styles.why} id="why-arete" aria-labelledby="why-arete-title">
         <div className={styles.wrap}>
-          <div className={styles.factBar}>
-            <ul aria-label="Academy outcomes">
-              {heroHighlights.map(([icon, label]) => (
-                <li key={label}><span className={styles.iconDot}><TrainingIcon name={icon} /></span>{label}</li>
-              ))}
-            </ul>
-            <p>People <b>|</b> Capability <b>|</b> Impact</p>
-          </div>
-
           <div className={styles.whyGrid}>
             <div className={styles.whyCopy}>
               <p className={styles.kicker}>Arete Transformation Academy</p>
@@ -356,26 +343,19 @@ export default function TrainingsPage() {
               </ul>
             </div>
 
-            <figure className={styles.cycle} aria-label="Learn, apply, transform and sustain capability cycle">
-              <svg className={styles.cycleRing} viewBox="0 0 400 400" aria-hidden="true">
-                <circle cx="200" cy="200" r="150" />
-                <path d="M306 94 l10 -2 l-2 10" />
-                <path d="M306 306 l-2 10 l10 -2" transform="rotate(90 306 306)" />
-                <path d="M94 306 l-10 2 l2 -10" />
-                <path d="M94 94 l2 -10 l-10 2" transform="rotate(90 94 94)" />
-              </svg>
-              <figcaption className={styles.cycleCore}>
-                <Image src="/assets/arete-partners-icon.png" alt="Arete Partners" width={290} height={240} />
+            {/* The four stages on one line, read left to right. */}
+            <figure className={styles.timeline} aria-label="Learn, apply, transform and sustain: transforming capability into impact">
+              <figcaption className={styles.timelineHead}>
+                <Image src="/assets/arete-partners-icon.png" alt="" width={290} height={240} />
                 <strong>Transforming Capability Into Impact</strong>
               </figcaption>
-              <ol>
+              <ol className={styles.track}>
                 {capabilityLoop.map((stage, index) => (
-                  <li key={stage.title} className={styles[`stage${index}`]}>
-                    <span className={styles.iconDot}><TrainingIcon name={stage.icon} /></span>
-                    <div>
-                      <strong>{stage.title}</strong>
-                      <p>{stage.text}</p>
-                    </div>
+                  <li key={stage.title}>
+                    <span className={styles.node}><TrainingIcon name={stage.icon} /></span>
+                    <span className={styles.nodeNo}>{String(index + 1).padStart(2, "0")}</span>
+                    <strong>{stage.title}</strong>
+                    <p>{stage.text}</p>
                   </li>
                 ))}
               </ol>
@@ -584,36 +564,41 @@ export default function TrainingsPage() {
       </section>
 
       {/* AI + Lean */}
-      <section className={`${styles.band} ${styles.navy}`} id="ai-lean">
+      <section className={`${styles.band} ${styles.tint}`} id="ai-lean">
         <div className={styles.wrap}>
           <SectionIntro
-            light
             kicker="A More Intelligent Way to Operate"
           >
             The future of operational excellence <em>is not AI alone.</em>
           </SectionIntro>
 
-          <div className={styles.leanGrid}>
-            <div className={styles.leanLeft}>
-              <dl className={styles.disciplines}>
-                {leanDisciplines.map(([icon, title, text]) => (
-                  <div key={title}>
-                    <span className={styles.iconGold}><TrainingIcon name={icon} /></span>
-                    <dt>{title}</dt>
-                    <dd>{text}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className={styles.bridge}>Integrated disciplines. <b>A stronger tomorrow.</b></p>
-            </div>
-            <ol className={styles.leanSteps}>
-              {leanSteps.map(([title, text]) => (
+          {/* Drawn as one connected system: four disciplines merge into a single integrated approach, which runs as one chain from See to Sustain and lands in the outcomes strip. */}
+          <div className={styles.system}>
+            <ul className={styles.inputs}>
+              {leanDisciplines.map(([icon, title, text]) => (
                 <li key={title}>
+                  <span className={styles.iconGold}><TrainingIcon name={icon} /></span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+            <svg className={styles.merge} viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+              {[125, 375, 625, 875].map((x) => <path key={x} d={`M${x} 0 C ${x} 40, 500 24, 500 64`} vectorEffect="non-scaling-stroke" />)}
+            </svg>
+            <span className={`${styles.drop} ${styles.dropCompact}`} aria-hidden="true" />
+            <p className={styles.hub}>Integrated disciplines. <b>A stronger tomorrow.</b></p>
+            <span className={styles.drop} aria-hidden="true" />
+            <ol className={styles.chain}>
+              {leanSteps.map(([title, text], index) => (
+                <li key={title}>
+                  <span className={styles.node}>{String(index + 1).padStart(2, "0")}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
                 </li>
               ))}
             </ol>
+            <span className={styles.drop} aria-hidden="true" />
           </div>
 
           <div className={styles.strip}>
@@ -626,12 +611,12 @@ export default function TrainingsPage() {
             </ul>
           </div>
 
-          <SectionNote light>AI accelerates the work. Lean, Six Sigma and transformation ensure it is the right work—designed, controlled and connected to business outcomes.</SectionNote>
+          <SectionNote>AI accelerates the work. Lean, Six Sigma and transformation ensure it is the right work—designed, controlled and connected to business outcomes.</SectionNote>
         </div>
       </section>
 
       {/* Pathways */}
-      <section className={`${styles.band} ${styles.tint}`} id="pathways">
+      <section className={`${styles.band} ${styles.white}`} id="pathways">
         <div className={styles.wrap}>
           <SectionIntro
             kicker="Learning Pathways"
@@ -639,22 +624,32 @@ export default function TrainingsPage() {
             Build Capability <em>Progressively.</em>
           </SectionIntro>
 
-          <div className={styles.pathwaysGrid}>
-            <aside className={styles.pathwaysAside}>
+          {/* Pathways drawn as a route map: one line per role, programmes as stops, every line ending at its destination programme. Hover a line to follow it. */}
+          <div className={styles.routeMap}>
+            <header className={styles.routeHead}>
               <Image src="/assets/arete-partners-icon.png" alt="" width={290} height={240} />
-              <strong>Different Roles. A Stronger Tomorrow.</strong>
-              <span>From individual capability to enterprise transformation.</span>
-            </aside>
-            <div className={styles.pathways}>
+              <div>
+                <strong>Different Roles. A Stronger Tomorrow.</strong>
+                <span>From individual capability to enterprise transformation.</span>
+              </div>
+            </header>
+            <div className={styles.routes}>
               {pathways.map(({ title, description, stages }, index) => (
-                <article className={styles.pathway} key={title}>
-                  <span className={styles.iconDot}><TrainingIcon name={pathwayIcons[index] ?? "person"} /></span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
+                <article className={styles.route} key={title} style={{ "--line": `var(--route-${index})` } as CSSProperties}>
+                  <div className={styles.routeWho}>
+                    <span className={styles.routeBadge}><TrainingIcon name={pathwayIcons[index] ?? "person"} /></span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </div>
                   </div>
-                  <ol aria-label={`${title} pathway`}>
-                    {stages.map((stage) => <li key={stage}><span className={styles.stage}>{stage}</span></li>)}
+                  <ol className={styles.track5} aria-label={`${title} pathway`} data-stops={stages.length}>
+                    {stages.map((stage, stop) => (
+                      <li key={stage} className={stop === stages.length - 1 ? styles.terminus : undefined}>
+                        <i aria-hidden="true" />
+                        <span>{stage}</span>
+                      </li>
+                    ))}
                   </ol>
                 </article>
               ))}
@@ -706,6 +701,6 @@ export default function TrainingsPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -43,7 +43,7 @@
   border-radius: 10px;
   background: transparent;
   color: rgb(2 12 79 / 72%) !important;
-  font-family: var(--font-montserrat), Arial, sans-serif !important;
+  font-family: var(--font-nav), var(--font-montserrat), Arial, sans-serif !important;
   font-size: 15px !important;
   font-weight: 500 !important;
   line-height: 1 !important;
@@ -125,7 +125,7 @@
   border-radius: 999px;
   background: #020c4f;
   color: #fff !important;
-  font-family: var(--font-montserrat), Arial, sans-serif !important;
+  font-family: var(--font-nav), var(--font-montserrat), Arial, sans-serif !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   letter-spacing: 0 !important;
@@ -475,7 +475,7 @@
   border: 0;
   background: transparent;
   color: #020c4f !important;
-  font-family: var(--font-montserrat), Arial, sans-serif !important;
+  font-family: var(--font-nav), var(--font-montserrat), Arial, sans-serif !important;
   font-size: 19px !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
@@ -524,7 +524,7 @@
   gap: 12px;
   padding: 10px 0;
   color: #3a4470 !important;
-  font-family: var(--font-montserrat), Arial, sans-serif !important;
+  font-family: var(--font-nav), var(--font-montserrat), Arial, sans-serif !important;
   font-size: 15px !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
@@ -559,7 +559,7 @@
   border-radius: 999px;
   background: #020c4f;
   color: #fff !important;
-  font-family: var(--font-montserrat), Arial, sans-serif !important;
+  font-family: var(--font-nav), var(--font-montserrat), Arial, sans-serif !important;
   font-size: 15px !important;
   font-weight: 600 !important;
   letter-spacing: 0 !important;

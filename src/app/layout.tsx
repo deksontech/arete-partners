@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
-import { Cinzel, Montserrat } from "next/font/google";
+import { Cinzel, Montserrat, Outfit } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LuxuryCursor } from "@/components/LuxuryCursor";
+import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-montserrat",
+  display: "swap",
+});
+
+// Menu and button font: a free stand-in for GT Walsheim Pro (as used on uniqus.com).
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-nav",
   display: "swap",
 });
 
@@ -21,7 +30,7 @@ const cinzel = Cinzel({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mediumpurple-ant-531485.hostingersite.com"),
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
   title: {
     default: "Arete Partners",
     template: "%s | Arete Partners",
@@ -52,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${cinzel.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${cinzel.variable} ${outfit.variable}`}>
       <body>
         <LuxuryCursor />
         <Header />

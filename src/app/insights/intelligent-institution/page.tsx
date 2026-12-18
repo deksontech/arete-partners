@@ -239,7 +239,7 @@ export default function IntelligentInstitutionArticle() {
           <Link className="ov-help__cta" href="/contact-us">Talk to us <ArrowRight/></Link>
         </section>
 
-        <section className="ov-references" aria-labelledby="references">
+        <section className="ov-references ov-references--cited" aria-labelledby="references">
           <h2 id="references">References and evidence base</h2>
           <ol>
             <li>Ministry of Education, Government of India / Press Information Bureau, All India Survey on Higher Education (AISHE) 2023–24 release, 8 July 2026. The release reports 4.50 crore enrolment, 1,289 universities, 48,246 colleges and 15,221 standalone institutions. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282525&lang=2&reg=48" target="_blank" rel="noreferrer">View source</a>.</li>
