@@ -1225,3 +1225,4 @@
 @media (max-width: 560px) {
   .inputs li + li { border-top-color: rgb(2 12 79 / 0.1); }
 }
+@media (max-width: 760px) { .opening { padding-bottom: 56px !important; } }

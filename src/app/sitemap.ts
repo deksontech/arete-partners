@@ -46,10 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/advisory-board/sandeep-kumar-srivastava",
     "/advisory-board/anil-kumar-dwivedi",
     "/advisory-board/anand-prakash",
+    "/privacy-policy",
+    "/terms-of-use",
   ];
 
   return [
-    ...livePages.filter((page) => page.route !== "/industries" && page.route !== "/products").map((page) => ({
+    ...livePages.filter((page) => page.route !== "/industries" && page.route !== "/products" && page.route !== "/services").map((page) => ({
     url: `${siteUrl}${page.route}`,
     lastModified: new Date("2026-07-27"),
     changeFrequency: page.route === "/" ? ("weekly" as const) : ("monthly" as const),

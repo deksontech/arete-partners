@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { growthTransformation } from "@/content/live/growthTransformation";
 import { GrowthClientSlider } from "./GrowthClientSlider";
@@ -355,7 +356,7 @@ function BulletList({ bullets }: { bullets: string[] }) {
 
 export default function GrowthTransformationPage() {
   return (
-    <main className="growth-page">
+    <main className="growth-page spine-colours">
       <section className="gt-cover" aria-labelledby="gt-cover-title">
         <div className="gt-cover__inner">
           <div className="gt-cover__copy">
@@ -363,21 +364,16 @@ export default function GrowthTransformationPage() {
             <h1 id="gt-cover-title">From ambition to a <span>stronger tomorrow</span></h1>
             <p className="gt-cover__lead">We help organisations unlock growth, accelerate transformation and build enduring value.</p>
           </div>
-          <svg className="gt-cover__art" viewBox="0 0 640 400" role="img" aria-label="Four rising steps: strategy, operating model, sales and execution">
-            <g className="gt-cover__grid">
-              {[80, 160, 240, 320].map((y) => <line key={`h${y}`} x1="20" x2="620" y1={y} y2={y} />)}
-              {[160, 300, 440].map((x) => <line key={`v${x}`} x1={x} x2={x} y1="40" y2="360" />)}
-            </g>
-            <path className="gt-cover__area" d="M30 340 H160 V260 H300 V180 H440 V100 H600 V360 H30 Z" />
-            <path className="gt-cover__step" d="M30 340 H160 V260 H300 V180 H440 V100 H586" />
-            <path className="gt-cover__arrow" d="M578 92 L596 100 L578 108" />
-            {([[30, 340, "Strategy"], [160, 260, "Operating model"], [300, 180, "Sales"], [440, 100, "Execution"]] as const).map(([x, y, label]) => (
-              <g key={label}>
-                <circle className="gt-cover__node" cx={x} cy={y} r="7" />
-                <text className="gt-cover__label" x={x + 14} y={y - 16}>{label}</text>
-              </g>
-            ))}
-          </svg>
+          <figure className="gt-cover__photo">
+            <Image
+              src="/assets/growth-cover-road.jpg"
+              alt="A glowing road climbing through the mountains towards a city skyline at sunrise"
+              width={1023}
+              height={793}
+              sizes="(max-width: 900px) 100vw, 46vw"
+              priority
+            />
+          </figure>
         </div>
       </section>
       <section className="growth-spine">

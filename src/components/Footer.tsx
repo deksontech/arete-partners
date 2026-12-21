@@ -5,7 +5,7 @@ import { socialLinks } from "@/content/socialLinks";
 const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
+  { label: "Services", href: "/#offerings" },
   { label: "Insights", href: "/insights" },
   { label: "Trainings", href: "/trainings" },
   { label: "Career", href: "/career" },
@@ -76,7 +76,7 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} Arete Partners. All Rights Reserved.</p>
-        <div><span>Privacy Policy</span><span>Terms of Use</span></div>
+        <div><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms-of-use">Terms of Use</Link></div>
       </div>
     </footer>
   );

@@ -74,7 +74,7 @@ const slides: HeroSlide[] = [
     body: "We partner with enterprises where strategy remains intent and transformation stays fragmented\u2014turning ambition into executable roadmaps that deliver measurable, sustained business impact.",
     primaryCtaHref: "/contact-us",
     primaryCtaLabel: "Book an Executive Discussion",
-    secondaryCtaHref: "/services",
+    secondaryCtaHref: "/#offerings",
     secondaryCtaLabel: "Explore Our Capabilities",
   },
   {
@@ -84,7 +84,7 @@ const slides: HeroSlide[] = [
     variant: "system",
     primaryCtaHref: "/contact-us",
     primaryCtaLabel: "Book an Executive Discussion",
-    secondaryCtaHref: "/services",
+    secondaryCtaHref: "/#offerings",
     secondaryCtaLabel: "Explore Our Capabilities",
   },
   {
@@ -117,7 +117,7 @@ const slides: HeroSlide[] = [
     body: "We integrate AI, automation, data, and digital platforms into operating models so every technology investment delivers measurable operational and financial impact.",
     primaryCtaHref: "/contact-us",
     primaryCtaLabel: "Accelerate Digital Transformation",
-    secondaryCtaHref: "/services",
+    secondaryCtaHref: "/#offerings",
     secondaryCtaLabel: "Explore Digital Solutions",
   },
   {
@@ -128,7 +128,7 @@ const slides: HeroSlide[] = [
     body: "We embed ESG into strategy, governance, operations, and performance management to strengthen resilience, accelerate sustainable growth, and create long-term enterprise value.",
     primaryCtaHref: "/contact-us",
     primaryCtaLabel: "Accelerate ESG Value",
-    secondaryCtaHref: "/services",
+    secondaryCtaHref: "/#offerings",
     secondaryCtaLabel: "Explore Our ESG Approach",
   },
   {
@@ -195,8 +195,8 @@ export function HomeHeroCarousel({ systemOnly = false }: { systemOnly?: boolean 
         {systemOnly ? (
           <Image alt="" fill priority sizes="100vw" src="/assets/home-hero-background.jpeg" />
         ) : (
-          /* Lower Manhattan night skyline clip (Pexels video 12190053, supplied by the client). Re-encoded for web, no audio. */
-          <HeroVideo className="home-hero-video__clip" poster="/assets/hero-skyline-poster.jpg" src="/assets/hero-skyline.mp4" />
+          /* Manhattan skyline at dusk (Pexels video 5828490, chosen by the client). 1080p, played forward then backward so it loops without a jump, no audio. Previous night clip kept as hero-skyline.mp4. */
+          <HeroVideo className="home-hero-video__clip" poster="/assets/hero-skyline-dusk-poster.jpg" src="/assets/hero-skyline-dusk.mp4" />
         )}
       </div>
 

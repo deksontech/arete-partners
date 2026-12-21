@@ -64,7 +64,7 @@ const offerings = [
     detail: "We combine process digitisation, automation, AI and analytics to improve how work gets done and how customers experience the organisation.",
     bullets: ["Process Digitisation & Automation", "AI & Analytics Integration", "Operational Excellence Enablement", "RPA & Intelligent Process Automation"],
     outcomes: ["↑ Digital and AI Adoption at Scale", "↓ Time to Process", "↑ Value Realisation per FTE"],
-    href: "/services",
+    href: "/#offerings",
   },
   {
     title: "ESG & Value Creation",
@@ -73,7 +73,7 @@ const offerings = [
     detail: "We translate ESG ambition into actionable roadmaps, credible reporting and stakeholder strategies that support responsible, purpose-led growth.",
     bullets: ["ESG Strategy & Transformation", "ESG Reporting & Compliance", "Purpose-led Value Creation", "Climate & Decarbonisation Strategy"],
     outcomes: ["↑ Sustainable Revenue", "↓ Cost & Resource Intensity", "↑ Enterprise Value"],
-    href: "/services",
+    href: "/#offerings",
   },
   {
     title: "Business Process & Industry 4.0",
@@ -107,9 +107,6 @@ export function CoreOfferings() {
             <h2>Our Core Offerings</h2>
             <p>Select a capability to view how we help clients drive revenue growth,<br className="home-offerings-v2__desktop-break" /> operational excellence, and tech-enabled transformation.</p>
           </div>
-          <Link className="home-clean-btn home-clean-btn--outline" href="/services">
-            View all services <span aria-hidden="true">&rarr;</span>
-          </Link>
         </div>
 
         <div className="home-clean-offering-shell">

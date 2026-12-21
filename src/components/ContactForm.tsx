@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 
 type FormState = "idle" | "submitting" | "success" | "error";
@@ -58,6 +59,20 @@ export function ContactForm() {
         <span>Message *</span>
         <textarea name="message" required rows={5} />
       </label>
+      {/* DPDP notice (Rule 3) and consent (s. 6), given before anything is submitted */}
+      <div className="contact-form__notice">
+        <p>
+          <strong>How we use these details:</strong> Arete Partners collects your name, email, phone number, location, type of
+          request and message only to respond to this request and follow up on it. You can withdraw consent, or ask to access,
+          correct or erase your data, at any time by emailing{" "}
+          <a href="mailto:info@aretepartners.com?subject=Data%20protection%20request">info@aretepartners.com</a>, and you can
+          complain to the Data Protection Board of India. Details are in our <Link href="/privacy-policy">Privacy Policy</Link>.
+        </p>
+        <label className="contact-form__consent">
+          <input name="consent" required type="checkbox" value="yes" />
+          <span>I consent to Arete Partners processing the personal data above for this purpose. *</span>
+        </label>
+      </div>
       <button className="contact-form__button" disabled={state === "submitting"} type="submit">
         {state === "submitting" ? "Sending" : "Submit"}
       </button>

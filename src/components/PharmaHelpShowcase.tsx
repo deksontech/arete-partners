@@ -254,7 +254,7 @@ export default function PharmaHelpShowcase({ content, isPharma = false }: { cont
           <p className={styles.note}>{content?.partnerIntro ?? "A boardroom-grade approach built for regulated environments — designed to translate strategy into outcomes across quality, compliance, cost, and speed."}</p>
           <div className={styles.actions}>
             <Link className={styles.primary} href="/contact-us">Talk to us <span aria-hidden="true">→</span></Link>
-            <Link className={styles.ghost} href="/services">View services</Link>
+            <Link className={styles.ghost} href="/#offerings">View services</Link>
           </div>
         </div>
       </div>

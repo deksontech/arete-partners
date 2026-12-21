@@ -70,8 +70,8 @@ const originSteps = [
 const capabilities = [
   ["chart", "Enterprise Growth & Strategy", "Define where to play, how to win, and how to execute for sustainable, profitable growth.", "/growth-transformation"],
   ["globePeople", "Shared Services & Global Capability Centers", "Design, establish, optimize, and scale world-class GCCs that become enterprise growth engines.", "/global-capability-centers"],
-  ["chip", "Tech-Enabled Transformation", "Integrate AI, automation, data, and digital platforms into execution systems that improve business performance.", "/services"],
-  ["leaf", "ESG & Enterprise Value", "Embed sustainability into strategy and operations to create resilience, trust, and long-term enterprise value.", "/services"],
+  ["chip", "Tech-Enabled Transformation", "Integrate AI, automation, data, and digital platforms into execution systems that improve business performance.", "/#offerings"],
+  ["leaf", "ESG & Enterprise Value", "Embed sustainability into strategy and operations to create resilience, trust, and long-term enterprise value.", "/#offerings"],
   ["robot", "Business Process Excellence & Industry 4.0", "Build operational excellence through Lean, intelligent automation, and Industry 4.0 before scaling digital transformation.", "/process-advisory"],
 ] as const;
 

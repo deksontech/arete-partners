@@ -17,7 +17,7 @@ const topbarSocials = [
 
 const navigation = [
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
+  { label: "Services", href: "/#offerings" },
   { label: "Industries", href: "/pharmaceutical-sector" },
   { label: "Trainings", href: "/trainings" },
   { label: "Insights", href: "/insights" },
@@ -42,8 +42,6 @@ const menus: Record<MenuName, { intro: string; allLabel?: string; allHref?: stri
   },
   Services: {
     intro: "Five practices, one execution system. Each one turns strategy into results you can measure.",
-    allLabel: "View all services",
-    allHref: "/services",
     items: [
       { label: "Growth & Transformation", href: "/growth-transformation", text: "From scattered initiatives to a single growth spine", icon: "growth" },
       { label: "Operational Excellence", href: "/operational-excellence", text: "Disciplined, data-led operations", icon: "gauge" },
@@ -286,17 +284,7 @@ export function Header() {
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >
-              <div className={styles.panelIntro}>
-                <p className={styles.panelName}>{openMenu}</p>
-                <p className={styles.panelText}>{panel.intro}</p>
-                {panel.allHref ? (
-                  <Link className={styles.panelAll} href={panel.allHref} onClick={closeAll}>
-                    {panel.allLabel}
-                    <HeaderIcon name="arrow" />
-                  </Link>
-                ) : null}
-              </div>
-              <ul className={`${styles.panelGrid} ${openMenu === "Industries" ? styles.panelGridWide : ""}`}>
+              <ul className={`${styles.panelGrid} ${openMenu === "Industries" ? "panel-grid--wide" : ""}`}>
                 {panel.items.map((child, index) => (
                   <li key={child.href} style={{ animationDelay: `${40 + index * 28}ms` }}>
                     <Link
