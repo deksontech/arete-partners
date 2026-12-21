@@ -447,3 +447,57 @@
 @media (max-width: 760px) {
   .next { padding: 56px 0; }
 }
+
+/* Why Partner With Us — bento layout (Dec 21). One grid: a large photo card carrying "A New Partner Focused on
+   Impact", the four reasons as mixed white / navy / pink tiles beside it, the four values as tiles below. */
+@media (min-width: 761px) {
+  .why .inner:not(#_):not(#_):not(#_) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
+  .why .head:not(#_):not(#_):not(#_), .why .foot:not(#_):not(#_):not(#_) { grid-column: 1 / -1 !important; }
+  .why .reasons:not(#_):not(#_):not(#_), .why .values:not(#_):not(#_):not(#_) { display: contents !important; }
+  .why .valuesLead:not(#_):not(#_):not(#_) { grid-column: 1 / -1 !important; min-height: 340px; display: flex !important; flex-direction: column !important; justify-content: flex-end !important; gap: 10px !important; padding: 40px !important; border-radius: 24px !important; border: 0 !important; background: linear-gradient(180deg, rgb(2 12 79 / .2), rgb(2 12 79 / .95)), var(--lead-image, none) center / cover, linear-gradient(160deg, #0a1766, #020c4f) !important; box-shadow: 0 24px 50px rgb(2 12 79 / .18) !important; }
+  .why .valuesLead b:not(#_):not(#_):not(#_) { color: #fff !important; font-size: 32px !important; line-height: 1.15 !important; }
+  .why .valuesLead p:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / .82) !important; font-size: 16px !important; line-height: 1.6 !important; max-width: 520px; margin: 0 !important; }
+  .why .reasons > article:not(#_):not(#_):not(#_) { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; margin: 0 !important; padding: 26px !important; background: #fff !important; border: 1px solid #e6dff0 !important; border-radius: 22px !important; box-shadow: 0 10px 26px rgb(2 12 79 / .05) !important; }
+  .why .reasons > article:not(#_):not(#_):not(#_)::before, .why .reasons > article:not(#_):not(#_):not(#_)::after { content: none !important; display: none !important; }
+  .why .reasons > article:nth-child(2):not(#_):not(#_):not(#_) { background: #020c4f !important; border-color: #020c4f !important; }
+  .why .reasons > article:nth-child(2) h3:not(#_):not(#_):not(#_) { color: #fff !important; }
+  .why .reasons > article:nth-child(2) p:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / .72) !important; }
+  .why .reasons > article:nth-child(3):not(#_):not(#_):not(#_) { background: #fbeef6 !important; border-color: #f3d6e8 !important; }
+  .why .reasons h3:not(#_):not(#_):not(#_) { font-size: 19px !important; line-height: 1.3 !important; margin: 0 0 6px !important; white-space: normal !important; }
+  .why .reasons p:not(#_):not(#_):not(#_) { margin: 0 !important; }
+  .why .check:not(#_):not(#_):not(#_) { width: 44px !important; height: 44px !important; border-radius: 12px !important; background: #c7a052 !important; color: #020c4f !important; display: grid !important; place-items: center !important; box-shadow: none !important; }
+  .why .values > article:not(#_):not(#_):not(#_) { margin: 0 !important; padding: 24px !important; background: #fff !important; border: 1px solid #e6dff0 !important; border-radius: 22px !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  .why .values > article:not(#_):not(#_):not(#_)::before, .why .values > article:not(#_):not(#_):not(#_)::after { content: none !important; display: none !important; }
+  .why .foot:not(#_):not(#_):not(#_) { margin-top: 12px !important; }
+}
+@media (min-width: 1101px) {
+  .why .inner:not(#_):not(#_):not(#_) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .why .valuesLead:not(#_):not(#_):not(#_) { grid-column: 1 / span 2 !important; grid-row: 2 / span 2 !important; min-height: 420px; }
+  .why .reasons > article:nth-child(1):not(#_):not(#_):not(#_) { grid-column: 3 !important; grid-row: 2 !important; }
+  .why .reasons > article:nth-child(2):not(#_):not(#_):not(#_) { grid-column: 4 !important; grid-row: 2 !important; }
+  .why .reasons > article:nth-child(3):not(#_):not(#_):not(#_) { grid-column: 3 !important; grid-row: 3 !important; }
+  .why .reasons > article:nth-child(4):not(#_):not(#_):not(#_) { grid-column: 4 !important; grid-row: 3 !important; }
+  .why .values > article:not(#_):not(#_):not(#_) { grid-row: 4 !important; }
+}
+
+/* How we work (Dec 21): no rule after "How We Work"; each step centred under its number, the line now runs
+   from the first number to the last; the closing note on one line without the gold bar. */
+.work .kicker:not(#_):not(#_):not(#_)::after { content: none !important; display: none !important; }
+.work .noteLight:not(#_):not(#_):not(#_) { max-width: none !important; padding-left: 0 !important; border-left: 0 !important; text-align: center !important; }
+@media (min-width: 761px) {
+  .work .steps:not(#_):not(#_):not(#_)::before { left: calc((100% - 56px) / 6) !important; right: calc((100% - 56px) / 6) !important; }
+  .work .steps li:not(#_):not(#_):not(#_) { justify-items: center !important; text-align: center !important; padding-right: 0 !important; }
+  .work .steps li > *:not(#_):not(#_):not(#_) { text-align: center !important; }
+  .work .stepNo:not(#_):not(#_):not(#_) { margin: 0 auto 10px !important; position: relative; z-index: 1; }
+  .work .tag:not(#_):not(#_):not(#_) { justify-self: center !important; }
+}
+@media (min-width: 1100px) {
+  .work .noteLight:not(#_):not(#_):not(#_) { white-space: nowrap !important; }
+}
+/* How we work: heading centred to match the centred steps and note below it. */
+@media (min-width: 761px) {
+  .work .head:not(#_):not(#_):not(#_) { text-align: center !important; justify-items: center !important; align-items: center !important; display: flex !important; flex-direction: column !important; }
+  .work .head > *:not(#_):not(#_):not(#_) { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+}
+/* No rule after the "Why Partner With Us" and "Next Steps" labels either (Dec 21). */
+.why .kicker:not(#_):not(#_):not(#_)::after, .next .nextKicker:not(#_):not(#_):not(#_)::after { content: none !important; display: none !important; }

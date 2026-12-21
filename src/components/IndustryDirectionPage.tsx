@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PharmaHelpShowcase, { type IndustryShowcaseContent } from "./PharmaHelpShowcase";
+import ChallengeExplorer from "./ChallengeExplorer";
 import next from "./industryPartner.module.css";
 
 type Item = { title: string; body: string; icon?: string };
@@ -493,6 +494,8 @@ export function IndustryDirectionPage({ route }: { route: string }) {
   const isEducation = industry.route === "/education";
   const usesEditorialHero = isPharma || isManufacturing || isAutomotive || isInsurance || isHealthcare || isAerospace || isGcc || isEducation;
   const showcaseContent = isPharma ? undefined : buildShowcaseContent(industry);
+  // Photo behind "A New Partner Focused on Impact" in the Why Partner section: the sector's own hero photo.
+  const partnerImage = isPharma ? "/assets/industry-hero-pharma.jpg" : isManufacturing ? "/assets/industry-hero-manufacturing.jpg" : isHealthcare ? "/assets/industry-hero-healthcare.jpg" : isInsurance ? "/assets/industry-hero-insurance.jpg" : isAerospace ? "/assets/industry-hero-aerospace.jpg" : isGcc ? "/assets/industry-hero-gcc.jpg" : isEducation ? "/assets/industry-hero-education.jpg" : isAutomotive ? "/assets/industry-hero-automotive.jpg" : undefined;
   const challengeCards = isPharma
     ? pharmaChallenges
     : industry.challenges.map((item, index) => ({
@@ -699,18 +702,7 @@ export function IndustryDirectionPage({ route }: { route: string }) {
             <div><p>{industry.label} Sector</p><h2>Key Challenges</h2><i /></div>
             <span>The challenges facing {industry.label.toLowerCase()} organisations are interconnected—spanning growth, operational performance, digital enablement, capability, and sustainable value creation.</span>
           </header>
-          <div className="pharma-challenge-grid">
-            {challengeCards.map((item, index) => (
-              <article key={item.title}>
-                <span className="pharma-challenge-icon" aria-hidden="true">{item.icon}</span>
-                <div>
-                  <header><b>{String(index + 1).padStart(2, "0")}</b><h3>{item.title}</h3></header>
-                  <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-                </div>
-                <em aria-hidden="true">{String(index + 1).padStart(2, "0")}</em>
-              </article>
-            ))}
-          </div>
+          <ChallengeExplorer items={challengeCards.map(({ icon, title, bullets }) => ({ icon, title, bullets }))} />
           <div className="pharma-challenge-band">
             <div className="pharma-challenge-band__lead"><span aria-hidden="true">◎</span><strong>We help {industry.label.toLowerCase()} leaders turn these challenges into opportunities for measurable impact.</strong></div>
             {pharmaChallengeValues.map(([title, body], index) => (
@@ -720,7 +712,7 @@ export function IndustryDirectionPage({ route }: { route: string }) {
         </div>
       </section>
 
-      <PharmaHelpShowcase content={showcaseContent} isPharma={isPharma} />
+      <PharmaHelpShowcase content={showcaseContent} isPharma={isPharma} leadImage={partnerImage} />
 
       {isManufacturing && (
         <section className="industry-feature-insight" aria-labelledby="mfg-insight-title">

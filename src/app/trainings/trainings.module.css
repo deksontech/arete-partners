@@ -865,11 +865,12 @@
 .page .route h3 { font-size: 17px !important; font-weight: 800 !important; }
 .page .routeWho p { margin: 3px 0 0 !important; font-size: 13.5px !important; line-height: 1.45 !important; }
 
-/* five equal columns; a four-stop line skips one column before its destination */
+/* one equal column per stop, so every dot sits in the middle of its column with its label centred under it;
+   every line now has four stops, so the destinations line up in the right-hand column */
 .track5 {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--stops, 4), minmax(0, 1fr));
   align-items: start;
 }
 
@@ -877,14 +878,13 @@
   content: "";
   position: absolute;
   top: 9px;
-  left: 10%;
-  right: 10%;
+  left: calc(50% / var(--stops, 4));
+  right: calc(50% / var(--stops, 4));
   height: 4px;
   border-radius: 4px;
   background: var(--line);
 }
 
-.track5[data-stops="4"] li:last-child { grid-column: 5; }
 
 .track5 li {
   position: relative;
@@ -906,7 +906,9 @@
 .route:hover .track5 li i { transform: scale(1.12); }
 
 .page .track5 li span {
-  max-width: 120px;
+  max-width: 150px;
+  text-align: center !important;
+  justify-self: center;
   color: var(--ink) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
@@ -934,7 +936,7 @@
   .track5::before { top: 10px; bottom: 10px; left: 13px; right: auto; width: 4px; height: auto; }
   .track5[data-stops="4"] li:last-child { grid-column: auto; }
   .track5 li { grid-template-columns: 22px minmax(0, 1fr); justify-items: start; align-items: center; gap: 14px; text-align: left; }
-  .page .track5 li span { max-width: none; }
+  .page .track5 li span { max-width: none; text-align: left !important; justify-self: start; }
 }
 
 .ecosystem {

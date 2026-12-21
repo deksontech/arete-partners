@@ -110,6 +110,12 @@ export const advisors: Advisor[] = [
       "Lean simulation workshops over three years – Maruti Udyog Limited",
       "Transformation projects and trainings for True North Solutions, Singapore",
     ],
+    projects: [
+      "Six Sigma implementation at HCL",
+      "Process diagnostics and inventory reduction for OSP (outside plant) materials",
+      "Project management of the NFS project delivery for the Indian Army",
+      "Lean transformation for Twitter Services, resulting in a 20% reduction in ticket resolution TAT",
+    ],
     education: [
       { title: "Bachelor of Engineering", detail: "Mechanical" },
       { title: "MTech" },

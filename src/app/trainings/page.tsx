@@ -207,7 +207,7 @@ const leanSteps = [
 const pathways = [
   { title: "Business Leader", description: "For leaders who set direction, drive growth and create value.", stages: ["AI Awareness", "AI for Leaders", "AI Strategy", "AI-Enabled Transformation"] },
   { title: "Transformation Leader", description: "For leaders who turn strategy into measurable impact.", stages: ["Transformation Fundamentals", "Operational Excellence", "AI + Transformation", "Transformation Leadership"] },
-  { title: "Lean Practitioner", description: "For professionals who improve, optimise and deliver.", stages: ["Lean Fundamentals", "Yellow Belt", "Green Belt", "AI-Enabled Lean", "Black Belt"] },
+  { title: "Lean Practitioner", description: "For professionals who improve, optimise and deliver.", stages: ["Lean Fundamentals", "Yellow Belt", "Green Belt", "AI-Enabled Lean Black Belt"] },
   { title: "Functional Professional", description: "For domain experts who want to do more with data and AI.", stages: ["AI Foundations", "AI for Your Function", "AI Workflows", "AI-Powered Productivity"] },
   { title: "Enterprise", description: "For organisations building a future-ready workforce.", stages: ["AI Literacy", "Role-Based AI", "Process Transformation", "AI Academy"] },
 ];
@@ -643,7 +643,7 @@ export default function TrainingsPage() {
                       <p>{description}</p>
                     </div>
                   </div>
-                  <ol className={styles.track5} aria-label={`${title} pathway`} data-stops={stages.length}>
+                  <ol className={styles.track5} aria-label={`${title} pathway`} data-stops={stages.length} style={{ "--stops": stages.length } as CSSProperties}>
                     {stages.map((stage, stop) => (
                       <li key={stage} className={stop === stages.length - 1 ? styles.terminus : undefined}>
                         <i aria-hidden="true" />

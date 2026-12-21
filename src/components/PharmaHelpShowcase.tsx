@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import styles from "./industryPartner.module.css";
@@ -145,7 +147,7 @@ function partnerHeadingFor(title?: string): ReactNode {
   return cut > 0 ? <>{title.slice(0, cut)} <em>Work With Us</em></> : title;
 }
 
-export default function PharmaHelpShowcase({ content, isPharma = false }: { content?: IndustryShowcaseContent; isPharma?: boolean }) {
+export default function PharmaHelpShowcase({ content, isPharma = false, leadImage }: { content?: IndustryShowcaseContent; isPharma?: boolean; leadImage?: string }) {
   const showcaseServices = content?.services ?? services;
   const showcaseReasons = content?.partnerReasons ?? partnerReasons;
   const showcaseSteps = content?.workSteps ?? workSteps;
@@ -193,7 +195,7 @@ export default function PharmaHelpShowcase({ content, isPharma = false }: { cont
               <div className="pharma-help__bodies">
                 {showcaseServices.map((item, index) => (
                   <div className={`pharma-help__body${index === active ? " is-current" : ""}`} key={item.title} aria-hidden={index === active ? undefined : true}>
-                    <div className="pharma-help__meta"><span>05 · Business Impact</span><b>{String(index + 1).padStart(2, "0")} · {item.title}</b></div>
+                    <div className="pharma-help__meta"><b>{item.title}</b></div>
                     <h3>{item.heading}</h3>
                     <p>{item.intro}</p>
                     <strong>{item.label}</strong>
@@ -237,7 +239,7 @@ export default function PharmaHelpShowcase({ content, isPharma = false }: { cont
         </div>
 
         <div className={styles.values}>
-          <div className={styles.valuesLead}>
+          <div className={styles.valuesLead} style={leadImage ? ({ "--lead-image": `url("${leadImage}")` } as CSSProperties) : undefined}>
             <b>A New Partner<br />Focused on Impact</b>
             <p>{content?.valueIntro ?? "We are a new firm built by industry leaders with a shared mission — to create measurable value for pharma organisations."}</p>
           </div>
