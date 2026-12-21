@@ -278,23 +278,23 @@ export function Header() {
 
           {panel && openMenu ? (
             <div
-              className={styles.panel}
+              className={`${styles.panel} mega-panel`}
               id="primary-mega-panel"
               key={openMenu}
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >
-              <ul className={`${styles.panelGrid} ${openMenu === "Industries" ? "panel-grid--wide" : ""}`}>
+              <ul className={`${styles.panelGrid} mega-panel__grid ${openMenu === "Industries" ? "panel-grid--wide" : ""}`}>
                 {panel.items.map((child, index) => (
                   <li key={child.href} style={{ animationDelay: `${40 + index * 28}ms` }}>
                     <Link
                       aria-current={pathname === child.href ? "page" : undefined}
-                      className={styles.item}
+                      className={`${styles.item} mega-panel__item`}
                       href={child.href}
                       onClick={closeAll}
                     >
                       <span className={styles.tile}><NavIcon name={child.icon} /></span>
-                      <span className={styles.itemBody}>
+                      <span className={`${styles.itemBody} mega-panel__body`}>
                         <strong>{child.label}</strong>
                         <small>{child.text}</small>
                       </span>
