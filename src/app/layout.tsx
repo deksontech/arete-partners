@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
-import { Cinzel, Montserrat, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LuxuryCursor } from "@/components/LuxuryCursor";
 import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Fonts are self-hosted (variable-weight Latin files from Google Fonts in ./fonts) so the build
+// never downloads them: next/font/google failed builds intermittently when Google's response changed.
+
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin.woff2",
+  weight: "400 800",
   variable: "--font-montserrat",
   display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
 // Menu and button font: a free stand-in for GT Walsheim Pro (as used on uniqus.com).
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  weight: "400 700",
   variable: "--font-nav",
   display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
 // Serif capitals for the header wordmark, matching the lettering in the Arete logo.
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+const cinzel = localFont({
+  src: "./fonts/cinzel-latin.woff2",
+  weight: "600 700",
   variable: "--font-brand",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
 export const metadata: Metadata = {
