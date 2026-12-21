@@ -463,24 +463,6 @@ const pharmaChallengeValues = [
   ["Future-Ready", "Building capabilities that sustain growth tomorrow."],
 ] as const;
 
-/** Sector tabs shown at the top of every industry page (also used by the standalone Cement page). */
-const RAIL_EXTRA = [{ route: "/cement-industry", nav: "Cement", icon: "▤" }];
-
-export function IndustryRail({ route }: { route: string }) {
-  const items = [...INDUSTRIES.map((item) => ({ route: item.route, nav: item.nav, icon: item.capabilities[0].icon ?? "" })), ...RAIL_EXTRA];
-  return (
-    <nav className="industry-rail" aria-label="Industry sectors">
-      <div className="industry-shell industry-rail__inner">
-        {items.map((item) => (
-          <Link key={item.route} href={item.route} className={item.route === route ? "is-active" : ""}>
-            <span aria-hidden="true">{item.icon}</span>{item.nav}
-          </Link>
-        ))}
-      </div>
-    </nav>
-  );
-}
-
 export function IndustryDirectionPage({ route }: { route: string }) {
   const industry = INDUSTRIES.find((item) => item.route === route) ?? INDUSTRIES[0];
   const proofs = proofBodies(industry);
@@ -506,8 +488,6 @@ export function IndustryDirectionPage({ route }: { route: string }) {
 
   return (
     <div className={`industry-page industry-page--pharma${isPharma ? "" : " industry-page--other"}`}>
-      <IndustryRail route={route} />
-
       {usesEditorialHero ? (
         <>
         <section className={`automotive-hero${isPharma ? " pharma-editorial-hero" : ""}${isManufacturing ? " manufacturing-editorial-hero" : ""}${isInsurance ? " insurance-hero" : ""}${isHealthcare ? " healthcare-hero" : ""}${isAerospace ? " aerospace-editorial-hero" : ""}${isGcc ? " gcc-editorial-hero" : ""}${isEducation ? " education-editorial-hero" : ""} industry-hero-uniform`} data-sector={isPharma ? "pharma" : isManufacturing ? "manufacturing" : isInsurance ? "insurance" : isHealthcare ? "healthcare" : isAerospace ? "aerospace" : isGcc ? "gcc" : isEducation ? "education" : "automotive"} aria-labelledby="automotive-hero-title">

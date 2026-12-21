@@ -6,7 +6,7 @@ const capabilities = [
   {
     name: "Growth & Strategy",
     line: "Turning strategy into measurable growth.",
-    href: "/growth-transformation",
+    href: "/growth-strategy",
   },
   {
     name: "Shared Services & GCC",
@@ -26,7 +26,7 @@ const capabilities = [
   {
     name: "Business Process & Industry 4.0",
     line: "Operational excellence powers digital excellence.",
-    href: "/process-advisory",
+    href: "/business-process-industry-4-0",
   },
 ];
 

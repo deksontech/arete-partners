@@ -43,11 +43,11 @@ const menus: Record<MenuName, { intro: string; allLabel?: string; allHref?: stri
   Services: {
     intro: "Five practices, one execution system. Each one turns strategy into results you can measure.",
     items: [
-      { label: "Growth & Transformation", href: "/growth-transformation", text: "From scattered initiatives to a single growth spine", icon: "growth" },
-      { label: "Operational Excellence", href: "/operational-excellence", text: "Disciplined, data-led operations", icon: "gauge" },
-      { label: "Process Advisory", href: "/process-advisory", text: "A governed, scalable process backbone", icon: "flow" },
+      { label: "Growth & Strategy", href: "/growth-strategy", text: "From scattered initiatives to a single growth spine", icon: "growth" },
+      { label: "Tech-Enabled Transformation", href: "/tech-enabled-transformation", text: "Disciplined, data-led operations", icon: "gauge" },
+      { label: "Business Process & Industry 4.0", href: "/business-process-industry-4-0", text: "A governed, scalable process backbone", icon: "flow" },
       { label: "Service Delivery", href: "/service-delivery", text: "Consistent, experience-led delivery", icon: "service" },
-      { label: "Corporate Function Transformation", href: "/corporate-function", text: "An integrated corporate backbone", icon: "building" },
+      { label: "Shared Services & GCC", href: "/shared-services-gcc", text: "An integrated corporate backbone", icon: "building" },
     ],
   },
   Industries: {

@@ -133,6 +133,14 @@ const partnerValues = [
 ] as const;
 
 /* Simple line icons for the four partner values (replacing unicode glyphs). */
+/** One icon per reason, in order: strategy + execution, regulated / sector understanding, tech + people, methodologies. */
+const reasonIcons: ReactNode[] = [
+  <svg key="strategy" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5" /><path d="m15 5 3-3 3 3" /></svg>,
+  <svg key="regulated" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2.8h6V4" /><path d="m8.5 13 2.5 2.5 4.5-5" /></svg>,
+  <svg key="tech-human" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /><circle cx="12" cy="9" r="2" /><path d="M8.5 13.5c.8-1.3 2-2 3.5-2s2.7.7 3.5 2" /></svg>,
+  <svg key="method" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9" /><path d="M4 12A8 8 0 0 1 18.3 7.1" /><path d="M18.5 3v4.2h-4.2" /><path d="M5.5 21v-4.2h4.2" /></svg>,
+];
+
 const valueIcons: ReactNode[] = [
   <svg key="impact" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="m12 12 7-7M16 5h3v3" /></svg>,
   <svg key="senior" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5" /><path d="M5 20c0-4 3-7 7-7s7 3 7 7" /><path d="m15.5 4 1.5-1.5L18.5 4" /></svg>,
@@ -225,10 +233,10 @@ export default function PharmaHelpShowcase({ content, isPharma = false, leadImag
         </header>
 
         <div className={styles.reasons}>
-          {showcaseReasons.map(([title, body]) => (
+          {showcaseReasons.map(([title, body], index) => (
             <article key={title}>
               <span className={styles.check} aria-hidden="true">
-                <svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7" /></svg>
+                {reasonIcons[index] ?? <svg viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7" /></svg>}
               </span>
               <div>
                 <h3>{title}</h3>

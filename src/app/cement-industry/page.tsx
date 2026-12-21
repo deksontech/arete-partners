@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { IndustryRail } from "@/components/IndustryDirectionPage";
 import { CementIcon } from "./CementIcon";
 import { agenda, challenges, differentiators, enablers, priorities, steps, valueChain } from "./content";
 import { ServiceExplorer } from "./ServiceExplorer";
@@ -25,8 +24,6 @@ function Arrow() {
 export default function CementIndustryPage() {
   return (
     <div className={styles.page}>
-      <IndustryRail route="/cement-industry" />
-
       {/* ---------- Hero ---------- */}
       <section className={styles.hero} aria-labelledby="cement-title">
         <div className={styles.heroMedia} aria-hidden="true">

@@ -46,7 +46,7 @@ const offerings = [
     detail: "We help you define where to play and how to win — then translate strategy into executable roadmaps that deliver sustainable, profitable growth.",
     bullets: ["Sales Growth Strategy & Execution", "Market Expansion & Entry Planning", "Strategic Partnerships & Alliances", "M&A Integration Support"],
     outcomes: ["↑ Revenue & Profit Uplift", "↓ Time-to-Value", "↑ EBITDA Increase"],
-    href: "/growth-transformation",
+    href: "/growth-strategy",
   },
   {
     title: "Shared Services & GCC",
@@ -82,7 +82,7 @@ const offerings = [
     detail: "We redesign end-to-end processes and operating models to eliminate waste, reduce cost and embed sustainable operational performance.",
     bullets: ["Lean Transformation", "Process Re-engineering & Standardisation", "Target Operating Model (TOM) Design", "Cost Optimisation & Waste Reduction"],
     outcomes: ["↑ Process Productivity", "↓ Cycle Time", "↓ Operating Cost"],
-    href: "/process-advisory",
+    href: "/business-process-industry-4-0",
   },
 ];
 

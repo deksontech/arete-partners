@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
+import { OfficeMap } from "@/components/OfficeMap";
 import { contactUs } from "@/content/live/contactUs";
 
 export const metadata: Metadata = {
@@ -31,6 +32,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <OfficeMap />
 
     </div>
   );

@@ -133,11 +133,6 @@ export default function CareerPage() {
               A place to grow fast, do real work, and <em>stay grounded.</em>
             </h2>
           </header>
-          <nav className={styles.chips} aria-label="Life at Arete Partners">
-            {life.map((item) => (
-              <a href={`#${item.id}`} key={item.id}>{item.chip}</a>
-            ))}
-          </nav>
           <div className={styles.life}>
             {life.map((item) => (
               <article className={styles.lifeCard} id={item.id} key={item.id}>
@@ -174,7 +169,7 @@ export default function CareerPage() {
               </div>
             ))}
           </dl>
-          <p className={styles.note}>
+          <p className={`${styles.note} ${styles.noteOneLine}`}>
             These are the principles that shape how we think, decide, and deliver — with clients, with each other, and in the way we grow the firm.
           </p>
         </div>
@@ -189,15 +184,22 @@ export default function CareerPage() {
               Where you can <em>grow with us.</em>
             </h2>
           </header>
-          <div className={styles.paths}>
-            {pathways.map((item) => (
-              <article className={styles.path} key={item.title}>
-                <div className={styles.pathMedia}>
-                  <Image alt="" fill sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" src={item.image} />
+          {/* Expanding photo accordion: one pathway open at a time (the first by default, then whichever is hovered or
+              focused); the others fold into slim coloured strips with their names running up the side. Phones stack them. */}
+          <div className={styles.pathAccordion}>
+            {pathways.map((item, index) => (
+              <article className={styles.pathPanel} key={item.title} tabIndex={0} aria-labelledby={`pathway-${index}`}>
+                <Image alt="" className={styles.pathPhoto} fill sizes="(max-width: 860px) 100vw, 60vw" src={item.image} />
+                <span className={styles.pathShade} aria-hidden="true" />
+                <div className={styles.pathStrip} aria-hidden="true">
+                  <span className={styles.pathNo}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.pathStripTitle}>{item.title}</span>
+                  <CareerIcon className={styles.pathStripIcon} name={item.icon} />
                 </div>
-                <div className={styles.pathBody}>
-                  <CareerIcon className={styles.pathIcon} name={item.icon} />
-                  <h3>{item.title}</h3>
+                <div className={styles.pathContent}>
+                  <span className={styles.pathBadge}><CareerIcon className={styles.pathIcon} name={item.icon} /></span>
+                  <span className={styles.pathCount}>{String(index + 1).padStart(2, "0")} / {String(pathways.length).padStart(2, "0")}</span>
+                  <h3 id={`pathway-${index}`}>{item.title}</h3>
                   <p>{item.body}</p>
                   <ul aria-label={`${item.title} focus areas`}>
                     {item.tags.map((tag) => <li key={tag}>{tag}</li>)}

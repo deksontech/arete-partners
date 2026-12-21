@@ -1228,3 +1228,105 @@
   .inputs li + li { border-top-color: rgb(2 12 79 / 0.1); }
 }
 @media (max-width: 760px) { .opening { padding-bottom: 56px !important; } }
+
+/* ---------- Principles as a chevron model (Dec 21) ----------
+   Five arrows that fit into one another, navy → plum → gold; number, icon and title on the arrow,
+   the full description underneath. On phones the arrows stack and point down. */
+.chevronModel {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chevronModel li { display: grid; grid-template-rows: auto 1fr; gap: 18px; margin: 0 0 0 -10px; padding: 0; }
+.chevronModel li:first-child { margin-left: 0; }
+.chevron {
+  --chev-bg: var(--navy);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+  min-height: 108px;
+  padding: 18px 40px 18px 36px;
+  color: #fff;
+  background: var(--chev-bg);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%);
+}
+.chevronModel li:first-child .chevron { padding-left: 24px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); border-radius: 14px 0 0 14px; }
+.chevronModel li:nth-child(2) .chevron { --chev-bg: #2b0f5e; }
+.chevronModel li:nth-child(3) .chevron { --chev-bg: #6a1670; }
+.chevronModel li:nth-child(4) .chevron { --chev-bg: var(--plum); }
+.chevronModel li:last-child .chevron { --chev-bg: var(--gold); color: var(--navy); }
+.chevronIcon {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  color: var(--gold);
+}
+.chevronModel li:last-child .chevronIcon { background: var(--navy); color: var(--gold); }
+.chevronIcon svg { width: 20px; height: 20px; }
+.chevronNo { color: var(--gold) !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: 0.12em !important; line-height: 1 !important; }
+.chevronModel li:last-child .chevronNo { color: var(--navy) !important; }
+.chevronModel h3 { margin: 0 !important; color: inherit !important; font-size: 16.5px !important; font-weight: 800 !important; line-height: 1.25 !important; }
+.chevronModel li:last-child h3 { color: var(--navy) !important; }
+.chevronModel p { margin: 0 !important; padding: 0 26px 0 36px; color: var(--ink) !important; font-size: 14.5px !important; line-height: 1.6 !important; }
+.chevronModel li:first-child p { padding-left: 24px; }
+
+@media (max-width: 1100px) {
+  .chevron { grid-template-columns: 1fr; padding: 14px 30px 14px 32px; row-gap: 6px; }
+  .chevronModel li:first-child .chevron { padding-left: 20px; }
+  .chevronIcon { grid-row: auto; width: 32px; height: 32px; }
+  .chevronIcon svg { width: 17px; height: 17px; }
+  .chevronModel h3 { font-size: 14px !important; hyphens: none; word-break: keep-all; }
+  .chevronModel p { padding: 0 18px 0 30px; font-size: 13.5px !important; }
+}
+@media (max-width: 860px) {
+  .chevron { grid-template-columns: auto 1fr; }
+  .chevronIcon { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .chevronModel h3 { font-size: 16px !important; }
+  .chevronModel { grid-template-columns: 1fr; gap: 0; }
+  .chevronModel li, .chevronModel li:first-child { margin: 0 0 -8px; gap: 0; }
+  .chevron, .chevronModel li:first-child .chevron {
+    min-height: 0;
+    padding: 18px 22px 30px;
+    border-radius: 0;
+    clip-path: polygon(0 0, 50% 18px, 100% 0, 100% calc(100% - 18px), 50% 100%, 0 calc(100% - 18px));
+  }
+  .chevronModel li:first-child .chevron { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 50% 100%, 0 calc(100% - 18px)); border-radius: 14px 14px 0 0; padding-top: 18px; }
+  .chevronModel li:not(:first-child) .chevron { padding-top: 32px; }
+  .chevronModel p, .chevronModel li:first-child p { padding: 14px 22px 26px; }
+}
+/* All five arrows share one height (and all five descriptions one top line): the li rows join the list's rows. */
+@media (min-width: 861px) {
+  .chevronModel { grid-template-rows: auto auto; row-gap: 18px; }
+  .chevronModel li { grid-row: span 2; grid-template-rows: subgrid; row-gap: 20px; }
+}
+
+/* Learning-to-Impact model (Dec 21): the same chevrons, six of them, under its own heading. */
+.impactModel { margin-top: 32px; }
+.impactModelIntro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 22px; }
+.impactModelIntro h3 { margin: 0 !important; color: var(--navy) !important; font-size: 22px !important; font-weight: 800 !important; }
+.impactModelIntro p { margin: 0 !important; color: var(--plum) !important; font-size: 15px !important; font-weight: 600 !important; }
+.impactModel .chevronModel { margin-top: 0; }
+@media (min-width: 861px) { .chevronModelSix { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.chevronModelSix li:nth-child(2) .chevron { --chev-bg: #1a1066; }
+.chevronModelSix li:nth-child(3) .chevron { --chev-bg: #2b0f5e; }
+.chevronModelSix li:nth-child(4) .chevron { --chev-bg: #6a1670; }
+.chevronModelSix li:nth-child(5) .chevron { --chev-bg: var(--plum); }
+@media (min-width: 1101px) {
+  .chevronModelSix .chevron { grid-template-columns: 1fr; row-gap: 6px; padding-right: 34px; }
+  .chevronModelSix .chevronIcon { grid-row: auto; width: 36px; height: 36px; }
+}
+
+/* Corporate academy journey (Dec 21): every step gets the same row height (the tallest one's), so the five dots
+   sit at an even distance from each other whether a description runs to one line or two. */
+.journey { display: grid; grid-auto-rows: 1fr; }

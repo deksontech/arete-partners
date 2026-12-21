@@ -33,16 +33,23 @@ function useDevClassNames(rules: unknown[] | undefined) {
 
 // Legacy WordPress URLs mapped to their new routes. Kept here (not in src/content) so the
 // config never depends on a content export that might be removed.
+// Sources are written without a trailing slash: Next strips it (308) before matching redirects, so a rule
+// ending in "/" never fires.
 const legacyRedirects = [
-  { source: "/contact/", destination: "/contact-us", permanent: true },
+  { source: "/contact", destination: "/contact-us", permanent: true },
   { source: "/blog", destination: "/insights", permanent: true },
-  { source: "/blog/", destination: "/insights", permanent: true },
-  { source: "/services/growth-strategy/", destination: "/growth-transformation", permanent: true },
-  { source: "/services/shared-services-gcc/", destination: "/service-delivery", permanent: true },
-  { source: "/services/tech-enabled-transformation/", destination: "/corporate-function", permanent: true },
-  { source: "/services/esg-value-creation/", destination: "/services", permanent: true },
-  { source: "/services/business-process-operational-excellence/", destination: "/operational-excellence", permanent: true },
-  { source: "/industries/pharmaceutical-sector/", destination: "/pharmaceutical-sector", permanent: true },
+  // Old WordPress service URLs, pointed straight at the renamed service pages (no double hop).
+  { source: "/services/growth-strategy", destination: "/growth-strategy", permanent: true },
+  { source: "/services/shared-services-gcc", destination: "/shared-services-gcc", permanent: true },
+  { source: "/services/tech-enabled-transformation", destination: "/tech-enabled-transformation", permanent: true },
+  { source: "/services/esg-value-creation", destination: "/#offerings", permanent: true },
+  { source: "/services/business-process-operational-excellence", destination: "/business-process-industry-4-0", permanent: true },
+  { source: "/industries/pharmaceutical-sector", destination: "/pharmaceutical-sector", permanent: true },
+  // Service pages renamed in Dec 2026: the previous URLs now redirect to the new ones.
+  { source: "/growth-transformation", destination: "/growth-strategy", permanent: true },
+  { source: "/process-advisory", destination: "/business-process-industry-4-0", permanent: true },
+  { source: "/corporate-function", destination: "/shared-services-gcc", permanent: true },
+  { source: "/operational-excellence", destination: "/tech-enabled-transformation", permanent: true },
 ];
 
 const nextConfig: NextConfig = {

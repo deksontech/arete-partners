@@ -29406,6 +29406,10 @@ html body main section.industry-hero-uniform .automotive-hero__factory:not(#_):n
 html body main section.industry-hero-uniform .automotive-hero__factory:not(#_):not(#__)::before { content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; background: linear-gradient(90deg, #020c4f 0%, rgb(2 12 79 / .94) 28%, rgb(2 12 79 / .62) 52%, rgb(2 12 79 / .12) 78%, rgb(2 12 79 / 0) 100%) !important; border: 0 !important; }
 html body main section.industry-hero-uniform .automotive-hero__factory:not(#_):not(#__)::after { display: none !important; content: none !important; }
 html body main section.industry-hero-uniform[data-sector="pharma"] .automotive-hero__factory:not(#_):not(#__) { background-image: url("/assets/industry-hero-pharma.jpg") !important; }
+/* Pharma hero photo sits 80px further right on desktop; the strip it uncovers is navy, under the dark left overlay. */
+@media (min-width: 901px) {
+  html body main section.industry-hero-uniform[data-sector="pharma"] .automotive-hero__factory:not(#_):not(#__) { background-position: calc(100% + 80px) center !important; }
+}
 html body main section.industry-hero-uniform[data-sector="manufacturing"] .automotive-hero__factory:not(#_):not(#__) { background-image: url("/assets/industry-hero-manufacturing.jpg") !important; }
 html body main section.industry-hero-uniform[data-sector="healthcare"] .automotive-hero__factory:not(#_):not(#__) { background-image: url("/assets/industry-hero-healthcare.jpg") !important; }
 html body main section.industry-hero-uniform[data-sector="insurance"] .automotive-hero__factory:not(#_):not(#__) { background-image: url("/assets/industry-hero-insurance.jpg") !important; }
@@ -29425,6 +29429,8 @@ html body main section.industry-hero-uniform .automotive-hero__kicker:not(#_):no
 html body main section.industry-hero-uniform .automotive-hero__kicker i:not(#_):not(#__) { display: none !important; }
 html body main section.industry-hero-uniform h1:not(#_):not(#__) { margin: 0 0 22px !important; padding: 0 !important; color: #fff !important; font-family: Montserrat, Arial, sans-serif !important; font-size: clamp(36px, 3.5vw, 54px) !important; font-weight: 700 !important; font-style: normal !important; line-height: 1.12 !important; letter-spacing: -.01em !important; text-shadow: 0 2px 18px rgb(2 12 79 / .45); }
 html body main section.industry-hero-uniform h1 strong:not(#_):not(#__) { display: inline !important; color: #c7a052 !important; font-family: inherit !important; font-weight: 700 !important; white-space: normal !important; }
+/* Pharma hero: the gold lines ("Through Strategy, Digital, / and Operational Excellence.") 2px smaller than the white line, at every width. */
+html body main section.industry-hero-uniform[data-sector="pharma"] h1 strong:not(#_):not(#__) { font-size: calc(1em - 2px) !important; }
 html body main section.industry-hero-uniform h1 br:not(#_):not(#__), html body main section.industry-hero-uniform .automotive-hero__lead br:not(#_):not(#__) { display: none !important; }
 html body main section.industry-hero-uniform .automotive-hero__lead:not(#_):not(#__) { max-width: 600px !important; margin: 0 0 30px !important; color: rgb(255 255 255 / .9) !important; font-family: Montserrat, Arial, sans-serif !important; font-size: 18px !important; font-weight: 400 !important; line-height: 1.65 !important; }
 html body main section.industry-hero-uniform a.automotive-hero__cta:not(#_):not(#__) { display: inline-flex !important; align-items: center; gap: 12px; width: auto !important; margin: 0 !important; padding: 16px 30px !important; border: 0 !important; border-radius: 999px !important; color: #fff !important; background: #b31d7c !important; font-family: Montserrat, Arial, sans-serif !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: .02em !important; box-shadow: 0 12px 28px rgb(179 29 124 / .35) !important; }
@@ -30095,32 +30101,32 @@ html body main .home-way-v2__belief-top--plain:not(#_) { display: block; }
 html body main .home-way-v2__belief-top p.home-way-v2__belief-quote:not(#_) {
   position: relative;
   max-width: none;
-  padding-left: 46px;
+  padding-left: 36px;
   padding-right: 34px;
   font-size: 15px !important;
 }
 html body main .home-way-v2__belief-quote .home-way-v2__q:not(#_) {
   color: #b31d7c !important;
   font-family: Georgia, "Times New Roman", serif !important;
-  font-size: 80px !important;
+  font-size: 52px !important;
   font-weight: 700 !important;
   line-height: 0 !important;
 }
 html body main .home-way-v2__belief-quote .home-way-v2__q--open:not(#_) {
   position: absolute;
-  top: 40px;
-  left: -2px;
+  top: 25px;
+  left: 0;
 }
 html body main .home-way-v2__belief-quote .home-way-v2__q--close:not(#_) {
   position: relative;
-  top: 30px;
-  margin-left: 6px;
+  top: 17px;
+  margin-left: 4px;
 }
 @media (max-width: 900px) {
-  html body main .home-way-v2__belief-top p.home-way-v2__belief-quote:not(#_) { padding-left: 38px; padding-right: 0; }
-  html body main .home-way-v2__belief-quote .home-way-v2__q:not(#_) { font-size: 64px !important; }
-  html body main .home-way-v2__belief-quote .home-way-v2__q--open:not(#_) { top: 34px; }
-  html body main .home-way-v2__belief-quote .home-way-v2__q--close:not(#_) { top: 24px; }
+  html body main .home-way-v2__belief-top p.home-way-v2__belief-quote:not(#_) { padding-left: 32px; padding-right: 0; }
+  html body main .home-way-v2__belief-quote .home-way-v2__q:not(#_) { font-size: 44px !important; }
+  html body main .home-way-v2__belief-quote .home-way-v2__q--open:not(#_) { top: 22px; }
+  html body main .home-way-v2__belief-quote .home-way-v2__q--close:not(#_) { top: 14px; }
 }
 html body main .home-way-v2__belief blockquote:not(#_) { max-width: none !important; padding-right: 34px; text-wrap: pretty; }
 @media (max-width: 900px) { html body main .home-way-v2__belief blockquote:not(#_) { padding-right: 0; } }
@@ -30471,14 +30477,16 @@ html body main .gt-cover .gt-cover__photo img:not(#_):not(#_) { display: block; 
 html body main .gt-cover .gt-cover__photo:not(#_):not(#_)::after { content: "" !important; display: block !important; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(2 12 79 / 0.25), transparent 40%); pointer-events: none; }
 @media (max-width: 760px) { html body main .gt-cover .gt-cover__photo:not(#_):not(#_) { border-radius: 16px; aspect-ratio: 16 / 10; } }
 
-/* About hero (Dec 21): new execution-room photo fitted to the hero height on the right; the left blends into the photo's own dark tone */
+/* About hero (Dec 21): the execution-room photo fills the whole hero (larger than fitting it to the 640px height), anchored right
+   and to the top so the system diagram on the screen is never cropped (any overflow comes off the bottom, under the fade);
+   the photo's own dark left side sits behind the text */
 html body main section.about-v2-hero:not(#_):not(#_) {
   background-color: #03052e !important;
-  background-size: auto 100% !important;
-  background-position: right center !important;
+  background-size: cover !important;
+  background-position: right top !important;
 }
 @media (max-width: 1100px) {
-  html body main section.about-v2-hero:not(#_):not(#_) { background-size: cover !important; background-position: 72% center !important; }
+  html body main section.about-v2-hero:not(#_):not(#_) { background-size: cover !important; background-position: 72% top !important; }
 }
 
 /* Pharma hero (Dec 21, v2): the three focus words as floating cards straddling the bottom edge of the hero */
@@ -30644,7 +30652,7 @@ html body main.growth-page.spine-colours .gx-card--signal h3:not(#_):not(#_):not
 }
 
 /* Industry "Our Services" (Dec 21, all industry pages): the six services as a honeycomb of hexagons (a nod to the six-sided rings of
-   pharma chemistry), alternating white and navy. Heading beside it on wide screens, above it on mid widths;
+   pharma chemistry), plum on the top-row ends, navy on the bottom-row ends, white in the middle. Heading beside it on wide screens, above it on mid widths;
    phones and small tablets keep the normal cards. */
 @media (min-width: 1000px) {
   html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid:not(#_):not(#_):not(#_):not(#_) { display: grid !important; grid-template-columns: repeat(3, 250px) !important; grid-auto-rows: 216px !important; gap: 0 14px !important; justify-content: center !important; padding: 0 132px 72px 0 !important; }
@@ -30655,10 +30663,12 @@ html body main.growth-page.spine-colours .gx-card--signal h3:not(#_):not(#_):not
   html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_) h3 { font-size: 16.5px !important; line-height: 1.25 !important; text-align: center !important; margin: 0 !important; }
   html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_) p { font-size: 13px !important; line-height: 1.5 !important; text-align: center !important; margin: 0 !important; }
   html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_) .industry-icon { width: 46px !important; height: 46px !important; flex: 0 0 46px !important; border-radius: 12px !important; background: #fbeef6 !important; color: #b31d7c !important; font-size: 20px !important; border: 0 !important; box-shadow: none !important; display: grid !important; place-items: center !important; }
-  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):nth-child(2n) { background: #020c4f !important; }
-  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):nth-child(2n) h3 { color: #fff !important; }
-  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):nth-child(2n) p { color: rgb(255 255 255 / .72) !important; }
-  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):nth-child(2n) .industry-icon { background: #c7a052 !important; color: #020c4f !important; }
+  /* Colours in pairs: top row plum / white / navy (1, 2, 3), bottom row navy / white / plum (4, 5, 6); 2 + 5 white come from the base rule above. */
+  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):is(:nth-child(1), :nth-child(6)) { background: #b31d7c !important; }
+  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):is(:nth-child(3), :nth-child(4)) { background: #020c4f !important; }
+  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6)) h3 { color: #fff !important; }
+  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6)) p { color: rgb(255 255 255 / .78) !important; }
+  html body main .industry-page--pharma .industry-services-showcase .industry-capability-grid > article:not(#_):not(#_):not(#_):not(#_):is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6)) .industry-icon { background: #c7a052 !important; color: #020c4f !important; }
 }
 @media (min-width: 1300px) {
   html body main .industry-page--pharma .industry-services-showcase .industry-capabilities .industry-shell:not(#_):not(#_):not(#_):not(#_) { display: grid !important; grid-template-columns: 340px minmax(0, 1fr) !important; gap: 40px !important; align-items: center !important; }
@@ -30776,3 +30786,89 @@ html body footer h2:not(#_):not(#_):not(#_)::after { content: none !important; d
 html body main .home-clean-apart-card__rule:not(#_):not(#_):not(#_),
 html body main .about-v2-cap-grid > article > i:not(#_):not(#_):not(#_),
 html body main .oe-intelligence__principles > i:not(#_):not(#_):not(#_) { display: none !important; }
+
+/* Hero titles (Dec 21): every page's main title (the page's <h1>) is 40px on tablets and desktops, whatever the page's own
+   hero styles say. Highlighted parts inside the title (strong, em, span) follow the title's size, except the Pharma gold
+   lines, which stay 2px smaller. Phones keep their own smaller sizes. Placed last with high specificity on purpose. */
+@media (min-width: 768px) {
+  html body main h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { font-size: 40px !important; line-height: 1.2 !important; }
+  html body main h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(strong, em, span, b, i) { font-size: inherit !important; line-height: inherit !important; }
+  html body main section.industry-hero-uniform[data-sector="pharma"] h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) strong { font-size: calc(1em - 2px) !important; }
+}
+
+/* About > Who We Are (Dec 21): the firm's one-line description in a box below the section (moved here from the hero). */
+html body main .about-v2-who .about-v2-who-statement:not(#_):not(#_):not(#_):not(#_):not(#_) {
+  display: block !important; max-width: none !important; margin: 48px 0 0 !important; padding: 22px 32px !important;
+  border: 1px solid #e3dcef !important; border-left: 4px solid #b31d7c !important; border-radius: 14px !important;
+  background: #fff !important; box-shadow: 0 12px 30px rgb(2 12 79 / .06) !important;
+  color: #020c4f !important; font-family: Montserrat, Arial, sans-serif !important; font-size: 17px !important; font-weight: 600 !important;
+  line-height: 1.5 !important; letter-spacing: 0 !important; text-align: center !important;
+}
+@media (min-width: 1200px) {
+  html body main .about-v2-who .about-v2-who-statement:not(#_):not(#_):not(#_):not(#_):not(#_) { white-space: nowrap !important; }
+}
+
+/* Contact Us > Our Locations (Dec 21): dotted world map with office pins (src/components/OfficeMap.tsx). */
+html body main .office-map:not(#_):not(#_) { padding: 88px 0 96px; background: linear-gradient(180deg, #fff 0%, #f6f4fb 100%); }
+html body main .office-map__head:not(#_):not(#_) { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+html body main .office-map__kicker:not(#_):not(#_):not(#_) { margin: 0 0 12px !important; color: #b31d7c !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: .14em !important; text-transform: uppercase !important; }
+html body main .office-map__head h2:not(#_):not(#_):not(#_) { margin: 0 0 14px !important; color: #020c4f !important; font-family: Montserrat, Arial, sans-serif !important; font-size: clamp(30px, 3vw, 40px) !important; font-weight: 800 !important; line-height: 1.15 !important; letter-spacing: 0 !important; }
+html body main .office-map__head h2 span:not(#_):not(#_):not(#_) { color: #c7a052 !important; }
+html body main .office-map__lead:not(#_):not(#_):not(#_) { margin: 0 !important; color: #4b5375 !important; font-size: 17px !important; line-height: 1.6 !important; }
+
+html body main .office-map__canvas:not(#_):not(#_) { position: relative; max-width: 1180px; margin: 0 auto; aspect-ratio: 1000 / 378; }
+html body main .office-map__dots:not(#_):not(#_) { display: block; width: 100%; height: 100%; max-width: none; user-select: none; }
+
+html body main .office-map__pin:not(#_):not(#_) { position: absolute; z-index: 1; display: flex; align-items: center; gap: 10px; transform: translate(-9px, -50%); white-space: nowrap; }
+html body main .office-map__pin--left:not(#_):not(#_) { flex-direction: row-reverse; transform: translate(calc(-100% + 9px), -50%); }
+html body main .office-map__pin i:not(#_):not(#_) { position: relative; flex: 0 0 18px; width: 18px; height: 18px; border: 3px solid #fff; border-radius: 50%; background: #b31d7c; box-shadow: 0 4px 12px rgb(179 29 124 / .45); }
+html body main .office-map__pin i:not(#_):not(#_)::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid rgb(179 29 124 / .5); animation: officePinPulse 2.4s ease-out infinite; }
+html body main .office-map__pin b:not(#_):not(#_) { padding: 6px 12px; border-radius: 999px; background: #020c4f; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: .02em; box-shadow: 0 8px 20px rgb(2 12 79 / .22); }
+@keyframes officePinPulse { 0% { transform: scale(.55); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body main .office-map__pin i:not(#_):not(#_)::after { animation: none; opacity: 0; } }
+
+html body main .office-map__regions:not(#_):not(#_) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 980px; margin: 44px auto 0; padding: 0; list-style: none; }
+html body main .office-map__regions li:not(#_):not(#_) { padding: 20px 24px; border: 1px solid #e3dcef; border-top: 3px solid #c7a052; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px rgb(2 12 79 / .06); text-align: center; }
+html body main .office-map__regions small:not(#_):not(#_) { display: block; margin-bottom: 6px; color: #b31d7c; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+html body main .office-map__regions strong:not(#_):not(#_) { display: block; color: #020c4f; font-size: 18px; font-weight: 800; }
+
+@media (max-width: 760px) {
+  html body main .office-map:not(#_):not(#_) { padding: 64px 0 72px; }
+  html body main .office-map__pin b:not(#_):not(#_) { display: none; }
+  html body main .office-map__pin i:not(#_):not(#_) { flex-basis: 12px; width: 12px; height: 12px; border-width: 2px; }
+  html body main .office-map__pin:not(#_):not(#_), html body main .office-map__pin--left:not(#_):not(#_) { transform: translate(-50%, -50%); }
+  html body main .office-map__regions:not(#_):not(#_) { grid-template-columns: 1fr; }
+}
+/* Our Locations: hold the text styles against the page's broader heading/paragraph rules. */
+html body main .office-map .office-map__head:not(#_):not(#_):not(#_):not(#_):not(#_) > * { text-align: center !important; margin-left: auto !important; margin-right: auto !important; max-width: none !important; }
+html body main .office-map .office-map__head h2 span:not(#_):not(#_):not(#_):not(#_):not(#_) { display: inline !important; font-size: inherit !important; font-weight: inherit !important; line-height: inherit !important; letter-spacing: inherit !important; text-transform: none !important; color: #c7a052 !important; }
+html body main .office-map .office-map__regions li:not(#_):not(#_):not(#_):not(#_):not(#_) { text-align: center !important; }
+html body main .office-map .office-map__regions small:not(#_):not(#_):not(#_):not(#_):not(#_) { display: block !important; margin: 0 0 6px !important; color: #b31d7c !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
+html body main .office-map .office-map__regions strong:not(#_):not(#_):not(#_):not(#_):not(#_) { display: block !important; color: #020c4f !important; font-size: 18px !important; font-weight: 800 !important; }
+
+/* Growth spine (all pages using it): the two column headers line up exactly with the cards below
+   (same 72px middle gap as .gx-row, instead of the older 128px) — Dec 21 */
+@media (min-width: 901px) {
+  html body main.growth-page .gx-map__heads:not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) !important; }
+}
+
+/* Industry challenge band: each value is a small grid; the icon sits in a fixed square centred on the title's line,
+   the description runs underneath the title (Dec 21) */
+html body main .pharma-challenge-band .pharma-challenge-value:not(#_):not(#_) {
+  display: grid !important;
+  grid-template-columns: 32px minmax(0, 1fr) !important;
+  grid-template-rows: auto 1fr !important;
+  column-gap: 14px !important;
+  row-gap: 8px !important;
+  align-items: start !important;
+  align-content: center !important;
+  align-self: stretch;
+}
+html body main .pharma-challenge-band .pharma-challenge-value > div:not(#_):not(#_) { display: contents !important; }
+html body main .pharma-challenge-band .pharma-challenge-value > span:not(#_):not(#_) {
+  grid-column: 1; grid-row: 1; align-self: center !important;
+  width: 32px; height: 32px; display: grid !important; place-items: center !important;
+  font-size: 28px !important; line-height: 1 !important;
+}
+html body main .pharma-challenge-band .pharma-challenge-value div b:not(#_):not(#_) { grid-column: 2; grid-row: 1; align-self: center !important; margin: 0 !important; line-height: 1.3 !important; }
+html body main .pharma-challenge-band .pharma-challenge-value div p:not(#_):not(#_) { grid-column: 2; grid-row: 2; }

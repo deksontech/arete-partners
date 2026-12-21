@@ -449,7 +449,7 @@
 }
 
 /* Why Partner With Us — bento layout (Dec 21). One grid: a large photo card carrying "A New Partner Focused on
-   Impact", the four reasons as mixed white / navy / pink tiles beside it, the four values as tiles below. */
+   Impact", the four reasons as plum / white / navy / gold tiles beside it, the four values as tiles below. */
 @media (min-width: 761px) {
   .why .inner:not(#_):not(#_):not(#_) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
   .why .head:not(#_):not(#_):not(#_), .why .foot:not(#_):not(#_):not(#_) { grid-column: 1 / -1 !important; }
@@ -459,13 +459,20 @@
   .why .valuesLead p:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / .82) !important; font-size: 16px !important; line-height: 1.6 !important; max-width: 520px; margin: 0 !important; }
   .why .reasons > article:not(#_):not(#_):not(#_) { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; margin: 0 !important; padding: 26px !important; background: #fff !important; border: 1px solid #e6dff0 !important; border-radius: 22px !important; box-shadow: 0 10px 26px rgb(2 12 79 / .05) !important; }
   .why .reasons > article:not(#_):not(#_):not(#_)::before, .why .reasons > article:not(#_):not(#_):not(#_)::after { content: none !important; display: none !important; }
-  .why .reasons > article:nth-child(2):not(#_):not(#_):not(#_) { background: #020c4f !important; border-color: #020c4f !important; }
-  .why .reasons > article:nth-child(2) h3:not(#_):not(#_):not(#_) { color: #fff !important; }
-  .why .reasons > article:nth-child(2) p:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / .72) !important; }
-  .why .reasons > article:nth-child(3):not(#_):not(#_):not(#_) { background: #fbeef6 !important; border-color: #f3d6e8 !important; }
+  /* Reason tiles in reading order: plum, white, navy, gold (Dec 21) */
+  .why .reasons > article:nth-child(1):not(#_):not(#_):not(#_) { background: #b31d7c !important; border-color: #b31d7c !important; }
+  .why .reasons > article:nth-child(3):not(#_):not(#_):not(#_) { background: #020c4f !important; border-color: #020c4f !important; }
+  .why .reasons > article:nth-child(4):not(#_):not(#_):not(#_) { background: #c7a052 !important; border-color: #c7a052 !important; }
+  .why .reasons > article:is(:nth-child(1), :nth-child(3)) h3:not(#_):not(#_):not(#_) { color: #fff !important; }
+  .why .reasons > article:is(:nth-child(1), :nth-child(3)) p:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / .8) !important; }
+  .why .reasons > article:nth-child(4) h3:not(#_):not(#_):not(#_) { color: #fff !important; }
+  .why .reasons > article:nth-child(4) p:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / .9) !important; }
   .why .reasons h3:not(#_):not(#_):not(#_) { font-size: 19px !important; line-height: 1.3 !important; margin: 0 0 6px !important; white-space: normal !important; }
   .why .reasons p:not(#_):not(#_):not(#_) { margin: 0 !important; }
   .why .check:not(#_):not(#_):not(#_) { width: 44px !important; height: 44px !important; border-radius: 12px !important; background: #c7a052 !important; color: #020c4f !important; display: grid !important; place-items: center !important; box-shadow: none !important; }
+  .why .reasons > article:nth-child(4) .check:not(#_):not(#_):not(#_) { background: #020c4f !important; }
+  .why .reasons > article:nth-child(4) .check svg:not(#_):not(#_):not(#_) { stroke: #c7a052 !important; }
+  .why .check svg:not(#_):not(#_):not(#_) { stroke-width: 1.9 !important; }
   .why .values > article:not(#_):not(#_):not(#_) { margin: 0 !important; padding: 24px !important; background: #fff !important; border: 1px solid #e6dff0 !important; border-radius: 22px !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
   .why .values > article:not(#_):not(#_):not(#_)::before, .why .values > article:not(#_):not(#_):not(#_)::after { content: none !important; display: none !important; }
   .why .foot:not(#_):not(#_):not(#_) { margin-top: 12px !important; }
@@ -501,3 +508,26 @@
 }
 /* No rule after the "Why Partner With Us" and "Next Steps" labels either (Dec 21). */
 .why .kicker:not(#_):not(#_):not(#_)::after, .next .nextKicker:not(#_):not(#_):not(#_)::after { content: none !important; display: none !important; }
+
+/* How we work (Dec 21, v2): zig-zag timeline. Step 02's title, text and tag sit above the line, 01 and 03 below it;
+   the three numbers stay on one line, which now runs the full width of the content. The list is one grid
+   (rows: 02 above x3, numbers, 01/03 below x3), with each li flattened into it. */
+@media (min-width: 761px) {
+  .work .steps:not(#_):not(#_):not(#_) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: auto auto auto 64px auto auto auto !important; column-gap: 36px !important; row-gap: 0 !important; }
+  .work .steps:not(#_):not(#_):not(#_)::before { top: auto !important; left: 0 !important; right: 0 !important; grid-row: 4; align-self: center; position: relative !important; grid-column: 1 / -1; z-index: 0; background: linear-gradient(90deg, rgb(179 29 124 / 0), var(--plum) 12%, var(--gold) 88%, rgb(199 160 82 / 0)) !important; }
+  .work .steps li:not(#_):not(#_):not(#_) { display: contents !important; }
+  .work .steps li > *:not(#_):not(#_):not(#_) { justify-self: center !important; text-align: center !important; }
+  .work .steps li .stepNo:not(#_):not(#_):not(#_) { grid-row: 4 !important; margin: 0 !important; position: relative; z-index: 1; }
+  .work .steps li:nth-child(1) > *:not(#_):not(#_):not(#_) { grid-column: 1 !important; }
+  .work .steps li:nth-child(2) > *:not(#_):not(#_):not(#_) { grid-column: 2 !important; }
+  .work .steps li:nth-child(3) > *:not(#_):not(#_):not(#_) { grid-column: 3 !important; }
+  /* below the line: 01 and 03 */
+  .work .steps li:not(:nth-child(2)) h3:not(#_):not(#_):not(#_) { grid-row: 5 !important; margin-top: 26px !important; }
+  .work .steps li:not(:nth-child(2)) p:not(#_):not(#_):not(#_) { grid-row: 6 !important; margin-top: 10px !important; }
+  .work .steps li:not(:nth-child(2)) .tag:not(#_):not(#_):not(#_) { grid-row: 7 !important; margin-top: 16px !important; }
+  /* above the line: 02, with room to run wider than its column */
+  .work .steps li:nth-child(2) h3:not(#_):not(#_):not(#_) { grid-row: 1 !important; margin-top: 18px !important; }
+  .work .steps li:nth-child(2) p:not(#_):not(#_):not(#_) { grid-row: 2 !important; margin-top: 10px !important; }
+  .work .steps li:nth-child(2) .tag:not(#_):not(#_):not(#_) { grid-row: 3 !important; margin: 16px 0 26px !important; }
+  .work .steps li:nth-child(2) :is(h3, p):not(#_):not(#_):not(#_) { grid-column: 1 / -1 !important; max-width: 560px; }
+}

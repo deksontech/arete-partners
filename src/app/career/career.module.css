@@ -668,3 +668,184 @@
 
 .pathFoot .note { flex: 1 1 520px; max-width: 760px; }
 .pathFoot .traits { margin-top: 36px; }
+
+/* Life at Arete Partners (Dec 21): colour bento on the navy band — plum, white, gold, white, plum — instead of five
+   navy cards; the pill row is gone (each card already carries its label). */
+.page .life .lifeCard:not(#_):not(#_):not(#_) { border: 0; box-shadow: 0 18px 40px rgb(0 0 0 / 0.22); }
+.page .life .lifeCard:is(:nth-child(1), :nth-child(5)):not(#_):not(#_):not(#_) { background: linear-gradient(150deg, #c4268a 0%, #b31d7c 55%, #8f1663 100%); }
+.page .life .lifeCard:is(:nth-child(2), :nth-child(4)):not(#_):not(#_):not(#_) { background: #fff; }
+.page .life .lifeCard:nth-child(3):not(#_):not(#_):not(#_) { background: linear-gradient(150deg, #d3b066 0%, #c7a052 55%, #ad8840 100%); }
+.page .life .lifeCard:hover:not(#_):not(#_):not(#_), .page .life .lifeCard:target:not(#_):not(#_):not(#_) { transform: translateY(-4px); box-shadow: 0 24px 48px rgb(0 0 0 / 0.3); }
+
+/* plum cards: white text, gold label, white icon with gold accent */
+.page .life .lifeCard:is(:nth-child(1), :nth-child(5)) .lifeTag:not(#_):not(#_):not(#_) { color: #f1dca8 !important; }
+.page .life .lifeCard:is(:nth-child(1), :nth-child(5)) .lifeIcon [data-accent]:not(#_):not(#_):not(#_) { stroke: #f1dca8; }
+/* white cards: navy text, plum label, navy icon */
+.page .life .lifeCard:is(:nth-child(2), :nth-child(4)) h3:not(#_):not(#_):not(#_) { color: var(--navy) !important; }
+.page .life .lifeCard:is(:nth-child(2), :nth-child(4)) p:not(#_):not(#_):not(#_) { color: #3d4166 !important; }
+.page .life .lifeCard:is(:nth-child(2), :nth-child(4)) .lifeTag:not(#_):not(#_):not(#_) { color: var(--plum) !important; }
+.page .life .lifeCard:is(:nth-child(2), :nth-child(4)) .lifeIcon:not(#_):not(#_):not(#_) { stroke: var(--navy); }
+/* gold card: white text, navy label, white icon with navy accent */
+.page .life .lifeCard:nth-child(3) p:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / 0.92) !important; }
+.page .life .lifeCard:nth-child(3) .lifeTag:not(#_):not(#_):not(#_) { color: var(--navy) !important; }
+.page .life .lifeCard:nth-child(3) .lifeIcon [data-accent]:not(#_):not(#_):not(#_) { stroke: var(--navy); }
+
+/* Values closing line on one line wherever the content width allows it (Dec 21); narrower screens wrap as before. */
+.page .noteOneLine:not(#_):not(#_) { max-width: none; }
+@media (min-width: 1280px) { .page .noteOneLine:not(#_):not(#_) { white-space: nowrap; font-size: 16px !important; } }
+@media (min-width: 1440px) { .page .noteOneLine:not(#_):not(#_) { font-size: 17px !important; } }
+
+/* ---------- Career pathways: expanding photo accordion (Dec 21) ----------
+   Six photo panels in a row. One is open (the first by default, or the one hovered / focused): its photo fills it
+   with the icon, title, description and tags over a dark fade. The rest fold to slim strips tinted in brand colours,
+   number at the top, name running up the side, icon at the foot. */
+.pathAccordion {
+  --open: 4.2;
+  display: flex;
+  gap: 12px;
+  height: 540px;
+}
+.pathPanel {
+  --tint: rgb(2 12 79 / 0.82);
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--navy);
+  box-shadow: 0 18px 40px rgb(2 12 79 / 0.14);
+  cursor: pointer;
+  outline: none;
+  transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.pathPanel:nth-child(2) { --tint: rgb(43 15 94 / 0.84); }
+.pathPanel:nth-child(3) { --tint: rgb(106 22 112 / 0.84); }
+.pathPanel:nth-child(4) { --tint: rgb(179 29 124 / 0.84); }
+.pathPanel:nth-child(5) { --tint: rgb(143 22 99 / 0.86); }
+.pathPanel:nth-child(6) { --tint: rgb(173 136 64 / 0.88); }
+
+/* which panel is open */
+.pathAccordion:not(:hover):not(:focus-within) .pathPanel:first-child,
+.pathPanel:hover,
+.pathPanel:focus-within { flex-grow: var(--open); }
+.pathPanel:focus-visible { box-shadow: 0 0 0 3px var(--gold), 0 18px 40px rgb(2 12 79 / 0.14); }
+
+.pathPhoto { object-fit: cover; transform: scale(1.06); transition: transform 1.2s ease; }
+.pathShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--tint), var(--tint));
+  transition: opacity 0.5s ease, background 0.5s ease;
+}
+
+/* collapsed strip */
+.pathStrip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0 24px;
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+.page .pathNo { color: var(--gold) !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: 0.12em; }
+.pathPanel:nth-child(6) .pathNo { color: #fff !important; }
+.page .pathStripTitle {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #fff !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.page .pathStripIcon { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.page .pathStripIcon [data-accent] { stroke: var(--gold); }
+
+/* open content */
+.pathContent {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(560px, 100%);
+  min-width: 420px;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 36px 40px 38px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.35s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.pathBadge { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 50%; background: #fff; box-shadow: 0 10px 24px rgb(0 0 0 / 0.2); }
+.page .pathBadge .pathIcon:not(#_) { width: 30px; height: 30px; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.page .pathCount { color: var(--gold) !important; font-size: 12.5px !important; font-weight: 800 !important; letter-spacing: 0.14em; }
+.page .pathContent h3 { margin: 0 !important; color: #fff !important; font-size: 30px !important; font-weight: 800 !important; line-height: 1.15 !important; }
+.page .pathContent p { margin: 0 !important; max-width: 460px; color: rgb(255 255 255 / 0.88) !important; font-size: 16px !important; line-height: 1.6 !important; }
+.pathContent ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.page .pathContent li {
+  padding: 7px 14px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  backdrop-filter: blur(6px);
+}
+
+/* open state visuals */
+.pathAccordion:not(:hover):not(:focus-within) .pathPanel:first-child .pathPhoto,
+.pathPanel:hover .pathPhoto,
+.pathPanel:focus-within .pathPhoto { transform: scale(1); }
+.pathAccordion:not(:hover):not(:focus-within) .pathPanel:first-child .pathShade,
+.pathPanel:hover .pathShade,
+.pathPanel:focus-within .pathShade { background: linear-gradient(180deg, rgb(2 12 79 / 0) 20%, rgb(2 12 79 / 0.55) 55%, rgb(2 12 79 / 0.95) 100%); }
+.pathAccordion:not(:hover):not(:focus-within) .pathPanel:first-child .pathStrip,
+.pathPanel:hover .pathStrip,
+.pathPanel:focus-within .pathStrip { opacity: 0; }
+.pathAccordion:not(:hover):not(:focus-within) .pathPanel:first-child .pathContent,
+.pathPanel:hover .pathContent,
+.pathPanel:focus-within .pathContent { opacity: 1; transform: none; transition-delay: 0.18s; pointer-events: auto; }
+
+@media (max-width: 1100px) {
+  .pathAccordion { height: 500px; gap: 8px; --open: 5; }
+  .pathContent { min-width: 360px; padding: 28px; }
+  .page .pathContent h3 { font-size: 24px !important; }
+  .page .pathStripTitle { font-size: 15px !important; }
+}
+
+/* phones and small tablets: every pathway open, stacked as photo cards */
+@media (max-width: 860px) {
+  .pathAccordion { flex-direction: column; height: auto; gap: 14px; }
+  .pathPanel, .pathPanel:hover, .pathPanel:focus-within { flex: none; min-height: 380px; cursor: default; }
+  .pathStrip { display: none; }
+  .pathPhoto { transform: none; }
+  .pathShade, .pathAccordion .pathPanel .pathShade { background: linear-gradient(180deg, rgb(2 12 79 / 0.1) 0%, rgb(2 12 79 / 0.6) 45%, rgb(2 12 79 / 0.95) 100%) !important; }
+  .pathContent, .pathAccordion .pathPanel .pathContent { position: relative; min-width: 0; width: 100%; min-height: 380px; align-content: end; padding: 26px 22px; opacity: 1; transform: none; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pathPanel, .pathPhoto, .pathContent, .pathStrip, .pathShade { transition: none; }
+}
+/* cross-fade order: a closing panel's text leaves first, then its strip label returns */
+.pathStrip { transition: opacity 0.3s ease 0.3s; }
+.pathContent { transition: opacity 0.2s ease, transform 0.5s ease; }
+.pathAccordion:not(:hover):not(:focus-within) .pathPanel:first-child .pathStrip,
+.pathPanel:hover .pathStrip,
+.pathPanel:focus-within .pathStrip { transition-delay: 0s; transition-duration: 0.15s; }
+
+/* Closing band (Dec 21, v2): keeps its navy artwork, but as a rounded panel inset from the page edges with white
+   space below it, so it reads as its own block instead of running straight into the navy footer. */
+.page .journey:not(#_):not(#_) {
+  width: calc(100% - 96px);
+  max-width: 1560px;
+  margin: 24px auto 88px;
+  border-radius: 32px;
+  box-shadow: 0 30px 70px rgb(2 12 79 / 0.22);
+}
+@media (max-width: 760px) {
+  .page .journey:not(#_):not(#_) { width: calc(100% - 32px); margin: 16px auto 48px; border-radius: 22px; }
+}

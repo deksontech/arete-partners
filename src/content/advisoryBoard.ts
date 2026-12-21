@@ -35,6 +35,9 @@ export type Advisor = {
   email?: string;
   linkedin?: string;
   industries: Industry[];
+  /** Optional wording to show for an industry on this advisor's card and profile (the filter and links still use the
+   *  industry itself), e.g. { Insurance: "Banking, Financial Services and Insurance (BFSI)" }. */
+  industryLabels?: Partial<Record<Industry, string>>;
   services: Service[];
   /** One line for the Advisory Board card. */
   summary: string;
@@ -64,7 +67,7 @@ export const advisors: Advisor[] = [
     photoAlt: "Portrait of Anil Kumar Dwivedi",
     email: "info@aretepartners.com",
     industries: ["Manufacturing", "Global Capability Centers"],
-    services: ["Operational Excellence", "Process Advisory"],
+    services: ["Tech-Enabled Transformation", "Business Process & Industry 4.0"],
     summary:
       "29+ years in business excellence, Lean Six Sigma, risk management and process improvement across manufacturing, IT / ITES and telecom.",
     focus: ["Lean Six Sigma", "Quality management systems", "Business transformation"],
@@ -138,7 +141,7 @@ export const advisors: Advisor[] = [
     photoAlt: "Portrait of Sandeep Kumar Srivastava",
     email: "info@aretepartners.com",
     industries: ["Manufacturing", "Global Capability Centers", "Insurance"],
-    services: ["Growth & Transformation", "Operational Excellence", "Process Advisory"],
+    services: ["Growth & Strategy", "Tech-Enabled Transformation", "Business Process & Industry 4.0"],
     summary:
       "25+ years driving enterprise transformation, strategic programme delivery and business excellence across manufacturing, KPO and BFSI.",
     focus: ["Enterprise transformation", "Strategic PMO & governance", "Lean Six Sigma"],
@@ -227,7 +230,8 @@ export const advisors: Advisor[] = [
     email: "info@aretepartners.com",
     linkedin: "https://www.linkedin.com/in/anandactedge",
     industries: ["Insurance"],
-    services: ["Corporate Function Transformation", "Process Advisory"],
+    industryLabels: { Insurance: "Banking, Financial Services and Insurance (BFSI)" },
+    services: ["Shared Services & GCC", "Business Process & Industry 4.0"],
     summary:
       "Consulting actuary with 22+ years across Asian insurance markets, including seven years in regional leadership roles.",
     focus: ["IFRS 17 & financial reporting", "Pricing & product development", "Capital & risk management"],

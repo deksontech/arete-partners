@@ -4,9 +4,9 @@ import { SITE_URL as siteUrl } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const docxRoutes = [
-    "/process-advisory",
-    "/operational-excellence",
-    "/corporate-function",
+    "/business-process-industry-4-0",
+    "/tech-enabled-transformation",
+    "/shared-services-gcc",
     "/service-delivery",
     "/industrial-manufacturing-sector",
     "/healthcare",

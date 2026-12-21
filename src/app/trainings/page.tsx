@@ -362,15 +362,20 @@ export default function TrainingsPage() {
             </figure>
           </div>
 
-          <div className={styles.principles}>
+          {/* The five principles as a model: five connected chevrons (navy → plum → gold), each carrying its number,
+              icon and title, with the full description underneath. */}
+          <ol className={styles.chevronModel} aria-label="Five principles behind every Arete Academy programme">
             {differenceCards.map(([title, text], index) => (
-              <article key={title}>
-                <span className={styles.iconGold}><TrainingIcon name={principleIcons[index] ?? "star"} /></span>
-                <h3>{title}</h3>
+              <li key={title}>
+                <div className={styles.chevron}>
+                  <span className={styles.chevronIcon}><TrainingIcon name={principleIcons[index] ?? "star"} /></span>
+                  <span className={styles.chevronNo}>{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                </div>
                 <p>{text}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
 
           <blockquote className={styles.quote}>
             <span className={styles.quoteIcon}><TrainingIcon name="star" /></span>
@@ -392,16 +397,20 @@ export default function TrainingsPage() {
             programmes={signatureProgrammes.map(({ title, subtitle, themes, school, duration }) => ({ title, subtitle, themes, school, duration }))}
           />
 
-          <div className={styles.model}>
-            <div className={styles.modelIntro}>
+          {/* The six stages as the same connected-chevron model as the principles above. */}
+          <div className={styles.impactModel}>
+            <div className={styles.impactModelIntro}>
               <h3>The Arête Learning-to-Impact Model</h3>
               <p>More than learning. A clear path to transformation.</p>
             </div>
-            <ol className={styles.modelSteps}>
-              {impactModel.map(([icon, title, text]) => (
+            <ol className={`${styles.chevronModel} ${styles.chevronModelSix}`} aria-label="The Arête Learning-to-Impact Model">
+              {impactModel.map(([icon, title, text], index) => (
                 <li key={title}>
-                  <span className={styles.iconGold}><TrainingIcon name={icon} /></span>
-                  <strong>{title}</strong>
+                  <div className={styles.chevron}>
+                    <span className={styles.chevronIcon}><TrainingIcon name={icon} /></span>
+                    <span className={styles.chevronNo}>{String(index + 1).padStart(2, "0")}</span>
+                    <h3>{title}</h3>
+                  </div>
                   <p>{text}</p>
                 </li>
               ))}

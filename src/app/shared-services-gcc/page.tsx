@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ServiceDirectionPage, serviceDirectionPages } from "@/components/ServiceDirectionPage";
 
 export const metadata: Metadata = {
-  title: "Corporate Function",
-  description: "Corporate Function",
-  alternates: { canonical: "/corporate-function" },
+  title: "Shared Services & GCC",
+  description: "Shared Services & GCC",
+  alternates: { canonical: "/shared-services-gcc" },
 };
 
 export default function CorporateFunctionPage() {

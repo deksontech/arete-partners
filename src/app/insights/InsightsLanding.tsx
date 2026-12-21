@@ -34,15 +34,6 @@ const areteNews = [
   { date: "May 15, 2026", title: "Startup Funding Exits Evolve as Investors Demand Profitability Discipline" },
 ];
 
-const leaders = [
-  { name: "Nirav Patel", role: "Partner, Accounting & Reporting Consulting | Mumbai, India" },
-  { name: "Shabara Hakim", role: "Partner, Clients & Markets | Mumbai, India" },
-  { name: "Dimple Mehrotra", role: "Associate Partner, Enabling Functions | Gurugram, India" },
-  { name: "Mohit Banga", role: "Chief Financial Officer | Bengaluru, India" },
-  { name: "Stefania DeMarco", role: "Managing Director, Clients & Markets | New York, USA" },
-  { name: "Tanya Tandon", role: "Director, Clients & Markets | Gurugram, India" },
-];
-
 const allArticles = [...latestInsights, ...publications, ...newsletters];
 
 function ArrowIcon({ className }: { className?: string }) {
@@ -356,26 +347,6 @@ export function InsightsLanding() {
             </section>
             ) : null}
 
-            <section className={styles.section}>
-              <SectionHeading eyebrow="OUR PEOPLE" title="Our Leaders" />
-              <div className={styles.leaders}>
-                {leaders.map((leader) => (
-                  <article className={styles.leader} key={leader.name}>
-                    <span aria-hidden="true" className={styles.initials}>
-                      {leader.name
-                        .split(" ")
-                        .map((part) => part[0])
-                        .join("")
-                        .slice(0, 2)}
-                    </span>
-                    <div>
-                      <h3>{leader.name}</h3>
-                      <p>{leader.role}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
           </>
         )}
       </div>

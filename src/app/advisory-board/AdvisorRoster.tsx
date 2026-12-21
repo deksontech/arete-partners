@@ -91,7 +91,7 @@ export function AdvisorRoster({ advisors }: { advisors: Advisor[] }) {
                 </Link>
 
                 <div className={styles.dossierId}>
-                  <p className={styles.dossierIndustries}>{advisor.industries.join("  /  ")}</p>
+                  <p className={styles.dossierIndustries}>{advisor.industries.map((item) => advisor.industryLabels?.[item] ?? item).join("  /  ")}</p>
                   <h2 className={styles.dossierName}>
                     <Link href={href}>{advisor.name}</Link>
                   </h2>

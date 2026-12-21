@@ -4,12 +4,12 @@
 export const growthTransformation = {
   "key": "growthTransformation",
   "name": "Growth & Transformation",
-  "route": "/growth-transformation",
-  "url": "/growth-transformation/",
+  "route": "/growth-strategy",
+  "url": "/growth-strategy/",
   "image": "/assets/banner-new.jpg",
   "start": "From scattered initiatives to a single growth & transformation spine",
-  "currentUrl": "/growth-transformation/",
-  "title": "Growth & Transformation",
+  "currentUrl": "/growth-strategy/",
+  "title": "Growth & Strategy",
   "description": "From scattered initiatives to a single growth & transformation spine",
   "lines": [
     "Skip to content",

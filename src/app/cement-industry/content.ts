@@ -115,7 +115,7 @@ export const services: {
       "Strategic planning and execution governance.",
     ],
     outcomes: "Improved market positioning, profitable growth, better capital productivity and stronger competitive advantage.",
-    href: "/growth-transformation",
+    href: "/growth-strategy",
   },
   {
     icon: "gear",
@@ -138,7 +138,7 @@ export const services: {
       "Enterprise-wide cost optimisation and waste elimination.",
     ],
     outcomes: "Lower cost per tonne, improved asset utilisation, higher productivity, reduced operational losses and better margins.",
-    href: "/operational-excellence",
+    href: "/tech-enabled-transformation",
   },
   {
     icon: "chip",

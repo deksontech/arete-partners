@@ -68,11 +68,11 @@ const originSteps = [
 ] as const;
 
 const capabilities = [
-  ["chart", "Enterprise Growth & Strategy", "Define where to play, how to win, and how to execute for sustainable, profitable growth.", "/growth-transformation"],
+  ["chart", "Enterprise Growth & Strategy", "Define where to play, how to win, and how to execute for sustainable, profitable growth.", "/growth-strategy"],
   ["globePeople", "Shared Services & Global Capability Centers", "Design, establish, optimize, and scale world-class GCCs that become enterprise growth engines.", "/global-capability-centers"],
   ["chip", "Tech-Enabled Transformation", "Integrate AI, automation, data, and digital platforms into execution systems that improve business performance.", "/#offerings"],
   ["leaf", "ESG & Enterprise Value", "Embed sustainability into strategy and operations to create resilience, trust, and long-term enterprise value.", "/#offerings"],
-  ["robot", "Business Process Excellence & Industry 4.0", "Build operational excellence through Lean, intelligent automation, and Industry 4.0 before scaling digital transformation.", "/process-advisory"],
+  ["robot", "Business Process Excellence & Industry 4.0", "Build operational excellence through Lean, intelligent automation, and Industry 4.0 before scaling digital transformation.", "/business-process-industry-4-0"],
 ] as const;
 
 const principles = [
@@ -98,7 +98,7 @@ export function AboutPage() {
         <div className="about-v2-shell about-v2-hero-copy">
           <SectionKicker light>About Arete Partners</SectionKicker>
           <h1>We build execution systems<br />{" "}that turn strategy into<br />{" "}<span>measurable outcomes.</span></h1>
-          <p><span>Arete Partners is a tech-enabled consulting firm that helps organisations navigate</span><br className="about-v2-desktop-break" /><span> complexity, align priorities, and execute with discipline. Our proprietary Arete</span><br className="about-v2-desktop-break" /><span> <strong>Execution System&trade;</strong> integrates strategy, operations, technology, people, and performance</span><br className="about-v2-desktop-break" /><span> into one cohesive model, delivering sustained impact, not isolated results.</span></p>
+          <p><span>Our proprietary Arete <strong>Execution System&trade;</strong> integrates strategy, operations,</span><br className="about-v2-desktop-break" /><span> technology, people, and performance into one cohesive model,</span><br className="about-v2-desktop-break" /><span> delivering sustained impact, not isolated results.</span></p>
           <div className="about-v2-actions">
             <Link className="about-v2-btn is-magenta" href="/contact-us">Book an Executive Discussion <b>→</b></Link>
             <a className="about-v2-btn is-ghost" href="#capabilities">Explore The Arete Execution System&trade;</a>
@@ -170,6 +170,9 @@ export function AboutPage() {
           <div className="about-v2-who-art">
             <Image src="/assets/who-we-are-reference-panel.png" alt="Who We Are: driving growth and empowering clients as their Advisor for Life through trusted, secure and uncompromising delivery" width={660} height={800} />
           </div>
+        </div>
+        <div className="about-v2-shell">
+          <p className="about-v2-who-statement">Arete Partners is a tech-enabled consulting firm that helps organisations navigate complexity, align priorities, and execute with discipline.</p>
         </div>
       </section>
 

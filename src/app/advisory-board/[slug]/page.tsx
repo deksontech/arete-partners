@@ -90,7 +90,7 @@ export default async function AdvisorProfilePage({ params }: Props) {
                 <dt>Industries</dt>
                 <dd>
                   {advisor.industries.map((industry) => (
-                    <Link className={styles.tagLink} href={INDUSTRY_HREF[industry]} key={industry}>{industry}</Link>
+                    <Link className={styles.tagLink} href={INDUSTRY_HREF[industry]} key={industry}>{advisor.industryLabels?.[industry] ?? industry}</Link>
                   ))}
                 </dd>
               </div>

@@ -360,7 +360,7 @@ export default function GrowthTransformationPage() {
       <section className="gt-cover" aria-labelledby="gt-cover-title">
         <div className="gt-cover__inner">
           <div className="gt-cover__copy">
-            <p className="gt-cover__kicker">Growth &amp; Transformation</p>
+            <p className="gt-cover__kicker">Growth &amp; Strategy</p>
             <h1 id="gt-cover-title">From ambition to a <span>stronger tomorrow</span></h1>
             <p className="gt-cover__lead">We help organisations unlock growth, accelerate transformation and build enduring value.</p>
           </div>
@@ -379,7 +379,7 @@ export default function GrowthTransformationPage() {
       <section className="growth-spine">
         <div className="growth-container">
           <div className="gx-intro gx-intro--wide">
-            <p className="gx-intro__kicker">Growth & Transformation</p>
+            <p className="gx-intro__kicker">Growth & Strategy</p>
             <div className="gx-intro__row">
               <h2>
                 From scattered initiatives to a <span>single growth &amp; transformation spine</span>
@@ -462,7 +462,7 @@ export default function GrowthTransformationPage() {
         <div className="growth-container">
           <div className="growth-section-head growth-section-head--split">
             <div>
-              <p className="growth-kicker">Growth & Transformation</p>
+              <p className="growth-kicker">Growth & Strategy</p>
               <h2>
                 Impact with <span>Real Clients</span>
               </h2>
@@ -541,7 +541,7 @@ export default function GrowthTransformationPage() {
       <section className="growth-drive">
         <div className="growth-container">
           <div className="growth-section-head growth-drive__head">
-            <p className="growth-kicker">Growth & Transformation</p>
+            <p className="growth-kicker">Growth & Strategy</p>
             <h2>
               How We Drive <span>Transformation</span>
             </h2>

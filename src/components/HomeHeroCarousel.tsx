@@ -95,7 +95,7 @@ const slides: HeroSlide[] = [
     body: "We eliminate strategic noise, align enterprise priorities, and convert ambition into disciplined execution that delivers profitable growth and lasting competitive advantage.",
     primaryCtaHref: "/contact-us",
     primaryCtaLabel: "Accelerate Growth",
-    secondaryCtaHref: "/growth-transformation",
+    secondaryCtaHref: "/growth-strategy",
     secondaryCtaLabel: "Explore Growth & Strategy",
   },
   {
@@ -139,7 +139,7 @@ const slides: HeroSlide[] = [
     body: "We simplify complexity, stabilize operations, and integrate Lean, Industry 4.0, automation, analytics, and performance management to deliver measurable business outcomes.",
     primaryCtaHref: "/contact-us",
     primaryCtaLabel: "Transform Operations",
-    secondaryCtaHref: "/process-advisory",
+    secondaryCtaHref: "/business-process-industry-4-0",
     secondaryCtaLabel: "Explore Process Excellence",
   },
 ];

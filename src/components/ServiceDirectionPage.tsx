@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GrowthClientSlider } from "@/app/growth-transformation/GrowthClientSlider";
-import cardStyles from "@/app/growth-transformation/clientCards.module.css";
+import { GrowthClientSlider } from "@/app/growth-strategy/GrowthClientSlider";
+import cardStyles from "@/app/growth-strategy/clientCards.module.css";
 
 type Card = { eyebrow: string; title: string; bullets: string[]; icon: string };
 type Step = { title: string; body: string; icon: string };
@@ -254,7 +254,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
       width: 857,
       height: 508,
     },
-    kicker: "Operational Excellence",
+    kicker: "Tech-Enabled Transformation",
     title: <>From fragmented processes to <span>disciplined, data-led operations</span></>,
     lead: "We help organisations connect Lean, Six Sigma, digital enablement, and frontline capability into one operating system that improves flow, quality, cost, and reliability.",
     backbone: "A practical, performance-led operating system",
@@ -281,7 +281,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
       width: 1990,
       height: 800,
     },
-    kicker: "Process Advisory",
+    kicker: "Business Process & Industry 4.0",
     title: <>From unstructured processes to a <span>governed, scalable backbone</span></>,
     lead: "We help organisations simplify, standardise, govern, and digitise critical processes so work flows consistently across teams, locations, and systems.",
     backbone: "A governed, measurable process backbone",
@@ -329,7 +329,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
       width: 1983,
       height: 793,
     },
-    kicker: "Corporate Function Transformation",
+    kicker: "Shared Services & GCC",
     title: <>From fragmented support functions to an <span>integrated corporate backbone</span></>,
     lead: "We redesign corporate functions as one connected enterprise backbone, combining operating model, shared services, digital workflows, governance, and capability.",
     backbone: "A connected, enterprise-wide corporate backbone", backbonePill: "MODEL • SHARED SERVICES • DIGITAL • GOVERNANCE",
