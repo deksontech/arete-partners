@@ -31118,3 +31118,22 @@ html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not
 @keyframes svc-grow { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes svc-spark { from { stroke-dashoffset: 5; } 75%, to { stroke-dashoffset: -100; } }
 @keyframes svc-ring { from { opacity: .9; transform: none; } 16%, to { opacity: 0; transform: scale(1.32); } }
+
+/* Home cards on phones: round icons (a 64px min-width was stretching them), icon + title on one row, text full width below. */
+@media (max-width: 760px) {
+html body main .home-way-v2__card .home-way-v2__icon:not(#_):not(#_):not(#_):not(#_), html body main .home-clean-apart-card .home-clean-apart-card__icon:not(#_):not(#_):not(#_):not(#_) { width: 56px !important; min-width: 56px !important; height: 56px !important; margin: 0 !important; }
+html body main .home-way-v2__card .home-way-v2__icon:not(#_):not(#_):not(#_):not(#_) svg, html body main .home-clean-apart-card .home-clean-apart-card__icon:not(#_):not(#_):not(#_):not(#_) svg { width: 28px !important; height: 28px !important; }
+html body main .home-way-v2__card:not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; padding: 22px 20px !important; }
+html body main .home-clean-apart-card:not(#_):not(#_):not(#_):not(#_) { grid-template-columns: 56px minmax(0, 1fr) !important; justify-items: start !important; align-items: center !important; row-gap: 14px !important; padding: 20px !important; }
+html body main .home-clean-apart-card .home-clean-apart-card__icon:not(#_):not(#_):not(#_):not(#_) { grid-column: 1 !important; grid-row: 1 !important; }
+html body main .home-clean-apart-card h3:not(#_):not(#_):not(#_):not(#_) { grid-column: 2 !important; grid-row: 1 !important; margin: 0 48px 0 0 !important; }
+html body main .home-clean-apart-card .home-clean-apart-card__number:not(#_):not(#_):not(#_):not(#_) { top: 29px !important; right: 20px !important; }
+html body main .home-clean-apart-card p:not(#_):not(#_):not(#_):not(#_) { grid-column: 1 / -1 !important; max-width: none !important; }
+}
+@media (max-width: 760px) {
+html body main .about-v2-foundation-mark:not(#_):not(#_):not(#_):not(#_):not(#_) { width: 58px !important; min-width: 58px !important; height: 58px !important; min-height: 0 !important; }
+}
+@media (max-width: 370px) {
+html body main .home-clean-apart-card h3:not(#_):not(#_):not(#_):not(#_):not(#_) { font-size: 16px !important; margin-right: 42px !important; }
+html body main .home-clean-apart-card:not(#_):not(#_):not(#_):not(#_):not(#_) { column-gap: 10px !important; }
+}
