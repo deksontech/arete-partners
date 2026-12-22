@@ -28,7 +28,7 @@ const systemPillars = [
   {
     icon: "puzzle",
     title: "Five",
-    text: "strategic capabilities.",
+    text: "key strategic capabilities.",
   },
   {
     icon: "chart",
@@ -79,7 +79,7 @@ const slides: HeroSlide[] = [
   },
   {
     eyebrow: "POWERED BY THE ARETE EXECUTION SYSTEM\u2122",
-    title: "One execution philosophy. Five strategic capabilities. One measurable outcome.",
+    title: "One execution philosophy. Five key strategic capabilities. One measurable outcome.",
     body: "Business performance that lasts.",
     variant: "system",
     primaryCtaHref: "/contact-us",

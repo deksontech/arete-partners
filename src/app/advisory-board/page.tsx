@@ -14,9 +14,6 @@ export const metadata: Metadata = {
 };
 
 export default function AdvisoryBoardPage() {
-  const industryCount = new Set(advisors.flatMap((advisor) => advisor.industries)).size;
-  const programmeCount = advisors.reduce((sum, advisor) => sum + advisor.marquee.length, 0);
-
   return (
     <div className={styles.page}>
       <section className={styles.boardHero}>
@@ -29,21 +26,23 @@ export default function AdvisoryBoardPage() {
             <span aria-current="page">Advisory Board</span>
           </nav>
           <h1 className={styles.boardTitle}>Advisory Board</h1>
-          <dl className={styles.boardStats}>
-            <div><dt>{advisors.length}</dt><dd>{advisors.length === 1 ? "Advisor" : "Advisors"}</dd></div>
-            <div><dt>{industryCount}</dt><dd>{industryCount === 1 ? "Industry" : "Industries"}</dd></div>
-            <div><dt>{programmeCount}</dt><dd>Marquee programmes</dd></div>
+          <p className={styles.boardIntro}>
+            Our Advisory Board brings together senior practitioners who have led transformation, quality and risk
+            agendas inside the industries we serve. They work alongside our teams on client programmes, adding
+            hands-on judgement where it matters most.
+          </p>
+        </div>
+        <div className={styles.boardStatsBar}>
+          <dl className={`${styles.wrap} ${styles.boardStats}`}>
+            <div><dt>200+</dt><dd>Years collective experience</dd></div>
+            <div><dt>12</dt><dd>Industries</dd></div>
+            <div><dt>500+</dt><dd>Marquee projects delivered</dd></div>
           </dl>
         </div>
       </section>
 
       <section className={styles.boardList} aria-label="Advisors">
         <div className={styles.wrap}>
-          <p className={styles.boardIntro}>
-            Our Advisory Board brings together senior practitioners who have led transformation, quality and risk
-            agendas inside the industries we serve. They work alongside our teams on client programmes, adding
-            hands-on judgement where it matters most.
-          </p>
           <AdvisorRoster advisors={advisors} />
         </div>
       </section>

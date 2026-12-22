@@ -81,8 +81,8 @@ const paths: Record<CementIconName, ReactNode> = {
   ),
   handshake: (
     <>
-      <path d="m5 17 9-6 8 5 4-2 9 5 8-3M8 20l8 16 6-3M38 20l-7 15-7-3" />
-      <path data-accent="" d="M17 30l5 5m0-8 7 6m-4-10 9 7" />
+      <path d="M42 6l2 22h-4M6 6 4 28l13 13a2 2 0 1 0 6-6M6 8h16" />
+      <path data-accent="" d="M22 34l4 4a2 2 0 1 0 6-6M28 28l5 5a2 2 0 1 0 6-6l-7.76-7.76a6 6 0 0 0-8.48 0l-1.76 1.76a2 2 0 1 1-6-6l5.62-5.62a11.58 11.58 0 0 1 14.12-1.74l.94.56a4 4 0 0 0 2.84.5L42 8" />
     </>
   ),
   target: (

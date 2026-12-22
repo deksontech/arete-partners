@@ -8,7 +8,7 @@ import { advisors } from "@/content/advisoryBoard";
 type IconName =
   | "target" | "people" | "chart" | "globe" | "shield" | "gear"
   | "handshake" | "brain" | "leaf" | "compass" | "eye" | "lock" | "network"
-  | "star" | "cycle" | "chip" | "flag" | "monitor" | "gauge" | "mountainFlag" | "globePeople" | "robot" | "smile";
+  | "star" | "cycle" | "chip" | "flag" | "monitor" | "gauge" | "mountainFlag" | "globePeople" | "robot" | "smile" | "bulb";
 
 const paths: Record<IconName, React.ReactNode> = {
   target: <><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="m15 9 6-6m-2 0h2v2"/></>,
@@ -17,7 +17,7 @@ const paths: Record<IconName, React.ReactNode> = {
   globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></>,
   shield: <><path d="M12 3 4.5 6v5.5c0 4.8 3 7.8 7.5 9.5 4.5-1.7 7.5-4.7 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></>,
   gear: <><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/><circle cx="12" cy="12" r="7"/></>,
-  handshake: <><path d="m3 12 4-4 4 2 2-1 8 6-3 3-3-1-2 2-3-2-2 1-5-6Z"/><path d="m8 13 4 3m1-7 4-2 4 4"/></>,
+  handshake: <><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></>,
   brain: <><path d="M9 4a3 3 0 0 0-5 2.2A3 3 0 0 0 3 12a3 3 0 0 0 2 5.7A3 3 0 0 0 10 20V4Zm6 0a3 3 0 0 1 5 2.2 3 3 0 0 1 1 5.8 3 3 0 0 1-2 5.7A3 3 0 0 1 14 20V4Z"/><path d="M7 8h3m-4 5h4m4-5h3m-3 5h4"/></>,
   leaf: <><path d="M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z"/><path d="M4 21c3-7 8-10 13-13"/></>,
   compass: <><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></>,
@@ -33,6 +33,7 @@ const paths: Record<IconName, React.ReactNode> = {
   mountainFlag: <><path d="M2.5 20 8 10l3.2 4.2 2.7-3.4L21.5 20h-19Z"/><path d="M13.8 10.8V2.5m0 1h6l-1.6 2.2 1.6 2.2h-6"/><path d="m5.5 20 4.3-5.6 2.1 2.7 2.1-2.6 4.5 5.5"/></>,
   globePeople: <><circle cx="12" cy="9" r="6.5"/><path d="M5.5 9h13M12 2.5c2.2 2.1 2.2 10.9 0 13M12 2.5c-2.2 2.1-2.2 10.9 0 13"/><circle cx="8" cy="17" r="2.1"/><circle cx="16" cy="17" r="2.1"/><path d="M3.8 22a4.2 4.2 0 0 1 8.4 0m-.4 0a4.2 4.2 0 0 1 8.4 0"/></>,
   robot: <><path d="M5 20h8M9 20v-3l3-2 2-5 4 2 2-3"/><circle cx="14" cy="9" r="2"/><circle cx="20" cy="8" r="1.5"/><path d="m12 15-4-4 2-3 4 1m-6 2H4v4h4"/></>,
+  bulb: <><path d="M9 17.5h6M10 20.75h4M9 17.5c0-1.7-.8-2.6-1.7-3.6a6.25 6.25 0 1 1 9.4 0c-.9 1-1.7 1.9-1.7 3.6"/><path d="m10 11 2 1.75L14 11M12 12.75v4.75"/></>,
   smile: <><circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.4 2.3 2.1 4 2.1s3-.7 4-2.1M8.5 9h.01M15.5 9h.01"/></>,
 };
 
@@ -43,7 +44,7 @@ function AboutIcon({ name }: { name: IconName }) {
 function PurposeCardIcon({ name }: { name: "target" | "eye" | "handshake" }) {
   if (name === "target") return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle className="primary" cx="23" cy="25" r="13"/><circle className="secondary" cx="23" cy="25" r="6"/><path className="secondary" d="m28 20 13-13m-7 0h7v7"/></svg>;
   if (name === "eye") return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="primary" d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24Z"/><circle className="secondary" cx="24" cy="24" r="5"/></svg>;
-  return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="primary" d="m4 23 9-9 8 4 6-3 17 12-7 7-6-3-5 5-6-4-5 3L4 23Z"/><path className="secondary" d="m15 25 10 7m2-17 8-4 9 8"/></svg>;
+  return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="primary" d="M42 6l2 22h-4M6 6 4 28l13 13a2 2 0 1 0 6-6M6 8h16"/><path className="secondary" d="M22 34l4 4a2 2 0 1 0 6-6M28 28l5 5a2 2 0 1 0 6-6l-7.76-7.76a6 6 0 0 0-8.48 0l-1.76 1.76a2 2 0 1 1-6-6l5.62-5.62a11.58 11.58 0 0 1 14.12-1.74l.94.56a4 4 0 0 0 2.84.5L42 8"/></svg>;
 }
 
 function SummitFlag() {
@@ -54,11 +55,16 @@ function PrincipleSummitIllustration() {
   return <svg viewBox="0 0 190 92" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="ridge" d="M2 88 30 72l15 4 22-20 17 13 10-8 13 11 25-30 16 14 15-22 25 28"/><path className="people" d="M101 72c3-12 6-18 11-18s8 6 10 18m-14-23a5 5 0 1 1 9 0m10 23c1-14 5-22 10-22 6 0 9 8 10 22m-15-29a5 5 0 1 1 10 0m-22 29 8-13m17 13-7-16m2-11V18m0 2h17l-5 7 5 7h-17"/><path className="trail" d="m83 88 18-11 12 1 13-7 14 4 20 13"/></svg>;
 }
 
-function PurposePrincipleIcon({ name }: { name: "target" | "gauge" | "cycle" | "growth" }) {
-  if (name === "target") return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle className="primary" cx="22" cy="26" r="11"/><circle className="primary" cx="22" cy="26" r="4"/><path className="secondary" d="m27 21 14-14m-7 0h7v7"/></svg>;
-  if (name === "gauge") return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="primary" d="M8 35a16 16 0 0 1 32 0M12 35h24"/><path className="secondary" d="m24 33 8-12"/><circle className="secondary" cx="24" cy="34" r="2"/></svg>;
-  if (name === "cycle") return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="primary" d="M10 18A16 16 0 0 1 37 14l4 5M38 30A16 16 0 0 1 11 34l-4-5"/><path className="secondary" d="M41 9v10H31M7 39V29h10"/></svg>;
-  return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="primary" d="M8 40V27m10 13V20m10 20V13m10 27H5"/><path className="secondary" d="m8 23 10-9 9 5L41 6m-9 0h9v9"/></svg>;
+/* Two-tone icons for the Arete Principle banner: pink shape, gold accent. */
+const purposePrincipleShapes = {
+  target: <><circle className="primary" cx="21" cy="27" r="17"/><circle className="primary" cx="21" cy="27" r="8.5"/><path className="secondary" d="M21 27 42 6M32 6h10v10"/></>,
+  gauge: <><path className="primary" d="M7.5 39a20.5 20.5 0 1 1 33 0M24 12.5v3M10.5 27h3M34.5 27h3"/><path className="secondary" d="m26 25.5 6.5-8"/><circle className="secondary" cx="24" cy="28" r="3.2"/></>,
+  cycle: <><path className="primary" d="M6 24A18 18 0 0 1 24 6a19.5 19.5 0 0 1 13.48 5.48L42 16M42 24a18 18 0 0 1-18 18 19.5 19.5 0 0 1-13.48-5.48L6 32"/><path className="secondary" d="M42 6v10H32M6 42V32h10"/></>,
+  growth: <><path className="primary" d="M5 42h38M12 42V30M23 42V26M34 42V21"/><path className="secondary" d="m6 21 11-10 8 6L41 5M31 5h10v10"/></>,
+};
+
+function PurposePrincipleIcon({ name }: { name: keyof typeof purposePrincipleShapes }) {
+  return <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">{purposePrincipleShapes[name]}</svg>;
 }
 
 const originSteps = [
@@ -122,14 +128,14 @@ export function AboutPage() {
             {originSteps.map(([icon,title,text]) => <article key={title}><span><AboutIcon name={icon}/></span><div><h3>{title}</h3><p>{text}</p></div></article>)}
           </div>
         </div>
-        <div className="about-v2-shell about-v2-quote-band"><b>“</b><span>Our belief is simple:</span><strong>When strategy, people, and technology move together, <em>extraordinary results become inevitable.</em></strong><span>That’s the <em>Arete</em> way.</span></div>
+        <div className="about-v2-shell about-v2-quote-band"><b aria-hidden="true"><AboutIcon name="bulb" /></b><span>Our belief is simple:</span><strong><i>“</i>When strategy, people, process, and technology move together,<br className="about-v2-desktop-break" />{" "}<em>extraordinary results</em> become inevitable.<i>”</i></strong><span>That’s the <em>Arete</em> way.</span></div>
       </section>
 
       <section className="about-purpose-spec" id="purpose">
         <div className="about-purpose-spec__upper">
           <div className="about-purpose-spec__main">
             <p className="about-purpose-spec__kicker">Purpose &amp; Philosophy</p>
-            <h2><span>Execution&mdash;not strategy alone&mdash;</span><br />{" "}is the true source of<br />{" "}<em>competitive advantage.</em></h2>
+            <h2><span>Execution and not strategy alone</span><br />{" "}is the true source of<br />{" "}<em>competitive advantage.</em></h2>
             <i className="about-purpose-spec__rule" />
             <div className="about-purpose-spec__copy">
               <p>Most organisations have capable people, clear strategies, and significant technology investments.<br />Yet transformation fails when execution becomes fragmented.</p>
@@ -153,7 +159,7 @@ export function AboutPage() {
         <div className="about-purpose-spec__banner">
           <span className="about-purpose-spec__emblem"><Image alt="" height={240} src="/assets/arete-partners-icon.png" width={290} /></span>
           <div className="about-purpose-spec__statement"><small>The Arete Principle&trade;</small><i /><strong>Business performance improves when<br />{" "}execution becomes a system&mdash;<br />not a collection of projects.</strong></div>
-          {[["target","Integrated Execution"],["gauge","Measurable Outcomes"],["cycle","Continuous Improvement"],["growth","Sustainable Impact"]].map(([icon,label]) => <div className="about-purpose-spec__principle" key={label}><PurposePrincipleIcon name={icon as "target" | "gauge" | "cycle" | "growth"}/><b>{label}</b></div>)}
+          {[["target","Integrated Execution"],["gauge","Measurable Outcomes"],["cycle","Continuous Improvement"],["growth","Sustainable Impact"]].map(([icon,label]) => <div className="about-purpose-spec__principle" key={label}><span className="about-purpose-spec__principle-icon"><PurposePrincipleIcon name={icon as keyof typeof purposePrincipleShapes}/></span><b>{label}</b></div>)}
         </div>
       </section>
 
@@ -185,9 +191,9 @@ export function AboutPage() {
             {[["compass","Execution Philosophy","At Arete Partners, execution is never an afterthought—it is the foundation of every engagement. We combine strategy, governance, technology, people, and performance into one integrated system that consistently translates ambition into measurable business outcomes."],["chart","Progress Milestones","In a short span, we’ve brought together exceptional global talent, industry-leading expertise, and a tech-enabled, integrated delivery model to help organizations achieve measurable results and enduring transformation—across industries and geographies."],["people","Team Culture","Our team is united by a shared purpose, fueled by agility, and thrives on collaboration. We build trust through integrity, deliver excellence through discipline, and measure success by the lasting impact we create for our clients, their customers, and stakeholders."]].map(([icon,title,text]) => <article key={title}><header><span><AboutIcon name={icon as IconName}/></span><div><h3>{title}</h3><i /></div></header><p>{text}</p></article>)}
           </div>
           <div className="about-v2-foundation-quote">
-            <b>“</b>
+            <b aria-hidden="true"><AboutIcon name="bulb" /></b>
             <strong>Our belief is simple:</strong>
-            <p>When strategy, people, and technology move together,<br /><em>extraordinary results</em> become inevitable.</p>
+            <p><span className="about-v2-foundation-line"><i>“</i>When strategy, people, process, and technology move together,{" "}</span><em>extraordinary results</em>{" "}<span className="about-v2-foundation-line about-v2-foundation-line--strong">become inevitable.<i>”</i></span></p>
             <span className="about-v2-foundation-mark"><Image alt="" height={240} src="/assets/arete-partners-icon.png" width={290} /></span>
             <span>That’s the <em>Arete</em> way.</span>
           </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PharmaHelpShowcase, { type IndustryShowcaseContent } from "./PharmaHelpShowcase";
 import ChallengeExplorer from "./ChallengeExplorer";
+import { IndustryServices, servicesLayout } from "./IndustryServices";
 import next from "./industryPartner.module.css";
 
 type Item = { title: string; body: string; icon?: string };
@@ -648,6 +649,9 @@ export function IndustryDirectionPage({ route }: { route: string }) {
       )}
 
       <section className="industry-services-showcase" id="industry-services">
+        {servicesLayout(industry.route) ? (
+          <IndustryServices items={industry.capabilities} label={industry.label} route={industry.route} />
+        ) : (
         <div className="industry-capabilities">
           <div className="industry-shell">
             <header><p>Our Services</p><h2>End-to-End Transformation Capabilities for {industry.label}</h2></header>
@@ -661,6 +665,7 @@ export function IndustryDirectionPage({ route }: { route: string }) {
             </div>
           </div>
         </div>
+        )}
 
         <div className="industry-shell">
           <section className="industry-cta-strip">

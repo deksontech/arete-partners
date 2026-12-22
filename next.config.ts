@@ -41,7 +41,7 @@ const legacyRedirects = [
   // Old WordPress service URLs, pointed straight at the renamed service pages (no double hop).
   { source: "/services/growth-strategy", destination: "/growth-strategy", permanent: true },
   { source: "/services/shared-services-gcc", destination: "/shared-services-gcc", permanent: true },
-  { source: "/services/tech-enabled-transformation", destination: "/tech-enabled-transformation", permanent: true },
+  { source: "/services/tech-enabled-transformation", destination: "/operational-excellence-tech-enabled-transformation", permanent: true },
   { source: "/services/esg-value-creation", destination: "/#offerings", permanent: true },
   { source: "/services/business-process-operational-excellence", destination: "/business-process-industry-4-0", permanent: true },
   { source: "/industries/pharmaceutical-sector", destination: "/pharmaceutical-sector", permanent: true },
@@ -49,7 +49,8 @@ const legacyRedirects = [
   { source: "/growth-transformation", destination: "/growth-strategy", permanent: true },
   { source: "/process-advisory", destination: "/business-process-industry-4-0", permanent: true },
   { source: "/corporate-function", destination: "/shared-services-gcc", permanent: true },
-  { source: "/operational-excellence", destination: "/tech-enabled-transformation", permanent: true },
+  { source: "/tech-enabled-transformation", destination: "/operational-excellence-tech-enabled-transformation", permanent: true },
+  { source: "/operational-excellence", destination: "/operational-excellence-tech-enabled-transformation", permanent: true },
 ];
 
 const nextConfig: NextConfig = {

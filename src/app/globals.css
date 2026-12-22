@@ -12582,7 +12582,7 @@ html body main.services-redesign .services-portfolio-card a {
 .home-client-marquee__track {
   display: flex;
   width: max-content;
-  animation: home-client-marquee-scroll 42s linear infinite;
+  animation: home-client-marquee-scroll 98s linear infinite;
   will-change: transform;
 }
 
@@ -30096,37 +30096,22 @@ html body main.growth-page .growth-triggers .growth-triggers__actions a.growth-t
   }
 }
 
-/* Homepage belief card: big quotation marks around the intro sentence, text 1px larger (client review, Dec 10) */
+/* Homepage belief card: small inline quotation marks, matching the belief strips on the About page. */
 html body main .home-way-v2__belief-top--plain:not(#_) { display: block; }
 html body main .home-way-v2__belief-top p.home-way-v2__belief-quote:not(#_) {
-  position: relative;
   max-width: none;
-  padding-left: 36px;
-  padding-right: 34px;
-  font-size: 15px !important;
+  padding-inline: 0;
+  font-size: 16px !important;
+  text-wrap: balance;
 }
 html body main .home-way-v2__belief-quote .home-way-v2__q:not(#_) {
-  color: #b31d7c !important;
-  font-family: Georgia, "Times New Roman", serif !important;
-  font-size: 52px !important;
+  display: inline;
+  margin-inline: 1px 3px;
+  color: #ed2990 !important;
+  font-family: inherit !important;
+  font-size: 1.25em !important;
   font-weight: 700 !important;
   line-height: 0 !important;
-}
-html body main .home-way-v2__belief-quote .home-way-v2__q--open:not(#_) {
-  position: absolute;
-  top: 25px;
-  left: 0;
-}
-html body main .home-way-v2__belief-quote .home-way-v2__q--close:not(#_) {
-  position: relative;
-  top: 17px;
-  margin-left: 4px;
-}
-@media (max-width: 900px) {
-  html body main .home-way-v2__belief-top p.home-way-v2__belief-quote:not(#_) { padding-left: 32px; padding-right: 0; }
-  html body main .home-way-v2__belief-quote .home-way-v2__q:not(#_) { font-size: 44px !important; }
-  html body main .home-way-v2__belief-quote .home-way-v2__q--open:not(#_) { top: 22px; }
-  html body main .home-way-v2__belief-quote .home-way-v2__q--close:not(#_) { top: 14px; }
 }
 html body main .home-way-v2__belief blockquote:not(#_) { max-width: none !important; padding-right: 34px; text-wrap: pretty; }
 @media (max-width: 900px) { html body main .home-way-v2__belief blockquote:not(#_) { padding-right: 0; } }
@@ -30872,3 +30857,264 @@ html body main .pharma-challenge-band .pharma-challenge-value > span:not(#_):not
 }
 html body main .pharma-challenge-band .pharma-challenge-value div b:not(#_):not(#_) { grid-column: 2; grid-row: 1; align-self: center !important; margin: 0 !important; line-height: 1.3 !important; }
 html body main .pharma-challenge-band .pharma-challenge-value div p:not(#_):not(#_) { grid-column: 2; grid-row: 2; }
+
+/* Home — Arete Execution System cards: description centred under the icon and title. */
+html body main section.home-classic-slider--system .home-classic-slider__system-card:not(#_):not(#_) p {
+  text-align: center !important;
+  text-wrap: balance;
+}
+/* Phones: icon above the text (it sat to the left), so the whole card is centred. */
+@media (max-width: 700px) {
+  html body main section.home-classic-slider--system .home-classic-slider__system-card:not(#_):not(#_) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    place-items: center !important;
+    row-gap: 6px !important;
+    padding: 16px !important;
+    text-align: center !important;
+  }
+  html body main section.home-classic-slider--system .home-classic-slider__system-card:not(#_):not(#_) > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    text-align: center !important;
+  }
+}
+
+/* Home — Core Offerings: bullet icons a little larger in their circles so the detail is readable. */
+html body main #offerings .home-clean-detail ul li > span:not(#_):not(#_) svg {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* About — Arete Principle banner: larger icons, each in a ring that echoes the emblem on the left. */
+html body main .about-purpose-spec__principle:not(#_):not(#_) { align-content: start !important; gap: 14px !important; }
+html body main .about-purpose-spec__principle .about-purpose-spec__principle-icon:not(#_):not(#_) {
+  display: grid !important;
+  place-items: center !important;
+  width: 76px !important;
+  height: 76px !important;
+  border: 1.5px solid rgb(199 160 82 / 0.45) !important;
+  border-radius: 50% !important;
+  background: rgb(255 255 255 / 0.06) !important;
+}
+html body main .about-purpose-spec__principle .about-purpose-spec__principle-icon:not(#_):not(#_) svg {
+  width: 42px !important;
+  height: 42px !important;
+}
+html body main .about-purpose-spec__principle .about-purpose-spec__principle-icon:not(#_):not(#_) svg * { stroke-width: 2.6 !important; }
+/* Every label is two words: one word per line for all four, so icons and labels match at any width. */
+html body main .about-purpose-spec__principle:not(#_):not(#_) b { width: min-content; }
+
+/* About — belief strip: icon in the purple circle, small plain quotation marks around the sentence. */
+html body main .about-v2-foundation-quote > b:not(#_):not(#_) svg { display: block; width: 44px !important; height: 44px !important; stroke: #ffffff !important; stroke-width: 1.6 !important; }
+html body main .about-v2-foundation-quote p .about-v2-foundation-line:not(#_):not(#_) {
+  display: block !important;
+  color: #21156f !important;
+  font: inherit !important;
+}
+html body main .about-v2-foundation-quote p .about-v2-foundation-line--strong:not(#_):not(#_) { font-weight: 700 !important; }
+html body main .about-v2-foundation-quote p .about-v2-foundation-line i:not(#_):not(#_) {
+  display: inline !important;
+  margin-inline: 1px 3px;
+  color: #ed2990 !important;
+  font-size: 1.25em !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  line-height: 0 !important;
+}
+@media (max-width: 700px) {
+  html body main .about-v2-foundation-quote > span:last-child:not(#_):not(#_) { padding-left: 14px !important; }
+}
+
+/* About — belief band under the origin story: same icon and small quotation marks as the belief strip. */
+html body main .about-v2-quote-band > b:not(#_):not(#_) {
+  display: grid !important;
+  place-items: center !important;
+  width: 60px !important;
+  height: 60px !important;
+  border: 1.5px solid rgb(255 255 255 / 0.4) !important;
+  border-radius: 50% !important;
+  background: rgb(255 255 255 / 0.1) !important;
+}
+html body main .about-v2-quote-band > b:not(#_):not(#_) svg { display: block; width: 36px !important; height: 36px !important; stroke: #ffffff !important; stroke-width: 1.6 !important; }
+html body main .about-v2-quote-band strong i:not(#_):not(#_) {
+  margin-inline: 1px 3px;
+  color: #c7a052 !important;
+  font-size: 1.25em !important;
+  font-style: normal !important;
+  line-height: 0 !important;
+}
+html body main .about-v2-quote-band strong:not(#_):not(#_) { text-wrap: balance; }
+@media (min-width: 701px) {
+  /* Outranks the shared page-width rule, which removes the inner side spacing. */
+  html body main .about-v2-quote-band:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-inline: 28px !important; }
+}
+@media (max-width: 1100px) {
+  html body main .about-v2-quote-band > b:not(#_):not(#_) { width: 46px !important; height: 46px !important; }
+  html body main .about-v2-quote-band > b:not(#_):not(#_) svg { width: 28px !important; height: 28px !important; }
+}
+
+/* Service heroes: luminous artwork on navy (Dec 22) */
+html body main .gt-cover--art:not(#_):not(#_) {
+  background:
+    radial-gradient(48% 70% at 76% 48%, rgb(52 58 176 / .42) 0%, rgb(52 58 176 / 0) 100%),
+    radial-gradient(40% 50% at 94% 100%, rgb(179 29 124 / .22) 0%, rgb(179 29 124 / 0) 100%),
+    linear-gradient(100deg, #020a45 0%, #020c4f 45%, #030d58 100%);
+}
+html body main .gt-cover--art .gt-cover__copy:not(#_):not(#_) { position: relative; z-index: 1; }
+html body main .gt-cover--art .gt-cover__scene:not(#_):not(#_) { display: block; height: auto !important; max-width: none !important; border-radius: 0 !important; }
+@media (min-width: 1101px) {
+  html body main .gt-cover--art .gt-cover__inner:not(#_):not(#_) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
+  html body main .gt-cover--art .gt-cover__copy h1:not(#_):not(#_) { font-size: clamp(40px, 3.3vw, 56px) !important; line-height: 1.12 !important; }
+  html body main .gt-cover--art .gt-cover__copy h1 span:not(#_):not(#_) { display: block; }
+  /* Artwork runs a little past the text column towards the screen edge. */
+  html body main .gt-cover--art .gt-cover__scene:not(#_):not(#_) { width: calc(100% + clamp(0px, 2.2vw, 40px)) !important; }
+  html body main .gt-cover--art .gt-cover__scene--emblem:not(#_):not(#_) { justify-self: center; width: min(100%, 540px) !important; }
+}
+@media (max-width: 1100px) {
+  html body main .gt-cover--art .gt-cover__inner:not(#_):not(#_) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  html body main .gt-cover--art .gt-cover__scene:not(#_):not(#_) { justify-self: center; width: min(100%, 720px) !important; }
+  html body main .gt-cover--art .gt-cover__scene--emblem:not(#_):not(#_) { width: min(78%, 380px) !important; }
+}
+@media (max-width: 600px) {
+  /* The ribbon names would be too small to read on a phone, so show the loop larger; the intro text names them. */
+  html body main .gt-cover--art .gt-cover__scene--labelled:not(#_):not(#_) { aspect-ratio: 1.45; object-fit: cover; object-position: 100% 50%; mask-image: linear-gradient(90deg, transparent, #000 22%); }
+}
+
+/* Service sections alternate colours (Dec 22): this set is light blue signals and plum enables */
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--signal:not(#_):not(#_):not(#_),
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-map__heads > .gx-head:first-child:not(#_):not(#_):not(#_) { background: linear-gradient(160deg, #eff4fe 0%, #dfe9fb 100%) !important; border: 1px solid rgb(2 12 79 / 0.14) !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--signal .gx-card__icon:not(#_):not(#_):not(#_) { color: #020c4f !important; border-color: rgb(2 12 79 / 0.18) !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--signal .gx-card__tag:not(#_):not(#_):not(#_),
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-map__heads > .gx-head:first-child span:not(#_):not(#_):not(#_) { color: #2c4a9a !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-map__heads > .gx-head:first-child strong:not(#_):not(#_):not(#_) { color: #020c4f !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--signal li:not(#_):not(#_):not(#_)::before { background: #020c4f !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--signal li:not(#_):not(#_):not(#_)::marker { color: #020c4f !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--enable:not(#_):not(#_):not(#_),
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-map__heads > .gx-head:last-child:not(#_):not(#_):not(#_) { background: linear-gradient(160deg, #a81a74 0%, #850f5a 100%) !important; border: 1px solid #850f5a !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--enable:not(#_):not(#_):not(#_) { box-shadow: 0 16px 34px rgb(133 15 90 / 0.2) !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--enable .gx-card__tag:not(#_):not(#_):not(#_),
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-map__heads > .gx-head:last-child span:not(#_):not(#_):not(#_) { color: #f3dca8 !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--enable li:not(#_):not(#_):not(#_) { color: rgb(255 255 255 / 0.9) !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--enable li:not(#_):not(#_):not(#_)::before { background: #e8c67a !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-card--enable li:not(#_):not(#_):not(#_)::marker { color: #e8c67a !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-link span:not(#_):not(#_):not(#_),
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-cap:not(.gx-cap--end) b:not(#_):not(#_):not(#_) { background: #020c4f !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-cap--end b:not(#_):not(#_):not(#_) { background: #850f5a !important; }
+html body main.growth-page.spine-colours .growth-spine.gx-spine--blue-plum .gx-link:not(#_):not(#_):not(#_)::before { border-color: rgb(2 12 79 / 0.25) !important; }
+
+/* Industry "Our Services" (Dec 22): rising path (Manufacturing, Aerospace, Education) and wheel (Healthcare, Automotive).
+   Pharma, Insurance and GCC keep the honeycomb above. */
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) { position: relative; display: grid; gap: 14px; padding: 0 0 44px !important; }
+html body main .industry-services-showcase .svc-head:not(#_):not(#_):not(#_):not(#_) { display: block !important; margin: 0 !important; max-width: none !important; text-align: left; }
+html body main .industry-services-showcase .svc-head:not(#_):not(#_):not(#_):not(#_) p { margin: 0 0 12px !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: .1em !important; text-transform: uppercase; color: #e2c88f !important; }
+html body main .industry-services-showcase .svc-head:not(#_):not(#_):not(#_):not(#_) h2 { margin: 0 !important; color: #fff !important; font-weight: 700 !important; line-height: 1.18 !important; white-space: normal !important; text-wrap: balance; }
+html body main .industry-services-showcase .svc-item:not(#_):not(#_):not(#_):not(#_) h3 { margin: 0 0 6px !important; color: #020c4f !important; font-size: 19px !important; font-weight: 700 !important; line-height: 1.25 !important; }
+html body main .industry-services-showcase .svc-item:not(#_):not(#_):not(#_):not(#_) p { margin: 0 !important; color: #565b7d !important; font-size: 15px !important; font-weight: 500 !important; line-height: 1.5 !important; }
+html body main .industry-services-showcase .svc-icon:not(#_):not(#_):not(#_):not(#_) { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 14px; background: #fbeaf4; color: #b31d7c; }
+html body main .industry-services-showcase .svc-icon:not(#_):not(#_):not(#_):not(#_) svg { width: 28px !important; height: 28px !important; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) { padding: 30px 26px !important; border-radius: 20px; background: linear-gradient(160deg, #0a1766 0%, #020c4f 100%); }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) h2 { font-size: 27px !important; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-ring:not(#_):not(#_):not(#_):not(#_) { display: none; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) { display: flex; align-items: center; gap: 18px; padding: 18px 20px !important; border: 1px solid #e8e2f1; border-radius: 16px; background: #fff; box-shadow: 0 10px 26px rgb(2 12 79 / .06); }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) { border-radius: 50%; background: #b31d7c; color: #fff; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(even) .svc-icon:not(#_):not(#_):not(#_):not(#_) { background: #020c4f; }
+@media (min-width: 640px) and (max-width: 1179px) {
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) { grid-template-columns: 1fr 1fr; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) { grid-column: 1 / -1; }
+}
+@media (min-width: 1180px) {
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) 480px minmax(0, 1fr); grid-template-rows: repeat(3, 150px); gap: 0; align-items: center; padding: 15px 0 !important; margin: 0 0 40px !important; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-ring:not(#_):not(#_):not(#_):not(#_) { display: block; grid-area: 1 / 2 / 4 / 3; align-self: center; width: 480px !important; height: 480px !important; max-width: none; margin: -15px 0; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-ring:not(#_):not(#_):not(#_):not(#_) circle { stroke: #c7a052; stroke-width: 2.5; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-ring:not(#_):not(#_):not(#_):not(#_) path { stroke: rgb(2 12 79 / .22); stroke-width: 1.5; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) { grid-area: 1 / 2 / 4 / 3; justify-self: center; display: flex !important; flex-direction: column; align-items: center; justify-content: center; width: 296px; height: 296px; padding: 0 30px !important; border-radius: 50%; text-align: center; box-shadow: 0 0 0 10px #fff, 0 22px 50px rgb(2 12 79 / .28); }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) p { margin-bottom: 10px !important; font-size: 12.5px !important; text-align: center !important; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) h2 { font-size: 23px !important; text-align: center !important; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) { min-height: 104px; padding: 18px 24px !important; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(-n+3) { grid-column: 1; justify-content: flex-end; text-align: right; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(-n+3) :is(h3, p) { text-align: right !important; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(n+4) { grid-column: 3; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) { position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 5px solid #fff; box-shadow: 0 10px 24px rgb(2 12 79 / .2); }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) svg { width: 32px !important; height: 32px !important; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(1) { --x: -132px; --y: -150px; grid-row: 1; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(2) { --x: -200px; --y: 0px; grid-row: 2; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(3) { --x: -132px; --y: 150px; grid-row: 3; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(4) { --x: 132px; --y: -150px; grid-row: 1; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(5) { --x: 200px; --y: 0px; grid-row: 2; }
+html body main .industry-services-showcase .svc-wheel:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(6) { --x: 132px; --y: 150px; grid-row: 3; }
+}
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) { position: relative; padding: 0 0 44px !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) p { color: #b31d7c !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) h2 { color: #020c4f !important; font-size: clamp(28px, 2.7vw, 40px) !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise:not(#_):not(#_):not(#_):not(#_) { display: none; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) { position: relative; z-index: 1; width: 72px; height: 72px; border: 3px solid #d9b768; border-radius: 50%; background: radial-gradient(circle at 32% 24%, #d8439f 0%, #b31d7c 42%, #7d0f55 100%); color: #fff; box-shadow: 0 0 0 6px #fff, 0 14px 28px rgb(2 12 79 / .22); }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(even) .svc-icon:not(#_):not(#_):not(#_):not(#_) { background: radial-gradient(circle at 32% 24%, #2c3fae 0%, #0a1766 45%, #020c4f 100%); }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) svg { width: 34px !important; height: 34px !important; stroke-width: 1.6; }
+@media (max-width: 1179px) {
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) { margin-bottom: 30px !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) { position: relative; display: flex; align-items: center; gap: 24px; padding: 0 0 26px 6px !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):not(:last-of-type)::before { content: "" !important; display: block !important; position: absolute; left: 39px; top: 36px; bottom: -36px; width: 6px; height: auto; border-radius: 3px; background: linear-gradient(90deg, #a87a2a 0%, #f5e2a6 45%, #c7a052 100%); }
+}
+@media (min-width: 760px) and (max-width: 1179px) {
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 44px; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) { grid-column: 1; grid-row: 1 / span 6; align-self: center; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) { grid-column: 2; }
+}
+@media (min-width: 1180px) {
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) { height: 520px; padding: 0 !important; margin: 0 0 36px !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-head:not(#_):not(#_):not(#_):not(#_) { position: absolute; left: 0; top: 14px; width: 47%; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise:not(#_):not(#_):not(#_):not(#_) { display: block; position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; overflow: visible; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise__glow:not(#_):not(#_):not(#_):not(#_) { stroke: rgb(214 173 84 / .3); stroke-width: 26; filter: blur(9px); vector-effect: non-scaling-stroke; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise__line:not(#_):not(#_):not(#_):not(#_) { stroke-width: 10; vector-effect: non-scaling-stroke; filter: drop-shadow(0 5px 5px rgb(110 78 18 / .28)); }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise__shine:not(#_):not(#_):not(#_):not(#_) { stroke: rgb(255 250 230 / .75); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise__spark:not(#_):not(#_):not(#_):not(#_) { stroke: #fffbe9; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 5 115; stroke-dashoffset: 5; filter: blur(1px); }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise__tip:not(#_):not(#_):not(#_):not(#_) { fill: #c2963f; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) { position: absolute; left: calc(var(--n) * 100% / 6); top: calc(var(--y) * 1px - 48px); width: calc(100% / 6); padding: 0 10px !important; text-align: center; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) :is(h3, p) { text-align: center !important; text-wrap: balance; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) h3 { font-size: 18px !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_) p { font-size: 14.5px !important; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) { width: 96px; height: 96px; margin: 0 auto 22px; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) svg { width: 44px !important; height: 44px !important; stroke-width: 1.45; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(1) { --n: 0; --y: 330; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(2) { --n: 1; --y: 316; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(3) { --n: 2; --y: 282; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(4) { --n: 3; --y: 222; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(5) { --n: 4; --y: 152; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(6) { --n: 5; --y: 92; }
+}
+@media (prefers-reduced-motion: reduce) {
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-rise__spark:not(#_):not(#_):not(#_):not(#_) { display: none; }
+}
+
+/* Rising path motion: the line draws, each stop appears as the line reaches it, then a glint loops and lights each ring. */
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(1) { --i: 0; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(2) { --i: 1; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(3) { --i: 2; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(4) { --i: 3; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(5) { --i: 4; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):nth-of-type(6) { --i: 5; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) { transition: transform .35s cubic-bezier(.2, .8, .3, 1.3); }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):hover .svc-icon:not(#_):not(#_):not(#_):not(#_) { transform: translateY(-6px) scale(1.07); }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_)::after { content: "" !important; display: block !important; position: absolute; inset: -9px; width: auto; height: auto; border: 3px solid #e2bd66; border-radius: 50%; background: none; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="wait"] .svc-icon:not(#_):not(#_):not(#_):not(#_),
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="wait"] .svc-item:not(#_):not(#_):not(#_):not(#_) > div,
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="wait"] .svc-item:not(#_):not(#_):not(#_):not(#_)::before { opacity: 0; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="wait"] .svc-rise:not(#_):not(#_):not(#_):not(#_) { clip-path: inset(-60px 100% -60px -60px); }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="run"] .svc-rise:not(#_):not(#_):not(#_):not(#_) { animation: svc-draw 2.1s linear backwards; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="run"] .svc-icon:not(#_):not(#_):not(#_):not(#_) { animation: svc-pop .7s cubic-bezier(.2, .8, .3, 1.35) calc(.1s + var(--i) * .35s) backwards; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="run"] .svc-item:not(#_):not(#_):not(#_):not(#_) > div { animation: svc-text .6s ease-out calc(.35s + var(--i) * .35s) backwards; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="run"] .svc-item:not(#_):not(#_):not(#_):not(#_)::before { transform-origin: top; animation: svc-grow .4s linear calc(.35s + var(--i) * .35s) backwards; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="run"] .svc-rise__spark:not(#_):not(#_):not(#_):not(#_) { animation: svc-spark 7s linear 2.6s infinite; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_)[data-motion="run"] .svc-icon:not(#_):not(#_):not(#_):not(#_)::after { animation: svc-ring 7s ease-out calc(3.08s + var(--i) * .85s) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-icon:not(#_):not(#_):not(#_):not(#_) { transition: none; }
+html body main .industry-services-showcase .svc-path:not(#_):not(#_):not(#_):not(#_) .svc-item:not(#_):not(#_):not(#_):not(#_):hover .svc-icon:not(#_):not(#_):not(#_):not(#_) { transform: none; }
+}
+@keyframes svc-draw { from { clip-path: inset(-60px 100% -60px -60px); } to { clip-path: inset(-60px -60px -60px -60px); } }
+@keyframes svc-pop { from { opacity: 0; transform: scale(.3); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes svc-text { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes svc-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes svc-spark { from { stroke-dashoffset: 5; } 75%, to { stroke-dashoffset: -100; } }
+@keyframes svc-ring { from { opacity: .9; transform: none; } 16%, to { opacity: 0; transform: scale(1.32); } }

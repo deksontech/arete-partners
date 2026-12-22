@@ -357,23 +357,22 @@ function BulletList({ bullets }: { bullets: string[] }) {
 export default function GrowthTransformationPage() {
   return (
     <main className="growth-page spine-colours">
-      <section className="gt-cover" aria-labelledby="gt-cover-title">
+      <section className="gt-cover gt-cover--art" aria-labelledby="gt-cover-title">
         <div className="gt-cover__inner">
           <div className="gt-cover__copy">
             <p className="gt-cover__kicker">Growth &amp; Strategy</p>
             <h1 id="gt-cover-title">From ambition to a <span>stronger tomorrow</span></h1>
             <p className="gt-cover__lead">We help organisations unlock growth, accelerate transformation and build enduring value.</p>
           </div>
-          <figure className="gt-cover__photo">
-            <Image
-              src="/assets/growth-cover-road.jpg"
-              alt="A glowing road climbing through the mountains towards a city skyline at sunrise"
-              width={1023}
-              height={793}
-              sizes="(max-width: 900px) 100vw, 46vw"
-              priority
-            />
-          </figure>
+          <Image
+            className="gt-cover__scene gt-cover__scene--emblem"
+            src="/assets/service-hero-growth-strategy.webp"
+            alt="A ribbon arrow in plum, gold and navy rising around a bar chart inside a gold ring"
+            width={860}
+            height={890}
+            sizes="(max-width: 1100px) 90vw, 620px"
+            priority
+          />
         </div>
       </section>
       <section className="growth-spine">

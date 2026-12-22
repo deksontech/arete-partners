@@ -27,7 +27,9 @@ type ServiceDirectionData = {
     height: number;
   };
   /** Text cover (same design as Growth & Transformation). Copy comes from each page's former hero artwork. */
-  cover: { kicker: string; title: string; accent: string };
+  /** Colours of the signals/enables cards: pink + navy by default. Sections alternate; Operational Excellence opens with a blue + plum one of its own. */
+  palette?: "blue-plum";
+  cover: { kicker: string; title: string; accent: string; art: { src: string; alt: string; width: number; height: number } };
   kicker: string;
   title: React.ReactNode;
   lead: string;
@@ -131,17 +133,17 @@ function OperationalIntelligenceSection({ artwork }: { artwork: NonNullable<Serv
 
 type SpineCard = { eyebrow: string; title: string; bullets: string[]; icon: string };
 
-function SpineSection({ kicker, title, headingLevel = 2, note, leftKicker = "Signals we see", leftLabel, rightKicker = "What we enable", rightLabel, signals, enables, impacts, renderIcon, tint = false, startLabel = "From current reality", endLabel = "To sustained outcomes" }: {
+function SpineSection({ kicker, title, headingLevel = 2, note, leftKicker = "Signals we see", leftLabel, rightKicker = "What we enable", rightLabel, signals, enables, impacts, renderIcon, tint = false, palette, startLabel = "From current reality", endLabel = "To sustained outcomes" }: {
   kicker: React.ReactNode; title: React.ReactNode; headingLevel?: 1 | 2; note: React.ReactNode;
   leftKicker?: string; leftLabel: string; rightKicker?: string; rightLabel: string; signals: SpineCard[]; enables: SpineCard[];
-  impacts: { title: React.ReactNode; icon: string; key: string }[]; renderIcon: (name: string) => React.ReactNode; tint?: boolean; startLabel?: string; endLabel?: string;
+  impacts: { title: React.ReactNode; icon: string; key: string }[]; renderIcon: (name: string) => React.ReactNode; tint?: boolean; palette?: "blue-plum"; startLabel?: string; endLabel?: string;
 }) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
   const card = (item: SpineCard, kind: "signal" | "enable") => <article className={`gx-card gx-card--${kind}`}>
     <span className="gx-card__icon" aria-hidden="true">{renderIcon(item.icon)}</span>
     <div><p className="gx-card__tag">{item.eyebrow}</p><h3>{item.title}</h3><BulletList bullets={item.bullets} /></div>
   </article>;
-  return <section className={`growth-spine${tint ? " gx-spine--tint" : ""}`}><div className="growth-container">
+  return <section className={`growth-spine${tint ? " gx-spine--tint" : ""}${palette === "blue-plum" ? " gx-spine--blue-plum" : ""}`}><div className="growth-container">
     <div className="gx-intro gx-intro--wide">
       <p className="gx-intro__kicker">{kicker}</p>
       <div className="gx-intro__row"><Heading>{title}</Heading></div>
@@ -203,6 +205,7 @@ function OperationalTransformationSystemSection() {
     renderIcon={(name) => <OperationalIcon name={name} />}
     endLabel="To measurable impact"
     tint
+    palette="blue-plum"
   />;
 }
 
@@ -241,7 +244,7 @@ const sharedDriveBodies = [
 
 export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
   "operational-excellence": {
-    cover: { kicker: "Tech-Enabled Transformation, AI & Operational Excellence", title: "Smarter operations.", accent: "A stronger tomorrow." },
+    cover: { kicker: "Operational Excellence & Tech-Enabled Transformation", title: "Smarter operations.", accent: "A stronger tomorrow.", art: { src: "/assets/service-hero-tech-enabled-transformation.webp", alt: "Five ribbons of light, Lean, Six Sigma, AI, Digital Enablement and Frontline Capability, joining into one loop labelled One Operating System", width: 1510, height: 740 } },
     hero: {
       src: "/assets/operational-excellence-hero-clean.png",
       alt: "Tech Enabled Transformation, AI and Operational Excellence — Smarter Operations. A Stronger Tomorrow.",
@@ -254,7 +257,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
       width: 857,
       height: 508,
     },
-    kicker: "Tech-Enabled Transformation",
+    kicker: "Operational Excellence & Tech-Enabled Transformation",
     title: <>From fragmented processes to <span>disciplined, data-led operations</span></>,
     lead: "We help organisations connect Lean, Six Sigma, digital enablement, and frontline capability into one operating system that improves flow, quality, cost, and reliability.",
     backbone: "A practical, performance-led operating system",
@@ -274,7 +277,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
     cases: studies("Operational Excellence",["Global Manufacturing Major – Lean Industry 4.0 Deployment","Global Energy & Investment Firm – Process Automation & Digital Integration","Leading Indian Life Insurer – Business Process Re-engineering","Leading Indian Hospital Network – Service Excellence & Operational Efficiency","Global Aerospace & Industrial Manufacturer – Process Excellence Transformation","PE-Backed Manufacturing Company – Operational Due Diligence","Automotive Components Manufacturer – Productivity & Cost Optimisation Program","KPO Leader – Lean Transformation & Knowledge Management"],["Higher throughput • Lower conversion cost","Faster flow • Better performance visibility","Reduced waste • Stronger daily management","Sustained capability • Measurable productivity"]),
   },
   "process-advisory": {
-    cover: { kicker: "Business Process & Industry 4.0", title: "Intelligent processes.", accent: "A smarter tomorrow." },
+    cover: { kicker: "Business Process & Industry 4.0", title: "Intelligent processes.", accent: "A smarter tomorrow.", art: { src: "/assets/service-hero-business-process-industry-4-0.webp", alt: "Overlapping glass steps rising from blue through violet to gold", width: 1240, height: 780 } },
     hero: {
       src: "/assets/process-advisory-hero-clean.png",
       alt: "Business Process and Industry 4.0 — Intelligent Processes. A Smarter Tomorrow.",
@@ -299,7 +302,8 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
     cases: studies("Process Advisory",["Group-wide process maturity and TQM assessment","Process automation and knowledge management platform","TPM framework across multi-plant network","Total Quality Management program across plants","Environment, Health & Safety Management System","Quality Management System for hospital network","Business process re-engineering across shared services","Enterprise BI & Analytics framework"],["Standardised flow • Clear ownership","Stronger controls • Audit readiness","Faster decisions • Visible performance","Scalable governance • Sustained improvement"]),
   },
   "service-delivery": {
-    cover: { kicker: "Service Delivery & Customer Experience", title: "Seamless delivery.", accent: "Lasting relationships." },
+    palette: "blue-plum",
+    cover: { kicker: "Service Delivery & Customer Experience", title: "Seamless delivery.", accent: "Lasting relationships.", art: { src: "/assets/service-hero-service-delivery.webp", alt: "Ribbons of light looping around a group of three people", width: 1460, height: 720 } },
     hero: {
       src: "/assets/service-delivery-hero-clean.png",
       alt: "Service Delivery and Customer Experience — Seamless Delivery. Lasting Relationships.",
@@ -322,7 +326,7 @@ export const serviceDirectionPages: Record<string, ServiceDirectionData> = {
     cases: studies("Service Delivery",["End-to-end patient service journey redesign","Blueprint for multichannel service delivery","After-sales service transformation","Customer experience and retention strategy","Online-to-clinic journey and experience blueprinting","Service transformation and CX framework","Internal service design & efficiency model","After-sales service blueprinting"],["Improved CX • Faster resolution","Consistent journeys • Clear SLAs","Higher retention • Better visibility","Empowered frontline • Scalable service"]),
   },
   "corporate-function": {
-    cover: { kicker: "Shared Services & Global Capability Centres", title: "Global capability.", accent: "Greater possibilities." },
+    cover: { kicker: "Shared Services & Global Capability Centres", title: "Global capability.", accent: "Greater possibilities.", art: { src: "/assets/service-hero-shared-services-gcc.webp", alt: "A dotted world globe on stacked glass platforms, wrapped by ribbons of light", width: 1500, height: 850 } },
     hero: {
       src: "/assets/corporate-function-hero-clean.png",
       alt: "Shared Services and Global Capability Centres — Global capability. Greater possibilities.",
@@ -358,31 +362,24 @@ function leadResult(results: string[]) {
    cover → spine (map, impact, note) → client stories → how we drive it → engagement triggers. */
 export function ServiceDirectionPage({ data }: { data: ServiceDirectionData }) {
   const chips = toChips(data.backbonePill);
-  const nodes: Array<[number, number]> = [[30, 340], [160, 260], [300, 180], [440, 100]];
-  /* spine-colours: pink signal cards and navy enable cards, as on Growth & Transformation. Left off Operational Excellence (the only page with driveArtwork) at the client's request. */
-  return <main className={`growth-page service-direction-page${data.driveArtwork ? "" : " spine-colours"}`}>
-    <section className="gt-cover" aria-labelledby="service-cover-title">
+  /* spine-colours: tinted signal cards and strong enable cards, as on Growth & Strategy. */
+  return <main className="growth-page service-direction-page spine-colours">
+    <section className="gt-cover gt-cover--art" aria-labelledby="service-cover-title">
       <div className="gt-cover__inner">
         <div className="gt-cover__copy">
           <p className="gt-cover__kicker">{data.cover.kicker}</p>
           <h1 id="service-cover-title">{data.cover.title} <span>{data.cover.accent}</span></h1>
           <p className="gt-cover__lead">{data.lead}</p>
         </div>
-        <svg className="gt-cover__art" viewBox="0 0 640 400" role="img" aria-label={`Four rising steps: ${chips.join(", ")}`}>
-          <g className="gt-cover__grid">
-            {[80, 160, 240, 320].map((y) => <line key={`h${y}`} x1="20" x2="620" y1={y} y2={y} />)}
-            {[160, 300, 440].map((x) => <line key={`v${x}`} x1={x} x2={x} y1="40" y2="360" />)}
-          </g>
-          <path className="gt-cover__area" d="M30 340 H160 V260 H300 V180 H440 V100 H600 V360 H30 Z" />
-          <path className="gt-cover__step" d="M30 340 H160 V260 H300 V180 H440 V100 H586" />
-          <path className="gt-cover__arrow" d="M578 92 L596 100 L578 108" />
-          {chips.slice(0, 4).map((label, index) => (
-            <g key={label}>
-              <circle className="gt-cover__node" cx={nodes[index][0]} cy={nodes[index][1]} r="7" />
-              <text className="gt-cover__label" x={nodes[index][0] + 14} y={nodes[index][1] - 16}>{label}</text>
-            </g>
-          ))}
-        </svg>
+        <Image
+          className={`gt-cover__scene${data.driveArtwork ? " gt-cover__scene--labelled" : ""}`}
+          src={data.cover.art.src}
+          alt={data.cover.art.alt}
+          width={data.cover.art.width}
+          height={data.cover.art.height}
+          sizes="(max-width: 1100px) 100vw, 900px"
+          priority
+        />
       </div>
     </section>
 
@@ -394,6 +391,7 @@ export function ServiceDirectionPage({ data }: { data: ServiceDirectionData }) {
       note={<><strong>{data.backbone}</strong>, built on {chipSentence(chips)}.</>}
       leftLabel={data.leftLabel}
       rightLabel={data.rightLabel}
+      palette={data.palette}
       signals={data.signals}
       enables={data.enables}
       impacts={data.impacts.map((item) => ({ key: item.title, icon: item.icon, title: item.title }))}

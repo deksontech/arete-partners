@@ -138,7 +138,7 @@ export const services: {
       "Enterprise-wide cost optimisation and waste elimination.",
     ],
     outcomes: "Lower cost per tonne, improved asset utilisation, higher productivity, reduced operational losses and better margins.",
-    href: "/tech-enabled-transformation",
+    href: "/operational-excellence-tech-enabled-transformation",
   },
   {
     icon: "chip",

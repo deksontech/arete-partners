@@ -8,8 +8,8 @@ import { INDUSTRIES, SERVICES } from "@/content/insightsCatalog";
 import { ArrowIcon, LinkedInIcon, MailIcon } from "./icons";
 import styles from "./advisory.module.css";
 
-// Search and the service filter only appear once the board is large enough to need them.
-const SEARCH_FROM = 9;
+// The filter row (industry tabs, service filter and search) only appears once the board is large enough to need it.
+const FILTERS_FROM = 9;
 
 export function AdvisorRoster({ advisors }: { advisors: Advisor[] }) {
   const [industry, setIndustry] = useState("all");
@@ -25,7 +25,7 @@ export function AdvisorRoster({ advisors }: { advisors: Advisor[] }) {
     [advisors],
   );
   const serviceOptions = useMemo(() => SERVICES.filter((item) => advisors.some((a) => a.services.includes(item))), [advisors]);
-  const showTools = advisors.length >= SEARCH_FROM;
+  const showTools = advisors.length >= FILTERS_FROM;
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -48,6 +48,7 @@ export function AdvisorRoster({ advisors }: { advisors: Advisor[] }) {
 
   return (
     <>
+      {showTools ? (
       <div className={styles.boardBar}>
         <div aria-label="Filter advisors by industry" className={styles.tabs} role="group">
           <button aria-pressed={industry === "all"} className={styles.tab} onClick={() => setIndustry("all")} type="button">
@@ -59,7 +60,6 @@ export function AdvisorRoster({ advisors }: { advisors: Advisor[] }) {
             </button>
           ))}
         </div>
-        {showTools ? (
           <div className={styles.tools}>
             <label>
               <span className={styles.srOnly}>Filter by service</span>
@@ -73,8 +73,8 @@ export function AdvisorRoster({ advisors }: { advisors: Advisor[] }) {
               <input onChange={(event) => setQuery(event.target.value)} placeholder="Search name or expertise" type="search" value={query} />
             </label>
           </div>
-        ) : null}
       </div>
+      ) : null}
 
       <p aria-live="polite" className={styles.srOnly}>
         Showing {shown.length} of {advisors.length} advisors
